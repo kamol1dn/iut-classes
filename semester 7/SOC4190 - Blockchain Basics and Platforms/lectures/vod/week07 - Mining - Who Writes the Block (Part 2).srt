@@ -1,0 +1,3023 @@
+1
+00:00:00,722 --> 00:00:03,965
+okay in the previous video we saw what is the hash rate
+
+2
+00:00:05,906 --> 00:00:09,129
+takes a lot of time to compute and we have these machines
+
+3
+00:00:10,310 --> 00:00:14,153
+that we are building so we saw who is the writer who gets the
+
+4
+00:00:15,094 --> 00:00:17,816
+to write the next block which is the miner
+
+5
+00:00:19,218 --> 00:00:19,438
+and he
+
+6
+00:00:20,699 --> 00:00:25,043
+finds the first nonce and that makes the block hash small
+
+7
+00:00:26,264 --> 00:00:26,384
+and
+
+8
+00:00:27,563 --> 00:00:32,709
+this is called the proof of work we saw what is the nonce exactly it is just a four byte counter
+
+9
+00:00:32,949 --> 00:00:33,931
+some integer number
+
+10
+00:00:35,653 --> 00:00:39,857
+of course it's not integer is a the is it some number in hexadecimal
+
+11
+00:00:42,220 --> 00:00:46,485
+we have to keep changing it until you find the target and what the bits say
+
+12
+00:00:47,725 --> 00:00:53,289
+the detail about the target is written again in four bytes the difficulty is how much smaller
+
+13
+00:00:53,409 --> 00:00:54,930
+it is than the first one so
+
+14
+00:00:56,351 --> 00:00:59,773
+that's the idea of the previous lecture now
+
+15
+00:01:02,095 --> 00:01:04,096
+what does the winner get with this
+
+16
+00:01:05,237 --> 00:01:11,921
+stuff we will be looking at the incentives the very interesting idea behind the mining
+
+17
+00:01:12,681 --> 00:01:12,782
+and
+
+18
+00:01:14,074 --> 00:01:16,036
+we'll see that the writer who is
+
+19
+00:01:17,718 --> 00:01:22,503
+whoever finds the nonce first beats nonce are explained now we will see
+
+20
+00:01:23,404 --> 00:01:27,548
+some kind of group of guys they're called spider pool
+
+21
+00:01:28,289 --> 00:01:28,889
+they spend
+
+22
+00:01:30,271 --> 00:01:31,412
+this work on block
+
+23
+00:01:32,713 --> 00:01:32,953
+our
+
+24
+00:01:33,774 --> 00:01:34,534
+candidate block
+
+25
+00:01:35,235 --> 00:01:37,817
+and once they find this block what
+
+26
+00:01:39,037 --> 00:01:45,843
+they get as a result of building this block because spider pool is just the name of the large
+
+27
+00:01:45,903 --> 00:01:51,947
+bitcoin mining pool where the group of miners who combine their computing power to increase
+
+28
+00:01:52,007 --> 00:01:54,269
+their chances of successfully mining the block
+
+29
+00:01:55,246 --> 00:01:56,726
+If you remember in my previous image,
+
+30
+00:01:57,667 --> 00:01:58,407
+one computer
+
+31
+00:01:59,267 --> 00:02:01,027
+is not enough to
+
+32
+00:02:01,888 --> 00:02:06,469
+find the hash. You need a group of computers, and sometimes the people
+
+33
+00:02:07,409 --> 00:02:12,570
+join specific groups, like a spider pool is the organization of
+
+34
+00:02:13,590 --> 00:02:20,412
+miners. They all share their resources, and if one of them will find the hash, what
+
+35
+00:02:20,432 --> 00:02:24,433
+happens? Of course, they will share with the whole group, okay?
+
+36
+00:02:25,253 --> 00:02:31,179
+We will speak about the pools a bit later, so today we will be talking about this.
+
+37
+00:02:31,700 --> 00:02:35,524
+Three questions are gone, now what the miner gets to pay.
+
+38
+00:02:36,304 --> 00:02:38,126
+For that I need to start
+
+39
+00:02:38,927 --> 00:02:41,129
+with an idea of the coinbase transaction.
+
+40
+00:02:42,330 --> 00:02:47,634
+the coinbase transaction is the first transaction that you see on every block written by the
+
+41
+00:02:47,694 --> 00:02:54,239
+miner its input points to the no earlier output so i told you in the previous
+
+42
+00:02:54,339 --> 00:03:01,324
+lectures that every input belongs to some kind of output do you remember UTXOs but here the
+
+43
+00:03:01,444 --> 00:03:06,487
+the transaction zero which is the coinbase transaction that stays on top of any every block
+
+44
+00:03:07,828 --> 00:03:08,689
+doesn't have any
+
+45
+00:03:10,970 --> 00:03:12,571
+output that it points to okay
+
+46
+00:03:13,651 --> 00:03:14,711
+so that's the
+
+47
+00:03:16,012 --> 00:03:17,872
+new money is being built from
+
+48
+00:03:19,273 --> 00:03:25,234
+from nowhere because it has no source but actually this is the the miners incentive that they
+
+49
+00:03:25,275 --> 00:03:28,936
+get okay it pays the miner this money so if you go to the
+
+50
+00:03:31,076 --> 00:03:33,317
+mempool let's go to the mempool now
+
+51
+00:03:37,535 --> 00:03:38,558
+if you select any
+
+52
+00:03:39,360 --> 00:03:40,502
+block like this
+
+53
+00:03:43,490 --> 00:03:45,695
+here you will see the block header
+
+54
+00:03:47,260 --> 00:03:51,822
+and inside you see the transactions these are all the transactions some guys sending this much
+
+55
+00:03:53,063 --> 00:03:57,144
+$34 to someone else now you know you should know what is the
+
+56
+00:03:59,605 --> 00:04:01,326
+satoshi's pair which you buy it
+
+57
+00:04:02,627 --> 00:04:07,829
+and also you have to understand what is the fee for the transaction and this is called the
+
+58
+00:04:07,889 --> 00:04:10,250
+coinbase okay ah in the
+
+59
+00:04:11,190 --> 00:04:12,911
+e-class i made a very nice
+
+60
+00:04:13,892 --> 00:04:15,853
+games i have i hope you have seen them
+
+61
+00:04:17,573 --> 00:04:18,894
+just a second I will login
+
+62
+00:04:25,216 --> 00:04:30,878
+and I strongly suggest you to try them because before doing the homework you really need this
+
+63
+00:04:31,518 --> 00:04:32,999
+so these are really nice
+
+64
+00:04:33,719 --> 00:04:34,099
+games
+
+65
+00:04:34,980 --> 00:04:39,261
+last year I didn't have them okay so it explains how
+
+66
+00:04:40,642 --> 00:04:46,024
+the signatures work how the programming the small code script inside the
+
+67
+00:04:48,185 --> 00:04:50,186
+blockchain works so you keep
+
+68
+00:04:50,907 --> 00:04:56,630
+updating some values you decide what will be on top of the stack so I burned a lot of
+
+69
+00:04:57,470 --> 00:05:03,594
+tokens for this last year I didn't have it but today thanks to AI we can build amazing amazing
+
+70
+00:05:03,634 --> 00:05:10,478
+stuff so here is for instance the amount is written not in little endian you have to
+
+71
+00:05:10,578 --> 00:05:13,220
+decide to write it in a little endian
+
+72
+00:05:14,535 --> 00:05:15,816
+and it shows you the
+
+73
+00:05:17,716 --> 00:05:22,839
+value you have to find the satoshi value i don't i don't know what it will be but as you can
+
+74
+00:05:22,879 --> 00:05:25,740
+see it's very nice to play i'm not going to
+
+75
+00:05:27,160 --> 00:05:29,581
+check the results of this but
+
+76
+00:05:30,921 --> 00:05:33,522
+you need to know this okay you need to know how to
+
+77
+00:05:36,883 --> 00:05:43,846
+work with the data in the real Bitcoin payment the hexadecimal value of a Bitcoin here is the
+
+78
+00:05:44,646 --> 00:05:49,688
+explains what the millability is okay so what happens when
+
+79
+00:05:50,448 --> 00:05:56,350
+millability happens so try to practice it's very important also for the homework so
+
+80
+00:05:57,568 --> 00:05:58,128
+That's the
+
+81
+00:05:58,889 --> 00:06:03,171
+Coinbase transaction. So this is the money that
+
+82
+00:06:04,272 --> 00:06:04,652
+the
+
+83
+00:06:07,474 --> 00:06:10,036
+miner got. This is called Coinbase transaction.
+
+84
+00:06:10,076 --> 00:06:13,398
+It's the first transaction on top of all the transaction.
+
+85
+00:06:13,478 --> 00:06:16,560
+And that's how much the miner got for this transaction.
+
+86
+00:06:17,040 --> 00:06:19,641
+So how much it will be? Let's check.
+
+87
+00:06:22,543 --> 00:06:23,464
+So 3.17.
+
+88
+00:06:25,864 --> 00:06:30,826
+Bitcoin in UUSSR so this guy who found the oh my god
+
+89
+00:06:32,306 --> 00:06:34,046
+the transaction he got paid 900
+
+90
+00:06:35,047 --> 00:06:41,729
+million sums almost 1 billion sums okay so it's quite a lot of money and for filing it alone
+
+91
+00:06:41,789 --> 00:06:44,690
+today is almost impossible so because the
+
+92
+00:06:46,170 --> 00:06:47,210
+difficulty is getting
+
+93
+00:06:48,191 --> 00:06:52,092
+higher but if you find you will get you will get this much so
+
+94
+00:06:53,492 --> 00:06:57,717
+So in that transaction, as you can see, there is no input.
+
+95
+00:06:57,917 --> 00:07:01,221
+So it points to the earlier, no earlier output.
+
+96
+00:07:01,441 --> 00:07:03,563
+There is nothing. The coins are new.
+
+97
+00:07:03,884 --> 00:07:06,527
+That means coins are new and this transaction is zero.
+
+98
+00:07:07,690 --> 00:07:10,552
+is actually has some address, okay?
+
+99
+00:07:11,873 --> 00:07:13,515
+And inside there is some message.
+
+100
+00:07:14,215 --> 00:07:15,436
+It points to the
+
+101
+00:07:16,457 --> 00:07:17,658
+group who is working on it.
+
+102
+00:07:17,718 --> 00:07:19,099
+You can also put your
+
+103
+00:07:20,060 --> 00:07:25,384
+data inside the Coinbase transaction and those includes the height.
+
+104
+00:07:25,544 --> 00:07:28,066
+We'll see the height again in the next
+
+105
+00:07:28,786 --> 00:07:30,788
+video. And then it has an output.
+
+106
+00:07:31,108 --> 00:07:33,670
+Output is the destination
+
+107
+00:07:34,471 --> 00:07:35,211
+of the miner
+
+108
+00:07:36,032 --> 00:07:36,412
+in that
+
+109
+00:07:37,813 --> 00:07:44,478
+spider pool who got this satoshi look they got 300 000 satoshis for doing this
+
+110
+00:07:45,058 --> 00:07:49,421
+and some strange stuff is only for the debugging debugging purposes so
+
+111
+00:07:50,242 --> 00:07:56,306
+we have we have this then every block starts with the miners paying itself so he has to pay
+
+112
+00:07:56,386 --> 00:08:02,471
+himself and then the coinbase transaction becomes this so in our candidate block one output
+
+113
+00:08:02,511 --> 00:08:07,916
+was this my satoshi's we went to the spiders pool how do we know it because they they wrote
+
+114
+00:08:07,976 --> 00:08:13,301
+themselves sometimes if you don't put your data of course we don't know who are you plus some
+
+115
+00:08:13,742 --> 00:08:15,003
+some notes they write
+
+116
+00:08:15,904 --> 00:08:21,609
+and many people confuse the the coinbase transaction with the actual company calling base coinbase
+
+117
+00:08:21,669 --> 00:08:21,949
+is
+
+118
+00:08:23,471 --> 00:08:24,512
+a blockchain exchange
+
+119
+00:08:26,250 --> 00:08:31,519
+website I use it I use the coin pro coinbase
+
+120
+00:08:33,622 --> 00:08:35,285
+I use the pro version of the
+
+121
+00:08:36,667 --> 00:08:38,009
+we can go to the coinbase
+
+122
+00:08:38,761 --> 00:08:40,982
+So in the past, I used to trade the
+
+123
+00:08:42,882 --> 00:08:43,843
+cryptocurrencies
+
+124
+00:08:44,983 --> 00:08:48,564
+using the Coinbase. Coinbase is a company which is
+
+125
+00:08:49,404 --> 00:08:54,226
+simply the place where people trade with the cryptocurrency.
+
+126
+00:08:54,546 --> 00:08:57,327
+But the Coinbase I'm teaching you here has nothing to do with it.
+
+127
+00:08:57,627 --> 00:08:59,868
+They just maybe copied the name.
+
+128
+00:09:00,608 --> 00:09:05,491
+uh from the from the blockchain so this called coinbase is very reputable website so you have
+
+129
+00:09:05,511 --> 00:09:08,692
+to be very careful where you trade your uh
+
+130
+00:09:10,213 --> 00:09:16,696
+uh cryptoactives for instance in uzbekistan we have asterium we will speak about it uh in the
+
+131
+00:09:16,736 --> 00:09:18,617
+upcoming slides this is the
+
+132
+00:09:19,338 --> 00:09:19,478
+uh
+
+133
+00:09:20,638 --> 00:09:21,499
+the website that
+
+134
+00:09:24,279 --> 00:09:27,281
+is licensed okay is licensed to
+
+135
+00:09:29,262 --> 00:09:31,263
+work with the cryptocurrency
+
+136
+00:09:32,123 --> 00:09:33,964
+okay cryptocurrencies exactly
+
+137
+00:09:34,865 --> 00:09:35,285
+so
+
+138
+00:09:36,566 --> 00:09:39,627
+it's licensed so you can actually trade here
+
+139
+00:09:41,408 --> 00:09:44,030
+now they're offering gold now wow i didn't know this
+
+140
+00:09:47,341 --> 00:09:53,363
+okay the side is a lot of refresh now but uh we'll speak about also also about this uh very
+
+141
+00:09:53,383 --> 00:09:59,525
+soon so this coinbase is not the coinbase that you we used to uh study in this course so it's
+
+142
+00:09:59,585 --> 00:10:04,047
+just some another another company okay so now what what you know is the coinbase transaction
+
+143
+00:10:04,187 --> 00:10:08,489
+is the transaction that shows the money paid for the
+
+144
+00:10:10,058 --> 00:10:11,499
+miner miner gets paid
+
+145
+00:10:12,380 --> 00:10:15,081
+but then you can ask why he pay gets paid and
+
+146
+00:10:16,562 --> 00:10:22,506
+how he gets paid so we'll be speaking about this so what is the the subsidy what is the block
+
+147
+00:10:22,546 --> 00:10:23,987
+reward what's the money the
+
+148
+00:10:24,927 --> 00:10:25,528
+uh um
+
+149
+00:10:27,409 --> 00:10:34,054
+miner gets. Miner gets some kind of reward okay so for building the block they get some reward
+
+150
+00:10:34,154 --> 00:10:35,635
+and this reward is actually
+
+151
+00:10:36,616 --> 00:10:43,501
+the new coins that the blockchain gives plus the fees that comes from the
+
+152
+00:10:43,962 --> 00:10:46,904
+transactions that included in the block.
+
+153
+00:10:46,924 --> 00:10:48,925
+So what are these? So block subsidy
+
+154
+00:10:50,193 --> 00:10:55,316
+It's a new coin a block may create, and then it's fixed by the rules.
+
+155
+00:10:55,356 --> 00:10:58,438
+So it is static. This number is static.
+
+156
+00:10:58,498 --> 00:11:05,262
+It is 3.125 today. So today, if you mine, if you create a
+
+157
+00:11:05,322 --> 00:11:11,386
+block and if you find the nonce that we told you last time, the magical nonce, if you find
+
+158
+00:11:11,446 --> 00:11:16,309
+it, the Bitcoin will automatically generate this much Bitcoin to you, to your account, you
+
+159
+00:11:16,329 --> 00:11:17,590
+get paid this much, okay?
+
+160
+00:11:18,030 --> 00:11:19,571
+But this number is today like this.
+
+161
+00:11:19,972 --> 00:11:22,513
+We'll speak about this. This number keep decreasing
+
+162
+00:11:23,234 --> 00:11:27,157
+year by year. And then also we'll talk about this a bit later.
+
+163
+00:11:27,177 --> 00:11:29,479
+So another thing is the block reward.
+
+164
+00:11:29,519 --> 00:11:33,702
+Block reward is this subsidy plus the fee in the block.
+
+165
+00:11:34,202 --> 00:11:39,787
+So if you remember, every block contains list of transactions, right?
+
+166
+00:11:39,927 --> 00:11:40,847
+As is paid to
+
+167
+00:11:42,208 --> 00:11:43,289
+botter 10%
+
+168
+00:11:46,331 --> 00:11:46,871
+bitcoins
+
+169
+00:11:47,652 --> 00:11:54,015
+and when you pay we discussed last time you have to pay the transaction fee small fee for your
+
+170
+00:11:54,055 --> 00:11:57,836
+transaction and all these fees become
+
+171
+00:11:59,257 --> 00:12:02,919
+the sum of all this becomes the
+
+172
+00:12:05,540 --> 00:12:11,703
+block reward okay this all money goes to the guy who will build the block which is the
+
+173
+00:12:12,703 --> 00:12:13,324
+which is the
+
+174
+00:12:14,344 --> 00:12:21,228
+miner so miner has two uh incentives one is from your transactions another is from
+
+175
+00:12:21,328 --> 00:12:27,811
+the the block itself you see it's a very nicely very elegantly designed uh
+
+176
+00:12:28,391 --> 00:12:35,255
+economical uh aspect of the of the blockchain blockchain runs because of this okay so
+
+177
+00:12:35,575 --> 00:12:38,877
+if in this block if you go there you see the subsidy is this much
+
+178
+00:12:39,677 --> 00:12:45,961
+and there are four thousand payments inside that block This miner collected them all from the
+
+179
+00:12:46,021 --> 00:12:47,342
+main pool, from
+
+180
+00:12:48,243 --> 00:12:53,667
+the pool of transactions, and then it costs 6 million Satoshis for the transaction.
+
+181
+00:12:54,167 --> 00:12:59,211
+And if you add them, you will get this much as the final reward, which is
+
+182
+00:12:59,231 --> 00:13:04,015
+3.18 something. So it's a bit bigger than the
+
+183
+00:13:04,035 --> 00:13:08,298
+blockchain will give to the
+
+184
+00:13:09,800 --> 00:13:10,851
+miner. So
+
+185
+00:13:11,631 --> 00:13:11,891
+our
+
+186
+00:13:12,711 --> 00:13:16,232
+1,356 Satoshis are also here.
+
+187
+00:13:16,512 --> 00:13:19,913
+We paid this, I don't remember, in the lecture six for the fee.
+
+188
+00:13:19,973 --> 00:13:23,874
+Yes, we paid for the fee. And every node checks this sum.
+
+189
+00:13:24,314 --> 00:13:27,635
+Coinbase paying more is rejected.
+
+190
+00:13:27,675 --> 00:13:27,855
+So
+
+191
+00:13:28,855 --> 00:13:35,557
+what happens sometimes is that when the miner builds this block, he can actually, he's
+
+192
+00:13:35,617 --> 00:13:37,017
+building this document, okay?
+
+193
+00:13:37,037 --> 00:13:38,357
+It's a file he's building.
+
+194
+00:13:38,698 --> 00:13:40,338
+He can actually here say this.
+
+195
+00:13:44,019 --> 00:13:46,780
+he can say like i will pay get paid
+
+196
+00:13:47,541 --> 00:13:54,443
+four thousand or just four bitcoins rather than 3.8 so if he writes this in the network
+
+197
+00:13:55,104 --> 00:13:56,784
+uh immediately uh
+
+198
+00:13:58,265 --> 00:14:03,327
+the the nodes in the blockchain they will check this okay they will check they will check what
+
+199
+00:14:03,407 --> 00:14:03,887
+they will check
+
+200
+00:14:04,627 --> 00:14:07,549
+In addition to the hashes, they check how much
+
+201
+00:14:08,390 --> 00:14:11,172
+here the fees are and what is the today's
+
+202
+00:14:12,533 --> 00:14:15,655
+block reward. They just do the math, okay?
+
+203
+00:14:15,695 --> 00:14:17,617
+Today the software do it automatically.
+
+204
+00:14:18,037 --> 00:14:23,901
+And then they check that this block actually is wrong because the guy is asking for more money.
+
+205
+00:14:24,062 --> 00:14:29,325
+And then this will be automatically rejected by the consensus mechanism where all the nodes,
+
+206
+00:14:29,385 --> 00:14:29,626
+they...
+
+207
+00:14:30,967 --> 00:14:35,933
+discussed together and then they agree on something so they simply will reject this so you
+
+208
+00:14:35,953 --> 00:14:37,014
+have to be very careful
+
+209
+00:14:37,795 --> 00:14:41,719
+but the software today doesn't do this but if you deliberately want to
+
+210
+00:14:42,820 --> 00:14:45,423
+get paid more than you earn
+
+211
+00:14:46,184 --> 00:14:48,307
+of course you will be rejected okay
+
+212
+00:14:49,738 --> 00:14:52,240
+So let's see some exercises on this.
+
+213
+00:14:52,260 --> 00:14:53,201
+So
+
+214
+00:14:54,122 --> 00:14:55,283
+let's read the Coinbase.
+
+215
+00:14:55,303 --> 00:14:58,225
+Let's open the file. If you see here,
+
+216
+00:14:59,326 --> 00:15:02,569
+the key of the transaction has no signature to carry.
+
+217
+00:15:02,609 --> 00:15:07,413
+So if you remember, every transaction output contains the key to
+
+218
+00:15:08,253 --> 00:15:11,816
+release it, but this one doesn't have any signature to carry because
+
+219
+00:15:13,437 --> 00:15:16,159
+it goes directly to the miner.
+
+220
+00:15:16,199 --> 00:15:18,941
+But what it has inside, what the fields are here?
+
+221
+00:15:19,361 --> 00:15:21,623
+So the fields here includes
+
+222
+00:15:22,883 --> 00:15:27,827
+some initial message to show you how many bytes are following to read after this.
+
+223
+00:15:27,847 --> 00:15:32,350
+So it says three in the beginning, and then you read the three bytes here.
+
+224
+00:15:32,390 --> 00:15:36,413
+So you read backwards. You should know why it's now the little endian.
+
+225
+00:15:36,973 --> 00:15:41,778
+and then if you read backwards you will get some strange number and this number is the height
+
+226
+00:15:42,459 --> 00:15:47,484
+okay is the height of the block usually it contains which block it is the number okay
+
+227
+00:15:48,392 --> 00:15:49,673
+for the Genesis block
+
+228
+00:15:50,754 --> 00:15:53,957
+is one. And then sometimes they put some text inside.
+
+229
+00:15:54,737 --> 00:15:55,138
+This is
+
+230
+00:15:56,579 --> 00:15:59,661
+just to show that who earned this money.
+
+231
+00:16:00,302 --> 00:16:00,422
+And
+
+232
+00:16:01,163 --> 00:16:05,466
+Satoshi, for instance, he put the newspaper headline in the first message.
+
+233
+00:16:06,087 --> 00:16:10,510
+In the transaction zero, the miners still sign their block in this way.
+
+234
+00:16:10,570 --> 00:16:13,713
+Like they put some interesting messages inside.
+
+235
+00:16:14,787 --> 00:16:20,269
+and the transaction zero carries these two information the height and minus its own words maybe
+
+236
+00:16:20,309 --> 00:16:21,790
+some some messages okay
+
+237
+00:16:22,790 --> 00:16:28,652
+so if something is not clear here you can always refer to me we can we can discuss but this
+
+238
+00:16:28,692 --> 00:16:29,973
+is quite straightforward for now
+
+239
+00:16:30,993 --> 00:16:32,213
+and that's it so now
+
+240
+00:16:33,454 --> 00:16:35,435
+uh what about this three dot uh
+
+241
+00:16:37,613 --> 00:16:39,654
+125 bitcoins. What is this?
+
+242
+00:16:39,754 --> 00:16:43,095
+Okay. Why I told you that this number gets
+
+243
+00:16:44,415 --> 00:16:50,057
+decreased year by year. So this is related to the idea of called halving.
+
+244
+00:16:50,077 --> 00:16:51,198
+Maybe you have seen this
+
+245
+00:16:52,298 --> 00:16:59,201
+in the news. The halving is every 210,000 blocks about every
+
+246
+00:16:59,421 --> 00:17:00,601
+four years. Okay.
+
+247
+00:17:01,301 --> 00:17:02,522
+Blockchain Bitcoin
+
+248
+00:17:04,362 --> 00:17:06,163
+This is a very strange trend.
+
+249
+00:17:06,944 --> 00:17:07,064
+It
+
+250
+00:17:07,785 --> 00:17:10,247
+is cut in half. Every
+
+251
+00:17:10,948 --> 00:17:17,854
+four years or every 210,000 blocks, this subsidy that
+
+252
+00:17:18,555 --> 00:17:22,378
+the guy miner gets, it's always getting half.
+
+253
+00:17:23,239 --> 00:17:25,061
+This is fixed in the rules since 2009.
+
+254
+00:17:27,326 --> 00:17:28,766
+If it was 2009,
+
+255
+00:17:29,927 --> 00:17:32,307
+you would get, just to find the
+
+256
+00:17:33,027 --> 00:17:34,708
+transaction, you would get,
+
+257
+00:17:36,648 --> 00:17:39,068
+if you find the block, you would get 50
+
+258
+00:17:40,029 --> 00:17:40,609
+Bitcoins.
+
+259
+00:17:41,369 --> 00:17:44,850
+So do you remember the number, 50 Bitcoins?
+
+260
+00:17:44,910 --> 00:17:48,350
+If you saw, if you go to the block zero,
+
+261
+00:17:50,351 --> 00:17:51,231
+go to zero,
+
+262
+00:17:53,210 --> 00:17:59,715
+this is the genesis block is minted by the satoshi and as you can see he got paid
+
+263
+00:18:00,036 --> 00:18:06,220
+50 bitcoins okay so he got paid 50 bitcoins and his coinbase transaction says this and it also
+
+264
+00:18:06,261 --> 00:18:08,662
+has an address as you can see this transaction
+
+265
+00:18:09,423 --> 00:18:15,468
+uh also has an address and it doesn't have a fee
+
+266
+00:18:15,488 --> 00:18:17,289
+so uh
+
+267
+00:18:21,559 --> 00:18:27,225
+Back then in 2009 was very good times, like you get paid 50 Bitcoin to find the block.
+
+268
+00:18:27,706 --> 00:18:34,153
+And then after four years, actually three years here, after 210,000
+
+269
+00:18:34,994 --> 00:18:38,778
+blocks, it got decreased into two and then again into two.
+
+270
+00:18:38,918 --> 00:18:41,501
+In 2020, it becomes six only Bitcoins.
+
+271
+00:18:41,541 --> 00:18:42,262
+And then today,
+
+272
+00:18:43,843 --> 00:18:50,587
+is exactly the 3.125 bitcoins and very soon in 2028
+
+273
+00:18:50,647 --> 00:18:54,869
+will be this much. This is the estimate.
+
+274
+00:18:55,810 --> 00:18:59,572
+Our block stays here and then they got this much paid.
+
+275
+00:18:59,592 --> 00:19:02,013
+Then you can ask why this
+
+276
+00:19:02,854 --> 00:19:05,976
+keeps decreasing. The very simple idea is that
+
+277
+00:19:10,927 --> 00:19:11,067
+uh
+
+278
+00:19:11,908 --> 00:19:12,548
+in the beginning uh
+
+279
+00:19:13,749 --> 00:19:14,169
+how much the
+
+280
+00:19:15,190 --> 00:19:22,014
+bitcoin worth in the past it was just one cent maybe okay it was just uh one cent
+
+281
+00:19:22,614 --> 00:19:28,598
+and then it keep increasing today so maybe here is thousand dollars maybe i don't remember
+
+282
+00:19:28,618 --> 00:19:34,302
+uh maybe here is hundred uh you know ten thousand dollars okay
+
+283
+00:19:36,823 --> 00:19:39,725
+and then now it's like eighty thousand dollars okay
+
+284
+00:19:41,169 --> 00:19:45,753
+for one Bitcoin. As you can see, the tendency is that the
+
+285
+00:19:46,513 --> 00:19:49,536
+price is
+
+286
+00:19:50,497 --> 00:19:53,759
+increasing and then the incentive also is decreasing.
+
+287
+00:19:54,300 --> 00:19:57,322
+That was the brilliance of the blockchain Bitcoin.
+
+288
+00:19:57,622 --> 00:20:02,806
+The Satoshi Nakamoto designed in this way, it's the algorithm, it's the system decides, not
+
+289
+00:20:02,946 --> 00:20:07,391
+there is any intermediary who decides this it's an algorithm it's some kind of mathematical
+
+290
+00:20:07,451 --> 00:20:12,177
+rules the the program that you know how to code it's some program that does this
+
+291
+00:20:13,178 --> 00:20:14,099
+it's very simple
+
+292
+00:20:15,481 --> 00:20:17,944
+save the code i can give you it says if
+
+293
+00:20:18,724 --> 00:20:21,347
+the height is greater than 200
+
+294
+00:20:24,788 --> 00:20:25,028
+then
+
+295
+00:20:26,129 --> 00:20:28,370
+do the halving, do the halving, okay?
+
+296
+00:20:28,990 --> 00:20:30,431
+It will change. So there is a code.
+
+297
+00:20:30,571 --> 00:20:31,852
+Everything is based on code.
+
+298
+00:20:31,912 --> 00:20:33,772
+Everything is programmed in the blockchain.
+
+299
+00:20:33,792 --> 00:20:37,014
+So they do this, okay? That's the idea.
+
+300
+00:20:37,054 --> 00:20:39,976
+Then it keep decreasing, but still the...
+
+301
+00:20:41,440 --> 00:20:43,121
+even with this money you can say
+
+302
+00:20:43,961 --> 00:20:49,624
+miner will get less than this but look at the value of this the value is even more than the
+
+303
+00:20:49,664 --> 00:20:55,826
+value of the 50 50 bitcoins back then in 2009 so the the miner actually gets paid quite a lot
+
+304
+00:20:56,046 --> 00:21:02,409
+that's that's also another proportionally equivalent to the to the value that's the that's
+
+305
+00:21:02,429 --> 00:21:07,211
+the brilliance that's what i like about the blockchain so even if the subsidy is getting decreased
+
+306
+00:21:07,291 --> 00:21:08,352
+halving every year um
+
+307
+00:21:10,253 --> 00:21:16,299
+the miner is getting what he wants I will tell you what happens after these days it will eventually
+
+308
+00:21:16,339 --> 00:21:18,181
+go to zero it's very strange but
+
+309
+00:21:19,182 --> 00:21:20,163
+we'll talk about this
+
+310
+00:21:21,035 --> 00:21:25,898
+So as we can see, we measured here 839
+
+311
+00:21:27,278 --> 00:21:30,740
+created this much and in 840,
+
+312
+00:21:31,540 --> 00:21:34,062
+four minutes later, four minutes later,
+
+313
+00:21:34,922 --> 00:21:35,643
+the poor guy
+
+314
+00:21:36,503 --> 00:21:38,844
+got this much for the halving, okay?
+
+315
+00:21:39,144 --> 00:21:41,566
+The next halving is at block 1,050,000.
+
+316
+00:21:42,046 --> 00:21:42,546
+It is 78,000.
+
+317
+00:21:48,269 --> 00:21:49,170
+blocks from now
+
+318
+00:21:49,871 --> 00:21:55,759
+and usually when the Halloween happens everyone is happy because during the Halloween
+
+319
+00:21:56,820 --> 00:21:59,323
+it decides what happens with the market so
+
+320
+00:22:01,085 --> 00:22:02,948
+usually price goes up because
+
+321
+00:22:05,871 --> 00:22:12,815
+this tendency automatically impacts the price of a bitcoin so people start hodling when the
+
+322
+00:22:12,835 --> 00:22:17,958
+halving day come hodl means is very important terminology for this course you have to know
+
+323
+00:22:17,978 --> 00:22:19,139
+this so
+
+324
+00:22:20,500 --> 00:22:21,160
+hodl means
+
+325
+00:22:22,201 --> 00:22:29,065
+the popular cryptocurrency slang it's a slang term it's a long-term investment strategy where
+
+326
+00:22:29,105 --> 00:22:33,408
+the investor holds okay hold on to
+
+327
+00:22:35,115 --> 00:22:35,715
+digital
+
+328
+00:22:36,976 --> 00:22:40,637
+asset. It's not actually the same, but HODL we say, hold on
+
+329
+00:22:41,358 --> 00:22:43,358
+your digital assets such as Bitcoin.
+
+330
+00:22:43,398 --> 00:22:43,599
+So
+
+331
+00:22:44,399 --> 00:22:46,600
+through the severe market volatility.
+
+332
+00:22:46,620 --> 00:22:50,281
+So if during this halving, we don't know what happens usually,
+
+333
+00:22:51,442 --> 00:22:52,042
+maybe the
+
+334
+00:22:53,363 --> 00:22:55,263
+price of a Bitcoin will decrease or increase.
+
+335
+00:22:55,303 --> 00:22:58,305
+We tend to keep the money in that panic
+
+336
+00:22:59,185 --> 00:22:59,605
+selling
+
+337
+00:23:00,446 --> 00:23:02,226
+or active day trading on that day.
+
+338
+00:23:02,246 --> 00:23:03,327
+So it's nice.
+
+339
+00:23:04,667 --> 00:23:11,210
+uh gesture uh to to wait during during this phase okay it's not the same huddle is you know
+
+340
+00:23:11,250 --> 00:23:11,750
+from the
+
+341
+00:23:12,670 --> 00:23:13,370
+uh tv show uh
+
+342
+00:23:14,131 --> 00:23:15,691
+it's a different different huddle
+
+343
+00:23:16,432 --> 00:23:16,612
+and
+
+344
+00:23:17,752 --> 00:23:21,093
+uh this is the term that we will be using a lot in this course so
+
+345
+00:23:22,074 --> 00:23:27,536
+the question what if the if you keep having eventually the block reward gets smaller and then
+
+346
+00:23:28,858 --> 00:23:35,702
+becomes one satoshi and after that it must become 0.5 satoshis but the smallest
+
+347
+00:23:35,782 --> 00:23:41,766
+amount in blockchain is that one satoshi okay there is no floating point numbers it's always
+
+348
+00:23:41,806 --> 00:23:47,189
+the integer so after that everything will stop okay after that everything will stop
+
+349
+00:23:48,570 --> 00:23:49,430
+uh one second
+
+350
+00:23:53,372 --> 00:23:54,093
+and eventually
+
+351
+00:23:55,073 --> 00:24:01,800
+and eventually it will stop generating the money and in total this is about
+
+352
+00:24:01,820 --> 00:24:08,627
+21 million satoshis is equal to this eventually all the miners will get paid this much
+
+353
+00:24:09,228 --> 00:24:14,193
+and why is 21 million if you calculate 210 000 blocks every time and
+
+354
+00:24:18,736 --> 00:24:25,478
+multiplied by this trend okay that all of these steps you will get
+
+355
+00:24:25,738 --> 00:24:28,519
+almost 20 000 20 million
+
+356
+00:24:29,339 --> 00:24:31,279
+bitcoins these are the money
+
+357
+00:24:32,119 --> 00:24:38,461
+in satoshi's could be this much this is the subsidy in in general everyone will get eventually
+
+358
+00:24:38,521 --> 00:24:40,701
+from the from the bitcoin because bitcoin
+
+359
+00:24:41,622 --> 00:24:42,382
+is limited so
+
+360
+00:24:43,554 --> 00:24:49,443
+why they stop because subsidy is a whole number of satoshis after 32 halvings as i told you
+
+361
+00:24:49,764 --> 00:24:56,234
+it rounds to the zero after one we don't have 0.5 so it will stop and then only fees will remain
+
+362
+00:24:56,575 --> 00:24:57,296
+and then you can ask
+
+363
+00:25:00,639 --> 00:25:03,321
+if there is no incentive, how the miners are going to work.
+
+364
+00:25:03,721 --> 00:25:09,685
+The idea of Satoshi Nakamoto is that eventually, eventually system will be
+
+365
+00:25:11,166 --> 00:25:13,427
+mature enough in the future.
+
+366
+00:25:13,908 --> 00:25:18,951
+People will only be working for the fees because fee will
+
+367
+00:25:19,672 --> 00:25:26,496
+make it alive. So people, the incentive for the miners will be the fees that you get from the
+
+368
+00:25:26,536 --> 00:25:27,377
+transaction. So
+
+369
+00:25:28,757 --> 00:25:29,498
+eventually the,
+
+370
+00:25:31,370 --> 00:25:33,611
+subsidy will go to zero,
+
+371
+00:25:34,571 --> 00:25:35,251
+but back then
+
+372
+00:25:36,332 --> 00:25:42,753
+Bitcoin would be quite widely enough and people would be doing mining still for some fees because
+
+373
+00:25:42,813 --> 00:25:43,934
+fees would
+
+374
+00:25:45,354 --> 00:25:47,775
+make it more valuable to do so, okay?
+
+375
+00:25:48,775 --> 00:25:51,276
+So these ideas are very, very
+
+376
+00:25:53,936 --> 00:25:55,077
+comprehensive to,
+
+377
+00:25:57,517 --> 00:25:59,578
+I mean, they're very complex to comprehend.
+
+378
+00:26:00,529 --> 00:26:00,849
+please
+
+379
+00:26:01,590 --> 00:26:04,811
+try to watch the video a couple of times I'm going a bit faster and
+
+380
+00:26:06,152 --> 00:26:09,454
+if you have questions of course ask and also in the book
+
+381
+00:26:11,035 --> 00:26:17,298
+that I shared in the syllabus the details are everywhere these are very basics of the blockchain
+
+382
+00:26:17,318 --> 00:26:20,680
+but you have to know them okay these are very very important ideas so
+
+383
+00:26:22,072 --> 00:26:24,334
+where the money supply is decided.
+
+384
+00:26:24,394 --> 00:26:29,357
+So not by bank, not by vote, by the rule, every note checks in every coin base.
+
+385
+00:26:29,377 --> 00:26:32,679
+So this is how it's decided if you get paid or not, okay?
+
+386
+00:26:32,999 --> 00:26:35,301
+That's actually, again, a very brilliant idea.
+
+387
+00:26:36,001 --> 00:26:38,163
+So Genesys blocks coins.
+
+388
+00:26:38,203 --> 00:26:43,627
+So if you remember a Genesys block, we saw it got paid 50
+
+389
+00:26:44,587 --> 00:26:46,268
+Bitcoins and it has some address.
+
+390
+00:26:46,929 --> 00:26:47,549
+And
+
+391
+00:26:48,410 --> 00:26:51,032
+now you see even more Bitcoins inside.
+
+392
+00:26:51,572 --> 00:26:54,293
+it's very strange it's never spent okay
+
+393
+00:26:55,093 --> 00:27:01,995
+uh block zero coinbase paid 50 bitcoins but after that people still send small amounts to
+
+394
+00:27:02,075 --> 00:27:08,597
+it it's like a like a tribute okay uh it's not like a tribute that you
+
+395
+00:27:09,997 --> 00:27:10,877
+know from the
+
+396
+00:27:11,717 --> 00:27:13,478
+uh from the tv show but
+
+397
+00:27:14,459 --> 00:27:16,380
+It's the tribute they pay for,
+
+398
+00:27:17,481 --> 00:27:20,123
+they sometimes send money to Satoshi Nakamoto.
+
+399
+00:27:20,423 --> 00:27:21,464
+But Satoshi Nakamoto,
+
+400
+00:27:22,465 --> 00:27:23,526
+from his 50
+
+401
+00:27:24,267 --> 00:27:26,288
+Bitcoins, he never spent one.
+
+402
+00:27:27,369 --> 00:27:31,352
+They say it's due to some kind of bug inside the system.
+
+403
+00:27:32,393 --> 00:27:35,915
+and that it's not some kind of bug we know what is the bug is so
+
+404
+00:27:36,636 --> 00:27:42,479
+he cannot use it because this first coinbase he forgot to include it in the UTXO database set
+
+405
+00:27:42,499 --> 00:27:45,761
+so if it's not in the UTXO database set he will not be able to
+
+406
+00:27:46,521 --> 00:27:47,322
+use this money but
+
+407
+00:27:48,082 --> 00:27:50,984
+there is a two conspiracy behind this
+
+408
+00:27:51,684 --> 00:27:52,464
+one they say he
+
+409
+00:27:53,885 --> 00:27:54,886
+was just doing it
+
+410
+00:27:55,726 --> 00:27:56,547
+in the first days
+
+411
+00:27:57,527 --> 00:28:02,310
+it's a real bug he didn't think of this thing in the beginning but the second conspiracy is
+
+412
+00:28:02,350 --> 00:28:02,510
+that
+
+413
+00:28:03,731 --> 00:28:10,534
+he deliberately did this so he did this in order not to spend this money because he was
+
+414
+00:28:10,614 --> 00:28:17,118
+not doing this for money okay so he was not implementing the the bitcoin
+
+415
+00:28:18,078 --> 00:28:24,982
+blockchain for money not his plan was to get paid eventually his plan was to as
+
+416
+00:28:25,082 --> 00:28:30,027
+always to find an alternative for the banking system he was very angry on the banking system
+
+417
+00:28:30,408 --> 00:28:32,790
+and then he invented the bitcoin blockchain but
+
+418
+00:28:33,651 --> 00:28:33,831
+he's
+
+419
+00:28:34,760 --> 00:28:40,204
+someone had to find the block one and if they find the block one of course they will get some
+
+420
+00:28:40,264 --> 00:28:42,706
+incentive but it's very strange uh
+
+421
+00:28:43,407 --> 00:28:44,687
+philosophy to
+
+422
+00:28:45,568 --> 00:28:50,832
+say that i'm you are not doing this for money but you will get paid money so this is philosophy
+
+423
+00:28:51,012 --> 00:28:56,476
+this conspiracy is that he didn't spend it because of this so he wanted to show deliberately
+
+424
+00:28:56,516 --> 00:29:02,020
+that he did this not for money okay if he spends it today 50 bitcoins is quite a lot of money
+
+425
+00:29:02,040 --> 00:29:07,785
+today like he has even more bitcoins, he took some more bitcoins with him, he left, but
+
+426
+00:29:08,665 --> 00:29:13,909
+he never used it. And in this address, you can always see people keep adding some tribute to
+
+427
+00:29:13,929 --> 00:29:18,633
+this guy because what he did, they find it very, very important.
+
+428
+00:29:18,693 --> 00:29:21,655
+And then they send some money to this address, but he never spends it.
+
+429
+00:29:21,715 --> 00:29:24,257
+Okay. He cannot spend because there is a bug
+
+430
+00:29:25,498 --> 00:29:30,202
+in the code. He cannot in any case spend it, but that's the idea.
+
+431
+00:29:30,222 --> 00:29:30,502
+Okay.
+
+432
+00:29:31,578 --> 00:29:33,080
+So that's about the
+
+433
+00:29:33,841 --> 00:29:36,083
+21 million and then it gets
+
+434
+00:29:37,525 --> 00:29:40,468
+divided every year. But what if at some point
+
+435
+00:29:42,250 --> 00:29:46,595
+mining becomes very expensive and then less people
+
+436
+00:29:47,416 --> 00:29:49,737
+willing to do the
+
+437
+00:29:51,018 --> 00:29:56,140
+the mining the creation of the block what happens what happens when if you had 100 miners in
+
+438
+00:29:56,180 --> 00:30:02,083
+the beginning and then 50 of them left because this money doesn't make sense anymore so
+
+439
+00:30:02,924 --> 00:30:06,906
+if if you are paying quite less people will leave the mining
+
+440
+00:30:07,966 --> 00:30:08,066
+and
+
+441
+00:30:11,637 --> 00:30:13,819
+nodes in the network, what happens?
+
+442
+00:30:13,860 --> 00:30:15,281
+What happens if they leave?
+
+443
+00:30:15,962 --> 00:30:22,448
+If they leave, again the blockchain is an amazing algorithm to
+
+444
+00:30:24,090 --> 00:30:25,672
+prevent this. When
+
+445
+00:30:26,853 --> 00:30:27,433
+every 2,000
+
+446
+00:30:29,955 --> 00:30:36,940
+blocks about in two weeks every node recomputes its target from how fast the last blocks
+
+447
+00:30:37,240 --> 00:30:43,944
+came so too fast the target goes down too slow target goes up and we call it
+
+448
+00:30:44,324 --> 00:30:50,587
+difficulty adjustment okay so it's like the game in limbo in limbo you know
+
+449
+00:30:51,448 --> 00:30:58,435
+if people are doing great this limbo will go to the low level low level and the last level
+
+450
+00:30:58,535 --> 00:31:04,461
+and people are not able to handle this they will bring it to up it's just like in limbo game
+
+451
+00:31:04,881 --> 00:31:05,802
+where the
+
+452
+00:31:06,863 --> 00:31:12,187
+the difficulty will be adjusted every two weeks so if there are very few people
+
+453
+00:31:13,828 --> 00:31:14,728
+computing the
+
+454
+00:31:16,289 --> 00:31:21,833
+target finding the nose is becoming too difficult because maybe also very few miners left in
+
+455
+00:31:21,853 --> 00:31:26,076
+the network this difficulty target always will be adjusted by whom again
+
+456
+00:31:26,776 --> 00:31:33,039
+is by software not by someone else is adjusted by the software this is why the bitcoin
+
+457
+00:31:33,620 --> 00:31:36,641
+averages about 10 minutes per block again the
+
+458
+00:31:37,602 --> 00:31:40,043
+design of an algorithm since this is
+
+459
+00:31:41,044 --> 00:31:47,707
+tweaked every two weeks we rarely i mean we uh we can actually predict that every 10
+
+460
+00:31:47,747 --> 00:31:48,088
+minutes
+
+461
+00:31:49,048 --> 00:31:53,010
+uh every block will be will be generated so
+
+462
+00:31:54,816 --> 00:31:57,517
+doesn't matter if there will be too many too many
+
+463
+00:31:58,638 --> 00:32:04,061
+miners who is attending the mining pool if there are like thousands are
+
+464
+00:32:05,121 --> 00:32:09,683
+joining the network this will go down so that it should be
+
+465
+00:32:10,764 --> 00:32:15,066
+fair enough for everyone to get their chances you see it's amazing amazing
+
+466
+00:32:17,447 --> 00:32:18,148
+algorithm so
+
+467
+00:32:19,409 --> 00:32:23,774
+difficulty adjustment you know what is difficulty now difficulty adjustment is about this so
+
+468
+00:32:24,135 --> 00:32:30,461
+last adjustment uh happened in october 16 based on what i checked difficulty actually is increased
+
+469
+00:32:30,742 --> 00:32:36,008
+you know why because maybe there are some more uh miners are joining and uh
+
+470
+00:32:38,490 --> 00:32:42,232
+how fast the last 2000 blocks are being generated.
+
+471
+00:32:42,732 --> 00:32:46,254
+The algorithm will check this value and then self adjust itself.
+
+472
+00:32:46,434 --> 00:32:49,496
+No one does it. The program of blockchain will do it.
+
+473
+00:32:49,556 --> 00:32:52,057
+Okay, so this period so far
+
+474
+00:32:54,299 --> 00:32:56,321
+7% is done on average gap is
+
+475
+00:32:57,302 --> 00:33:03,929
+600 seconds so next adjustment is planned to be on October 30 very
+
+476
+00:33:03,989 --> 00:33:09,094
+soon and we are estimating it will even increase the difficulty because again many people are
+
+477
+00:33:09,134 --> 00:33:11,857
+joining in the price because going up Okay,
+
+478
+00:33:12,678 --> 00:33:18,542
+so every 2000 blocks the target is returned so that the people keep coming, the blocks keep
+
+479
+00:33:18,622 --> 00:33:22,045
+coming every 10 minutes to keep this time
+
+480
+00:33:22,765 --> 00:33:25,868
+almost predictable because
+
+481
+00:33:26,748 --> 00:33:27,449
+you want that
+
+482
+00:33:28,229 --> 00:33:30,871
+your transactions that you paid for your coffee
+
+483
+00:33:31,792 --> 00:33:34,094
+should at least take at least 10 minutes
+
+484
+00:33:34,894 --> 00:33:39,738
+to be validated in the system because your transactions should be included in the block and
+
+485
+00:33:40,078 --> 00:33:41,058
+the miners will do it.
+
+486
+00:33:41,899 --> 00:33:45,261
+About this timing again we'll discuss in the next
+
+487
+00:33:46,001 --> 00:33:51,965
+lectures. So one question is left now which is the quite difficult topic is about the danger.
+
+488
+00:33:52,545 --> 00:33:54,587
+What if two miners at the same time
+
+489
+00:33:55,547 --> 00:33:56,248
+finds the
+
+490
+00:33:57,912 --> 00:33:58,032
+uh,
+
+491
+00:33:58,853 --> 00:34:01,756
+uh, uh, nonce at the same time, same number.
+
+492
+00:34:01,896 --> 00:34:07,342
+Is it possible? Yes. For instance, one guy sitting in China and one guy sitting in United States,
+
+493
+00:34:07,362 --> 00:34:11,165
+they can find the same hash at the same time for the block.
+
+494
+00:34:11,986 --> 00:34:14,969
+And then what happens? Who wins the race?
+
+495
+00:34:15,710 --> 00:34:15,890
+So,
+
+496
+00:34:16,691 --> 00:34:16,831
+uh,
+
+497
+00:34:19,013 --> 00:34:22,475
+What if two miners are at the same time, one becoming too strong?
+
+498
+00:34:22,635 --> 00:34:27,918
+So who will be selected? This is a very important question to answer.
+
+499
+00:34:27,998 --> 00:34:29,239
+And once you
+
+500
+00:34:30,119 --> 00:34:32,981
+see the answers to this question, you will understand even more about
+
+501
+00:34:34,642 --> 00:34:40,865
+blockchain. So now we'll go to the part four, where we'll be speaking about the races and the
+
+502
+00:34:40,945 --> 00:34:43,867
+mining pool and the attacks in the blockchain.
+
+503
+00:34:43,887 --> 00:34:46,828
+So I told you in the previous slides,
+
+504
+00:34:49,614 --> 00:34:55,136
+the miners today don't work alone they work in the mining pools and
+
+505
+00:34:56,357 --> 00:34:59,699
+today the blocks written in the last seven days
+
+506
+00:35:01,459 --> 00:35:05,321
+includes all these mining pools these are very famous mining pools so
+
+507
+00:35:07,262 --> 00:35:13,745
+these blocks today comes from this handful of pools not as from a single guy so mining pool
+
+508
+00:35:13,845 --> 00:35:16,567
+is the group of miners who search together
+
+509
+00:35:17,938 --> 00:35:22,840
+and share each reward by work of each day done, okay?
+
+510
+00:35:23,260 --> 00:35:26,661
+It's a small income instead of a very big one
+
+511
+00:35:27,541 --> 00:35:33,043
+from the win. So there is the biggest one is Foundry USA, the Ant Pool,
+
+512
+00:35:34,163 --> 00:35:38,624
+and then F2 Pool, VABTC, the Spider Pool that we discussed earlier.
+
+513
+00:35:39,064 --> 00:35:40,745
+They are also a small group of guys.
+
+514
+00:35:40,785 --> 00:35:46,767
+And then only 60% of the mining is done by the smaller other groups, maybe some individuals.
+
+515
+00:35:47,527 --> 00:35:50,011
+usually you join
+
+516
+00:35:51,574 --> 00:35:56,241
+the pool and once you are in how you can join them so
+
+517
+00:35:58,925 --> 00:36:02,907
+search for the mining pool and then you sign up for the pool day you share
+
+518
+00:36:03,688 --> 00:36:06,710
+your details with them you tell you share who you are
+
+519
+00:36:07,631 --> 00:36:12,374
+what is your CPU is what is your GPU is what is the cost of
+
+520
+00:36:13,235 --> 00:36:15,196
+what is the cost of
+
+521
+00:36:16,057 --> 00:36:21,279
+electricity in your country and then they ask you to install the mining software on your computer
+
+522
+00:36:21,319 --> 00:36:26,620
+you install it on your computer and then you connect your wallet to them okay we studied what
+
+523
+00:36:26,680 --> 00:36:31,041
+is a wallet and then you start mining and once you are doing the mining
+
+524
+00:36:32,401 --> 00:36:34,162
+in the group everyone
+
+525
+00:36:35,202 --> 00:36:36,722
+will work
+
+526
+00:36:37,443 --> 00:36:41,223
+some guys will spend 10 kilowatts maybe
+
+527
+00:36:42,384 --> 00:36:44,904
+you spend one kilowatt okay
+
+528
+00:36:45,905 --> 00:36:46,945
+some guy okay
+
+529
+00:36:48,363 --> 00:36:54,638
+maybe numbering is really not nice so you spend 10 kilowatt some guy in usa spends 90
+
+530
+00:36:55,139 --> 00:36:55,560
+kilowatt
+
+531
+00:36:56,572 --> 00:36:57,693
+and then you are in the group.
+
+532
+00:36:58,233 --> 00:36:59,334
+And if you
+
+533
+00:37:00,154 --> 00:37:06,058
+find the nonce, you will get paid 3.125 Bitcoins for this block.
+
+534
+00:37:06,078 --> 00:37:06,138
+And
+
+535
+00:37:07,218 --> 00:37:09,139
+how do you share this money?
+
+536
+00:37:09,239 --> 00:37:14,543
+They just look at your electricity bill, how much you spent, the software already does it for
+
+537
+00:37:14,583 --> 00:37:20,886
+you automatically, and then it will give you 10% of this to you, 90% to these guys.
+
+538
+00:37:20,966 --> 00:37:24,288
+You see, that's how the money is distributed.
+
+539
+00:37:25,940 --> 00:37:27,121
+shared
+
+540
+00:37:27,822 --> 00:37:31,786
+between the groups. Here I will take a pause and then we will continue.
+
+541
+00:37:34,208 --> 00:37:39,533
+So the mining pool, you have to join the mining pool.
+
+542
+00:37:39,553 --> 00:37:40,074
+So in 2008,
+
+543
+00:37:41,327 --> 00:37:42,807
+According to the white paper,
+
+544
+00:37:43,568 --> 00:37:47,709
+the proof of work is essentially one CPU, one vote.
+
+545
+00:37:47,789 --> 00:37:47,969
+But
+
+546
+00:37:49,150 --> 00:37:54,131
+last week, the three pools wrote 64% of all the blocks in the
+
+547
+00:37:55,331 --> 00:37:59,013
+blockchain. Each pool is many independent miners who can leave.
+
+548
+00:38:00,834 --> 00:38:04,517
+In the next slide, we'll see what happens when they leave.
+
+549
+00:38:06,239 --> 00:38:11,744
+According to the white paper, it was supposed to be just one CPU, but now
+
+550
+00:38:12,624 --> 00:38:14,306
+things are changing and
+
+551
+00:38:15,487 --> 00:38:18,189
+working alone doesn't make too much sense today.
+
+552
+00:38:18,209 --> 00:38:19,671
+So that's why we have the
+
+553
+00:38:20,652 --> 00:38:22,934
+mining pool. So the orphan block.
+
+554
+00:38:23,014 --> 00:38:24,015
+Now, what if...
+
+555
+00:38:25,523 --> 00:38:26,204
+Some guy
+
+556
+00:38:27,124 --> 00:38:27,825
+found the block
+
+557
+00:38:29,246 --> 00:38:36,070
+971,000 and then on top of it they built another block by the F2
+
+558
+00:38:36,110 --> 00:38:38,551
+pool and then Antpool
+
+559
+00:38:39,772 --> 00:38:44,175
+built another block on top of it because everything should be connected in the blockchain.
+
+560
+00:38:44,675 --> 00:38:46,936
+and then the problem is that there is the other
+
+561
+00:38:48,076 --> 00:38:52,597
+miner on the other side of the earth for instance he also found the valid
+
+562
+00:38:53,718 --> 00:38:58,019
+19 zeros it's possible guys at the same time two guys can actually find it
+
+563
+00:38:58,799 --> 00:39:00,780
+and this block
+
+564
+00:39:01,715 --> 00:39:05,539
+if it is slightly slower
+
+565
+00:39:06,880 --> 00:39:12,606
+delivered to the hand pull for instance hand pull didn't see this block before the f2 pull
+
+566
+00:39:13,026 --> 00:39:19,313
+they will build their block on top of the f2 pull it's all about race conditions okay but unfortunately
+
+567
+00:39:19,333 --> 00:39:26,219
+this guy who's block is not built on top of it the the blockchain bitcoin
+
+568
+00:39:26,259 --> 00:39:31,304
+will only keep one blockchain you cannot have two blockchains he will use always the longest
+
+569
+00:39:31,785 --> 00:39:37,470
+uh chain and he will select the longest chain and this poor guy who spent a lot of energy
+
+570
+00:39:38,311 --> 00:39:44,258
+who spend a lot of computer power he will get an orphan okay no block will build on it and
+
+571
+00:39:44,278 --> 00:39:49,924
+the miner gets nothing that's very very pity for the for the miner it doesn't happen all the
+
+572
+00:39:49,964 --> 00:39:56,370
+time and the orphan block is the valid block that loses the rate and other block at the same
+
+573
+00:39:56,490 --> 00:40:02,874
+height was built on instead of this so it's transactions go back to the main pool so what happens
+
+574
+00:40:02,914 --> 00:40:07,356
+with all the transactions like aziz sent some money to butter butter sent some money to just
+
+575
+00:40:07,396 --> 00:40:13,239
+sure what about all these transactions where do they go they don't get lost guys they will
+
+576
+00:40:13,279 --> 00:40:18,942
+be put again into the into the pool of transactions and they will be included in the next
+
+577
+00:40:20,323 --> 00:40:25,807
+next block creation so it's not a problem for the guys who did the transaction but it will
+
+578
+00:40:25,827 --> 00:40:30,912
+be a problem for the miner if it happens it doesn't happen every single day but it can happen
+
+579
+00:40:31,892 --> 00:40:38,878
+for instance in 2026 October 14 you can check the two blocks were found at about the same time
+
+580
+00:40:39,439 --> 00:40:40,560
+some nodes heard of
+
+581
+00:40:41,280 --> 00:40:42,341
+First, some of them,
+
+582
+00:40:43,361 --> 00:40:48,903
+until four minutes later, the Ant pool built another block on top of the F2 pool's
+
+583
+00:40:50,044 --> 00:40:52,345
+node. So every node followed these steps.
+
+584
+00:40:52,405 --> 00:40:52,605
+So
+
+585
+00:40:53,685 --> 00:40:58,967
+when two blocks are tied, the next block decides the loser is the orphan.
+
+586
+00:40:59,067 --> 00:41:01,308
+And then you can ask why this happens.
+
+587
+00:41:01,388 --> 00:41:02,709
+For instance, if
+
+588
+00:41:03,429 --> 00:41:09,372
+the miner Alice is in Tokyo, Japan, and the Bob is in Berlin, in Germany,
+
+589
+00:41:10,524 --> 00:41:14,168
+You can see in the earth they are located
+
+590
+00:41:15,790 --> 00:41:21,115
+in different positions and due to the network latency the information takes time to travel
+
+591
+00:41:21,196 --> 00:41:23,678
+across the globe to the network infrastructure.
+
+592
+00:41:23,778 --> 00:41:26,581
+For instance, most of the miners are located here,
+
+593
+00:41:27,582 --> 00:41:30,285
+their data will see the
+
+594
+00:41:31,386 --> 00:41:37,651
+the data of the BOP, the block of the BOP, not Alice, because Alice unfortunately lives on
+
+595
+00:41:37,671 --> 00:41:43,455
+the other side. And that's why, according to network latency, the BOP can win and his block
+
+596
+00:41:43,475 --> 00:41:48,879
+can win. And also due to the propagation delays, because the blocks must reach all the nodes
+
+597
+00:41:48,939 --> 00:41:50,780
+before the consensus can be established.
+
+598
+00:41:50,800 --> 00:41:54,603
+So you have to reach all the nodes eventually
+
+599
+00:41:56,245 --> 00:41:58,426
+to get your node accepted that's why
+
+600
+00:41:59,147 --> 00:42:04,791
+maybe alice will take more time to reach all the nodes on the other side of the earth i'm just
+
+601
+00:42:04,831 --> 00:42:10,115
+giving you the rough estimates okay and competitive mining multiple miners race to solve the
+
+602
+00:42:10,136 --> 00:42:15,240
+same puzzle simultaneously that's another problem because we have now many miners
+
+603
+00:42:17,222 --> 00:42:23,284
+maybe acting to solve the same puzzle at the same time this will give you another chance to
+
+604
+00:42:23,544 --> 00:42:29,466
+the orphan block and that's the idea and this is a real problem sometimes happens and the poor
+
+605
+00:42:29,526 --> 00:42:32,227
+guy will not get paid for his job so
+
+606
+00:42:34,668 --> 00:42:40,733
+and then here I'm telling you about the consensus so what is the consensus why you have to
+
+607
+00:42:41,554 --> 00:42:46,498
+share it with the other nodes but you know why it should be shared because it's the blockchain
+
+608
+00:42:46,538 --> 00:42:47,819
+everyone has to check the
+
+609
+00:42:49,205 --> 00:42:54,549
+check and write to their ledger, this block, and they have to share it.
+
+610
+00:42:54,629 --> 00:42:56,811
+And this is called the confirmation.
+
+611
+00:42:56,871 --> 00:42:57,911
+The confirmation is
+
+612
+00:42:58,632 --> 00:43:04,356
+where the payment has one confirmation when it's in the block and one more for every block
+
+613
+00:43:04,476 --> 00:43:06,458
+built on top of it. So
+
+614
+00:43:07,238 --> 00:43:09,200
+each one makes it harder to undo.
+
+615
+00:43:09,240 --> 00:43:14,584
+So when you do some transaction, if it's included in a block, it's called one confirmation.
+
+616
+00:43:15,104 --> 00:43:20,108
+And if there is another block on top of it, You have two confirmations, the three confirmations.
+
+617
+00:43:21,068 --> 00:43:26,752
+You keep having more confirmation based on your block because they are chained together.
+
+618
+00:43:26,772 --> 00:43:31,075
+If you remember, the hash is chaining together, so you have more confirmation
+
+619
+00:43:31,775 --> 00:43:36,539
+on your transaction. You can be very sure that your data is accepted in the blockchain.
+
+620
+00:43:37,059 --> 00:43:40,341
+Every new block on top of it is one more confirmation.
+
+621
+00:43:42,222 --> 00:43:48,123
+where there is a choice take the chain with the most work in it so usually the rule the node
+
+622
+00:43:48,203 --> 00:43:53,004
+follows if there are two chains they see you have to choose the
+
+623
+00:43:54,045 --> 00:43:55,065
+chain with the most
+
+624
+00:43:55,805 --> 00:43:56,345
+work in it
+
+625
+00:43:57,045 --> 00:44:03,487
+so you have to select it and the payment deep under many blocks would need all of them to redo
+
+626
+00:44:03,927 --> 00:44:04,067
+so
+
+627
+00:44:05,169 --> 00:44:05,810
+In this way,
+
+628
+00:44:06,550 --> 00:44:09,473
+if you have two chains, you are very sure that
+
+629
+00:44:10,593 --> 00:44:17,299
+this chain that you selected will never get dropped, and we'll discuss now why it can get dropped,
+
+630
+00:44:17,379 --> 00:44:18,340
+okay? So
+
+631
+00:44:19,060 --> 00:44:20,001
+if you remember our
+
+632
+00:44:20,982 --> 00:44:22,743
+block,
+
+633
+00:44:23,484 --> 00:44:26,526
+968,000, after that, it comes this many
+
+634
+00:44:28,188 --> 00:44:33,011
+blocks today, and you see, I have almost 3,000 confirmations
+
+635
+00:44:33,852 --> 00:44:38,019
+on that transaction of the 986 68 so
+
+636
+00:44:39,381 --> 00:44:43,647
+every block means one on top of it and why this is important so
+
+637
+00:44:44,969 --> 00:44:46,932
+if you have the chain for instance
+
+638
+00:44:49,548 --> 00:44:54,673
+You have a block one and then the block two has another one, block three, block four, everything
+
+639
+00:44:54,893 --> 00:44:56,174
+keeps building on top of it.
+
+640
+00:44:56,214 --> 00:44:58,396
+But assume there are some
+
+641
+00:44:59,417 --> 00:45:05,443
+attackers on the network and then they take the block one and they build their own hidden chain
+
+642
+00:45:05,503 --> 00:45:07,565
+on top of it. They call it block two.
+
+643
+00:45:08,685 --> 00:45:10,746
+block three dash, block four dash, et cetera.
+
+644
+00:45:11,186 --> 00:45:11,666
+And then
+
+645
+00:45:12,626 --> 00:45:14,047
+according to the
+
+646
+00:45:14,887 --> 00:45:17,388
+rules of the blockchain, the longest chain wins.
+
+647
+00:45:17,448 --> 00:45:18,828
+So if the network sees this
+
+648
+00:45:20,109 --> 00:45:21,009
+equally correct
+
+649
+00:45:21,869 --> 00:45:22,249
+chain,
+
+650
+00:45:22,970 --> 00:45:28,331
+the network will select this one, but this will be the made by the attacker, which is very,
+
+651
+00:45:28,471 --> 00:45:31,912
+very difficult thing to do, but still this is the exist.
+
+652
+00:45:31,972 --> 00:45:37,214
+And this problem is called 51% attack where one miner or the group
+
+653
+00:45:38,181 --> 00:45:44,343
+now we have a lot of groups controls more than the half of all hashing very difficult thing
+
+654
+00:45:44,383 --> 00:45:44,603
+to do
+
+655
+00:45:45,383 --> 00:45:47,664
+in the world you have to buy and
+
+656
+00:45:49,464 --> 00:45:51,585
+bribe many many miners to do this but
+
+657
+00:45:52,425 --> 00:45:55,185
+this actually happened in the past on the smaller blockchains
+
+658
+00:45:56,106 --> 00:46:00,367
+because we are studying not only bitcoin blockchain we are studying the others so this this
+
+659
+00:46:00,407 --> 00:46:03,688
+makes sense and it's very important to understand what is the 51 attack
+
+660
+00:46:05,083 --> 00:46:10,469
+It can then build the secret chain faster than everyone else and then they can publish it
+
+661
+00:46:11,170 --> 00:46:15,094
+and then replace the recent blocks undoing its own payments.
+
+662
+00:46:15,474 --> 00:46:17,677
+They can spend also double spent inside.
+
+663
+00:46:17,697 --> 00:46:22,842
+They can say in these blocks since they are building, they have the access to the 51% of all
+
+664
+00:46:22,922 --> 00:46:23,403
+the hashing.
+
+665
+00:46:24,644 --> 00:46:26,485
+They can actually build their own blocks.
+
+666
+00:46:26,625 --> 00:46:30,147
+They are the inside. They can include very strange double spent
+
+667
+00:46:31,588 --> 00:46:35,030
+transactions inside and then they can easily attack the system.
+
+668
+00:46:35,070 --> 00:46:36,771
+And for that you need to
+
+669
+00:46:37,612 --> 00:46:44,556
+manage almost more than the 51% of the blockchain, which is again very difficult in today's
+
+670
+00:46:44,596 --> 00:46:51,260
+days. But if you have a smaller blockchain, if you get handle of 51% of the nodes on the network,
+
+671
+00:46:51,340 --> 00:46:52,901
+of course your proposal
+
+672
+00:46:53,943 --> 00:47:00,427
+will be the longest and then the network has to accept yours where you have fraudulent
+
+673
+00:47:01,147 --> 00:47:01,807
+transactions.
+
+674
+00:47:04,014 --> 00:47:09,996
+What it cannot still do is that even if you have this, you cannot spend everybody else's coins.
+
+675
+00:47:10,036 --> 00:47:11,377
+There is no signature because
+
+676
+00:47:12,717 --> 00:47:16,858
+if you want to spend the money that the shop we got paid, you cannot use theirs.
+
+677
+00:47:16,938 --> 00:47:18,999
+But they create coins beyond the rules.
+
+678
+00:47:19,459 --> 00:47:23,140
+Every node checks every Coinbase and they write the old history cheaply.
+
+679
+00:47:23,601 --> 00:47:25,721
+Every block on top of it must be redone.
+
+680
+00:47:26,101 --> 00:47:28,662
+So they can actually build the new transactions.
+
+681
+00:47:28,682 --> 00:47:30,443
+They cannot change what you have already.
+
+682
+00:47:30,883 --> 00:47:34,888
+But they can do the double spend, they can claim more money from the bank and then it
+
+683
+00:47:35,989 --> 00:47:36,530
+actually
+
+684
+00:47:37,350 --> 00:47:41,655
+is possible. So more than half of the work can rewrite the recent blocks and
+
+685
+00:47:42,456 --> 00:47:43,978
+never someone else's signature.
+
+686
+00:47:44,018 --> 00:47:45,440
+They cannot take your money.
+
+687
+00:47:46,041 --> 00:47:46,581
+That's the
+
+688
+00:47:47,462 --> 00:47:49,184
+idea. And this actually happened.
+
+689
+00:47:52,925 --> 00:47:53,085
+And
+
+690
+00:47:53,905 --> 00:47:54,145
+this
+
+691
+00:47:54,886 --> 00:47:58,447
+exactly tells us about why there are six blocks.
+
+692
+00:47:58,527 --> 00:48:01,289
+If you have six block confirmation, if you
+
+693
+00:48:02,849 --> 00:48:06,971
+have six at least confirmation, you can be very sure that your transaction always works.
+
+694
+00:48:07,072 --> 00:48:07,412
+Why?
+
+695
+00:48:08,512 --> 00:48:15,294
+Miner who is sharing the queue of all hashing wins a given block with the chance of queue six
+
+696
+00:48:15,354 --> 00:48:18,714
+blocks in a row. So if you have six blocks in a row, if you
+
+697
+00:48:19,635 --> 00:48:21,615
+hold the 10% of the network,
+
+698
+00:48:23,116 --> 00:48:25,796
+finding this is a one in a million.
+
+699
+00:48:26,416 --> 00:48:33,078
+So finding the six block is one in a million, but if you handle this 45% of the network,
+
+700
+00:48:33,478 --> 00:48:36,059
+finding the six block is one in a 20.
+
+701
+00:48:38,399 --> 00:48:44,243
+and this of course uh costs a lot of power so finding the six block in a row takes about one
+
+702
+00:48:44,283 --> 00:48:50,447
+hour since block is found roughly every 10 minutes if you consider this rule where i told you
+
+703
+00:48:50,487 --> 00:48:56,271
+that every block is being generated in every 10 minutes it takes one hour to find six blocks
+
+704
+00:48:56,311 --> 00:49:00,034
+and when you have six blocks you can easily uh do the 51 attack because
+
+705
+00:49:04,316 --> 00:49:09,962
+That's why many services wait for six confirmations one hour before treating a large payment
+
+706
+00:49:10,042 --> 00:49:13,485
+as final. For instance, if you are paying for a coffee for
+
+707
+00:49:14,426 --> 00:49:16,068
+$10, the coffee shop,
+
+708
+00:49:17,073 --> 00:49:22,135
+doesn't care too much like it will get accepted eventually they don't lose too much but when
+
+709
+00:49:22,155 --> 00:49:26,936
+you are doing a transaction when you are buying a house or yes one million dollar
+
+710
+00:49:28,077 --> 00:49:32,118
+there are houses like this in tashkent now so one million dollar if you are doing a transaction
+
+711
+00:49:32,138 --> 00:49:34,739
+uh this transaction should be
+
+712
+00:49:36,020 --> 00:49:37,442
+kept in the wallet of
+
+713
+00:49:38,343 --> 00:49:45,312
+the owner of the house right so you see the money in your wallet it's fine but it is a
+
+714
+00:49:45,392 --> 00:49:47,595
+nice way to wait for one hour
+
+715
+00:49:48,296 --> 00:49:51,080
+just to make sure that six blocks
+
+716
+00:49:52,352 --> 00:49:58,898
+will be built on top of it so that the confirmation is you are quite sure no one
+
+717
+00:49:58,918 --> 00:50:04,864
+uh six in a row blocks they cannot implement it because timing is not enough the energy is
+
+718
+00:50:04,904 --> 00:50:11,891
+not enough so it will be uh fixed so confirm it so after one hour you can tell to the to
+
+719
+00:50:11,911 --> 00:50:17,554
+the other guys you say okay how this salt because after this one hour, no one actually can
+
+720
+00:50:18,975 --> 00:50:23,377
+redo all the attacks that happened before, that comes up before it.
+
+721
+00:50:23,397 --> 00:50:30,380
+So that's the idea. So each confirmation multipliers the attacks odds to find the queue, odds
+
+722
+00:50:31,060 --> 00:50:33,341
+to find the block by queue, okay?
+
+723
+00:50:33,361 --> 00:50:33,581
+So
+
+724
+00:50:34,782 --> 00:50:38,723
+the odds to find the sixth block is very, very not easy.
+
+725
+00:50:38,763 --> 00:50:40,644
+But this happened in 2018.
+
+726
+00:50:42,865 --> 00:50:49,368
+In May, the Bitcoin Gold is the separate smaller network that copied the Bitcoin design with
+
+727
+00:50:49,428 --> 00:50:52,549
+its own coin and far fewer miners because it
+
+728
+00:50:53,309 --> 00:50:53,969
+was not very
+
+729
+00:50:54,790 --> 00:50:55,870
+famous as a Bitcoin.
+
+730
+00:50:56,651 --> 00:50:58,091
+And then what they did that they
+
+731
+00:50:59,472 --> 00:51:02,533
+had very few miners and this attack actually happened 51%.
+
+732
+00:51:02,553 --> 00:51:07,315
+So someone rented enough machines to control more than the half of its mining.
+
+733
+00:51:07,975 --> 00:51:12,857
+51% attack. They deposited coins at exchanges, traded them.
+
+734
+00:51:13,177 --> 00:51:16,318
+They withdrew and replaced the blocks holding the deposits.
+
+735
+00:51:16,418 --> 00:51:18,819
+The sixth block attack. They actually carried out this
+
+736
+00:51:19,559 --> 00:51:23,280
+and this company, they lost $18 million on this.
+
+737
+00:51:23,540 --> 00:51:23,840
+Okay.
+
+738
+00:51:26,342 --> 00:51:27,282
+We don't know exactly
+
+739
+00:51:28,223 --> 00:51:28,603
+if it is
+
+740
+00:51:29,504 --> 00:51:30,584
+even more than this, but
+
+741
+00:51:32,325 --> 00:51:37,788
+they lost this much. So exchanges that trusted few confirmations paid for the lesson and ordinary
+
+742
+00:51:37,828 --> 00:51:39,570
+holders kept their coins.
+
+743
+00:51:39,590 --> 00:51:44,633
+So your job is just to, if you are doing very high transaction, in Bitcoin this almost never
+
+744
+00:51:44,673 --> 00:51:45,653
+happened, but
+
+745
+00:51:46,474 --> 00:51:53,218
+it's nice to wait at least one hour in the Bitcoin blockchain if you are doing very big transactions.
+
+746
+00:51:54,058 --> 00:51:55,299
+So that's the idea.
+
+747
+00:51:56,000 --> 00:51:57,381
+That's the idea about mining.
+
+748
+00:51:57,401 --> 00:51:59,943
+You have to know what is mining is very important.
+
+749
+00:51:59,983 --> 00:52:00,263
+Please
+
+750
+00:52:02,785 --> 00:52:05,687
+follow the slides. I will share a lot of exercises now.
+
+751
+00:52:06,427 --> 00:52:10,551
+We will have a homework this week and you will be doing a lot of work now.
+
+752
+00:52:10,571 --> 00:52:10,791
+So
+
+753
+00:52:12,292 --> 00:52:14,293
+wait for the video and then we'll see.
+
+754
+00:52:14,433 --> 00:52:15,214
+Wait for the
+
+755
+00:52:16,295 --> 00:52:18,556
+homework text and then we'll see.
+
+756
+00:52:18,977 --> 00:52:19,197
+See you.

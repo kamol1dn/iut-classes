@@ -1,0 +1,3327 @@
+1
+00:00:01,027 --> 00:00:01,347
+Good
+
+2
+00:00:02,167 --> 00:00:04,208
+evening everyone. Today we'll be
+
+3
+00:00:04,928 --> 00:00:07,388
+speaking about the mining, which is a
+
+4
+00:00:08,188 --> 00:00:09,709
+very important part of the
+
+5
+00:00:10,829 --> 00:00:14,310
+course, also the most interesting part, especially where you can
+
+6
+00:00:15,670 --> 00:00:16,550
+actually earn
+
+7
+00:00:19,251 --> 00:00:22,431
+something by doing some mathematical operations.
+
+8
+00:00:22,451 --> 00:00:23,832
+We'll be discussing
+
+9
+00:00:25,132 --> 00:00:25,712
+this today.
+
+10
+00:00:28,778 --> 00:00:32,940
+In the previous slides we discussed what is the
+
+11
+00:00:34,040 --> 00:00:36,181
+version field inside the block
+
+12
+00:00:37,162 --> 00:00:38,042
+which was the
+
+13
+00:00:38,863 --> 00:00:39,683
+set of rules
+
+14
+00:00:41,984 --> 00:00:47,427
+the block will follow depending on the version and then we saw what is the previous block hash
+
+15
+00:00:49,408 --> 00:00:55,671
+which was 32 bytes where the fingerprint of the block before and the link to the chain so this
+
+16
+00:00:55,751 --> 00:00:56,712
+is another important
+
+17
+00:00:57,495 --> 00:00:58,116
+uh data
+
+18
+00:00:59,016 --> 00:01:02,539
+we saw what is the merkle route merkle route is again 32 bytes
+
+19
+00:01:03,719 --> 00:01:09,403
+is the the fingerprint of all the transactions in the body you did this exercise also in your
+
+20
+00:01:10,064 --> 00:01:15,347
+homework i guess you had to do a lot of computation and then the time stamp when the block
+
+21
+00:01:15,548 --> 00:01:17,169
+is made is included but
+
+22
+00:01:17,949 --> 00:01:24,294
+i always kept uh explaining the bits the target and the nonce for the the upcoming
+
+23
+00:01:25,174 --> 00:01:28,896
+lectures so we will be looking at this today
+
+24
+00:01:29,756 --> 00:01:35,438
+and you must know before starting the lecture you must know what is the block header is what
+
+25
+00:01:35,538 --> 00:01:39,680
+is the six fields are what are these six fields are what is the block hash
+
+26
+00:01:40,480 --> 00:01:44,682
+and what is the SHA-256 is
+
+27
+00:01:45,462 --> 00:01:48,063
+the five promises we mentioned in the previous classes
+
+28
+00:01:49,056 --> 00:01:55,504
+you have to know what is merkle root the transaction fee the mempool what it is what is double
+
+29
+00:01:55,524 --> 00:01:58,087
+spending and what is the little n so if you know this
+
+30
+00:01:59,108 --> 00:02:01,571
+we can start looking at the
+
+31
+00:02:04,883 --> 00:02:10,390
+how to how to make the block okay what is the work of making a block how we create a block
+
+32
+00:02:11,071 --> 00:02:12,192
+block is just a
+
+33
+00:02:14,075 --> 00:02:17,539
+list of transactions we we have seen this one
+
+34
+00:02:18,760 --> 00:02:19,321
+in the past
+
+35
+00:02:20,022 --> 00:02:20,563
+we saw
+
+36
+00:02:22,425 --> 00:02:28,827
+The block has the version, the previous hash, the Merkle root and the time and the bits, strange
+
+37
+00:02:28,887 --> 00:02:31,788
+number, and the nonce. Nonce is another strange number.
+
+38
+00:02:32,568 --> 00:02:37,269
+And after the block header, you have all the transactions inside, okay?
+
+39
+00:02:37,689 --> 00:02:40,050
+There is a transaction zero, which is strange one.
+
+40
+00:02:40,090 --> 00:02:43,831
+We'll study it today. And then there is transaction one, transaction
+
+41
+00:02:45,072 --> 00:02:49,813
+451, our payment. We were looking at this payment in the past.
+
+42
+00:02:50,944 --> 00:02:57,150
+We'll be today answering the questions about the writer.
+
+43
+00:02:57,230 --> 00:02:58,772
+Who is the writer?
+
+44
+00:02:59,613 --> 00:03:02,315
+Who gets to write the next block in the blockchain?
+
+45
+00:03:03,116 --> 00:03:04,818
+What is the nonce exactly?
+
+46
+00:03:05,158 --> 00:03:09,583
+What do the bits say? What's the meaning of the bits?
+
+47
+00:03:11,865 --> 00:03:16,669
+what does the miner get when they do this work okay they have to have some incentive to do
+
+48
+00:03:16,729 --> 00:03:22,894
+this job otherwise nobody will turn on their computer and do the mining so what is the incentive
+
+49
+00:03:23,235 --> 00:03:25,797
+what are the dangers so we'll be speaking about this
+
+50
+00:03:26,858 --> 00:03:26,978
+and
+
+51
+00:03:29,596 --> 00:03:34,798
+will be first talking about who writes the next block okay so if you remember in
+
+52
+00:03:35,538 --> 00:03:41,160
+my examples in the beginning we had the ledger the the notebook remember that for instance
+
+53
+00:03:41,200 --> 00:03:46,882
+if you have 300 students in this course uh where we can have one shared notebook and thousands
+
+54
+00:03:46,942 --> 00:03:47,562
+of copies
+
+55
+00:03:48,642 --> 00:03:49,443
+and who may
+
+56
+00:03:50,164 --> 00:03:52,386
+write the data into this
+
+57
+00:03:53,327 --> 00:03:58,513
+notebook so in the lecture one we said that everyone keeps the copy of the same notebook so
+
+58
+00:03:58,573 --> 00:04:04,619
+a network has the copy of all the ledger between all the nodes but somebody has to write the
+
+59
+00:04:04,659 --> 00:04:10,624
+next page someone only one person writes the next page So choose which payments will go into
+
+60
+00:04:10,644 --> 00:04:12,966
+that block and in which order.
+
+61
+00:04:13,086 --> 00:04:16,107
+Again, this guy, the miner that will study,
+
+62
+00:04:18,128 --> 00:04:24,432
+has to manage it. So if the wrong person writes it, they can write their own payment twice.
+
+63
+00:04:24,472 --> 00:04:30,315
+So for instance, if the bad guy wants to infiltrate the system, they can actually say, I
+
+64
+00:04:31,256 --> 00:04:33,177
+got paid twice that $100.
+
+65
+00:04:33,917 --> 00:04:38,342
+bitcoins to my account they can actually do it if they write the ledger because notebook is
+
+66
+00:04:38,402 --> 00:04:44,548
+something written by pen for instance it's just analogy and then anyone can actually
+
+67
+00:04:45,949 --> 00:04:50,634
+disturb it like they can write something wrong there and then that's why
+
+68
+00:04:51,817 --> 00:04:56,342
+we have multiple options is it the teacher who decides that the one person keeps the notebook
+
+69
+00:04:56,382 --> 00:04:57,663
+and intermediary again
+
+70
+00:04:58,624 --> 00:05:01,006
+but this is the problem because there will be this
+
+71
+00:05:02,007 --> 00:05:05,210
+we will be trusting only one person it's not it's not good
+
+72
+00:05:06,031 --> 00:05:06,451
+what about
+
+73
+00:05:07,892 --> 00:05:13,954
+taking turns like asking who is next who is the real student again we don't use the taking
+
+74
+00:05:13,994 --> 00:05:20,056
+turns what about the voting one person online can pretend to be thousand people so if we do
+
+75
+00:05:20,096 --> 00:05:23,978
+the voting like thousand people can come and vote for their own
+
+76
+00:05:25,278 --> 00:05:26,779
+attacker which is also a
+
+77
+00:05:29,525 --> 00:05:32,427
+not good and what they actually bitcoin does
+
+78
+00:05:33,267 --> 00:05:33,407
+it
+
+79
+00:05:34,167 --> 00:05:40,670
+uh you it works like a lottery it's very strange it's a lottery in bitcoin to get paid
+
+80
+00:05:41,370 --> 00:05:47,113
+it's like a lottery you win or you don't win okay and then it might be confusing for you why
+
+81
+00:05:47,153 --> 00:05:51,775
+then there are so many bitcoin mining stations bitcoin mining farms
+
+82
+00:05:52,635 --> 00:05:54,055
+if it's lottery why
+
+83
+00:05:55,536 --> 00:05:57,536
+why they have big big
+
+84
+00:05:58,416 --> 00:06:00,216
+pools of devices so
+
+85
+00:06:02,317 --> 00:06:07,758
+instead I will explain why this is so anyone may try since it's a lottery every ticket costs
+
+86
+00:06:07,798 --> 00:06:12,679
+real computer work this is the only thing okay you can with your mobile phone
+
+87
+00:06:13,379 --> 00:06:14,219
+be a miner
+
+88
+00:06:15,419 --> 00:06:17,940
+mining the Bitcoin creating the new
+
+89
+00:06:19,740 --> 00:06:20,580
+uh document and
+
+90
+00:06:22,121 --> 00:06:26,343
+by chance as a lottery you can actually go get some
+
+91
+00:06:27,484 --> 00:06:27,584
+uh
+
+92
+00:06:28,304 --> 00:06:33,506
+incentive from the bitcoin that's the idea that's the philosophy of a bitcoin okay but of course
+
+93
+00:06:33,666 --> 00:06:38,909
+it costs a computer work meaning that you have to spend some energy some of your cpu powers
+
+94
+00:06:38,949 --> 00:06:40,409
+that we will be discussing uh
+
+95
+00:06:41,570 --> 00:06:47,072
+very soon so the bitcoin's answer is that let you let anyone to try but make every try cost
+
+96
+00:06:47,152 --> 00:06:48,113
+real work otherwise
+
+97
+00:06:48,933 --> 00:06:51,215
+uh people can come and just just join
+
+98
+00:06:51,996 --> 00:06:58,621
+if it is free it's not actually free to attend okay we'll see you have to pay some energy so
+
+99
+00:07:00,382 --> 00:07:00,462
+uh
+
+100
+00:07:01,603 --> 00:07:06,427
+anyone may write next page but every try must cost the real work
+
+101
+00:07:07,147 --> 00:07:13,472
+and in this case the the the role of a miner we call them miners the guys who actually uh
+
+102
+00:07:14,993 --> 00:07:17,235
+mint we call the mint of the bitcoin but
+
+103
+00:07:18,096 --> 00:07:19,657
+about this I will tell you a bit later.
+
+104
+00:07:20,038 --> 00:07:26,765
+The miner is not just the participant, they are a very important part of the
+
+105
+00:07:27,146 --> 00:07:29,008
+decentralized system like Bitcoin.
+
+106
+00:07:29,068 --> 00:07:35,035
+They simultaneously serve as the validating accountants of the system.
+
+107
+00:07:35,555 --> 00:07:40,956
+its security guards, its currency issuers and in many ways its decentralized governance body
+
+108
+00:07:40,996 --> 00:07:47,818
+so actually these members of the blockchain they are actually the governance body their role
+
+109
+00:07:47,878 --> 00:07:53,200
+is not passive they are active they should be always online they are economically driven function
+
+110
+00:07:53,240 --> 00:07:58,841
+because they get paid for doing this work and then this provides the trust and security of
+
+111
+00:07:59,161 --> 00:08:01,422
+the decentralized ledgers like a bitcoin
+
+112
+00:08:02,423 --> 00:08:08,314
+which has to operate. That's why people trust and invest a lot of money on a Bitcoin.
+
+113
+00:08:09,135 --> 00:08:10,518
+The role of a miner is
+
+114
+00:08:11,517 --> 00:08:17,319
+very complex okay just run instead of just running the computer actually they do a lot of stuff
+
+115
+00:08:17,379 --> 00:08:18,940
+we'll be discussing this today
+
+116
+00:08:19,720 --> 00:08:24,222
+and they are they actually the accountants they they validate all the transactions that's going
+
+117
+00:08:24,322 --> 00:08:28,103
+on in the in the network so they check every single of it
+
+118
+00:08:29,304 --> 00:08:31,084
+they protect the ledger's history
+
+119
+00:08:31,985 --> 00:08:37,827
+they mint that issues the new currency they they create the money okay they
+
+120
+00:08:38,856 --> 00:08:40,138
+They create the Bitcoin.
+
+121
+00:08:40,158 --> 00:08:42,361
+It's very strange idea. We'll study this again.
+
+122
+00:08:43,222 --> 00:08:47,128
+And these are the governance who will shape the network status, the future.
+
+123
+00:08:47,949 --> 00:08:51,514
+It's a system of very elegantly designed incentives where
+
+124
+00:08:52,537 --> 00:08:53,057
+miners
+
+125
+00:08:53,838 --> 00:08:54,758
+pursue the
+
+126
+00:08:55,478 --> 00:08:59,040
+the profit otherwise they will not be the member of the system
+
+127
+00:08:59,760 --> 00:09:05,463
+they need some some incentive okay that's also provides a security it's very interesting idea
+
+128
+00:09:05,903 --> 00:09:10,605
+you get paid and then you secure the system the integrity and the operational power of the
+
+129
+00:09:10,665 --> 00:09:15,928
+system because if you if the miners were not there system will not operate okay system will
+
+130
+00:09:16,008 --> 00:09:17,929
+not operate if there are no miners
+
+131
+00:09:18,749 --> 00:09:24,555
+and entire decentralized network would stop if we don't have it so miners are very important
+
+132
+00:09:25,176 --> 00:09:30,401
+miners are important for the decentralization so that the no single entity will control the
+
+133
+00:09:30,441 --> 00:09:37,307
+system there should be many of the miners if we let it to the just a handful of people to decide
+
+134
+00:09:37,367 --> 00:09:40,550
+the mining they can actually attack the system and that's why
+
+135
+00:09:41,951 --> 00:09:47,593
+they are very important the security they make the computational expensive to change the previous
+
+136
+00:09:47,633 --> 00:09:51,034
+transactions that's what we're going to study and then the consensus
+
+137
+00:09:51,774 --> 00:09:58,657
+issue where they ensure that all nodes on the network they agree on the state okay if you
+
+138
+00:09:58,737 --> 00:09:58,837
+are
+
+139
+00:10:00,542 --> 00:10:01,763
+validating some transaction
+
+140
+00:10:03,024 --> 00:10:08,946
+you alone as a miner cannot decide there is a consensus there is a agreement between all the
+
+141
+00:10:09,026 --> 00:10:13,989
+other miners in the network they have to come to one agreement and then after that they can
+
+142
+00:10:14,069 --> 00:10:14,509
+actually
+
+143
+00:10:15,910 --> 00:10:16,690
+they can actually
+
+144
+00:10:17,944 --> 00:10:20,985
+agree on the transaction and the block will be made okay
+
+145
+00:10:21,705 --> 00:10:28,608
+but creating a block involves a lot of algorithms a lot of steps but I want to explain
+
+146
+00:10:28,648 --> 00:10:30,648
+it with a simpler simpler
+
+147
+00:10:31,409 --> 00:10:38,011
+example so I will show you a live demo now we'll be using this website where it's very
+
+148
+00:10:38,051 --> 00:10:41,432
+interesting in this website we'll see one second
+
+149
+00:10:44,160 --> 00:10:47,923
+we'll see that every block number can be inserted.
+
+150
+00:10:48,423 --> 00:10:50,784
+And then there is strange number called nonce.
+
+151
+00:10:51,185 --> 00:10:55,607
+And here you put some data and eventually you get some hash, okay?
+
+152
+00:10:55,947 --> 00:11:00,430
+Even if you have nothing, it has also its hash value, as you can see from this image.
+
+153
+00:11:01,171 --> 00:11:02,071
+And the goal
+
+154
+00:11:02,852 --> 00:11:03,952
+of the miner
+
+155
+00:11:04,873 --> 00:11:11,577
+in the mining phase, since everyone can do the mining, the goal is to find the very
+
+156
+00:11:11,637 --> 00:11:12,378
+small hash
+
+157
+00:11:13,319 --> 00:11:17,321
+that takes millions of tries and there is no shortcut.
+
+158
+00:11:17,601 --> 00:11:23,463
+You have to try millions of times in order to get the short hash.
+
+159
+00:11:23,844 --> 00:11:25,845
+It's not easy with just this image.
+
+160
+00:11:25,865 --> 00:11:27,825
+I need to show you how to do it.
+
+161
+00:11:27,865 --> 00:11:29,046
+Let's open the website.
+
+162
+00:11:35,413 --> 00:11:37,295
+is this guy and there
+
+163
+00:11:38,135 --> 00:11:44,920
+i like this website is very clean is very simple but yet is very powerful so i will start
+
+164
+00:11:45,061 --> 00:11:48,944
+from the hash you should already know what is hash so hash is
+
+165
+00:11:49,864 --> 00:11:50,004
+uh
+
+166
+00:11:51,105 --> 00:11:54,508
+some algorithm that converts whatever text you insert like one
+
+167
+00:11:55,629 --> 00:12:00,652
+one has its own hash two as its own hash, three as its own hash.
+
+168
+00:12:01,292 --> 00:12:05,294
+And look at the numbers. So four is greater than d.
+
+169
+00:12:05,314 --> 00:12:09,197
+No, no, four is not greater than d.
+
+170
+00:12:09,617 --> 00:12:11,718
+So six is greater than
+
+171
+00:12:13,159 --> 00:12:15,040
+four. You see, the hash four.
+
+172
+00:12:15,140 --> 00:12:20,303
+So this hash is smaller than the hash of the value one, for instance.
+
+173
+00:12:20,323 --> 00:12:22,424
+So I'm just giving you the basics.
+
+174
+00:12:23,404 --> 00:12:29,649
+And when you look at the block, block consists of many things, but for us what is interesting
+
+175
+00:12:29,729 --> 00:12:35,274
+now is the block number. So if it is the first block or the second block or the third block,
+
+176
+00:12:35,975 --> 00:12:37,916
+every block has its own nonce.
+
+177
+00:12:38,076 --> 00:12:38,437
+Nonce,
+
+178
+00:12:39,297 --> 00:12:43,081
+remember, is just some kind of number, integer number, some kind of number.
+
+179
+00:12:43,721 --> 00:12:44,402
+That number
+
+180
+00:12:45,383 --> 00:12:51,809
+has no meaning. it's like the random value okay it's a random value that
+
+181
+00:12:51,989 --> 00:12:58,497
+allows us allows us to find the hash that is small enough
+
+182
+00:12:59,117 --> 00:13:01,720
+okay small enough so in your homework
+
+183
+00:13:02,481 --> 00:13:06,345
+i will give you one exercise and maybe i can explain it now
+
+184
+00:13:07,374 --> 00:13:07,754
+And then
+
+185
+00:13:08,534 --> 00:13:14,116
+later you will see what I will tell you is that I will ask you to take your student
+
+186
+00:13:14,596 --> 00:13:16,456
+ID.
+
+187
+00:13:17,676 --> 00:13:19,857
+Maybe it's my student ID.
+
+188
+00:13:19,877 --> 00:13:20,357
+And then
+
+189
+00:13:21,397 --> 00:13:22,617
+you have your data, right?
+
+190
+00:13:23,518 --> 00:13:25,578
+And then you become a minor now.
+
+191
+00:13:26,058 --> 00:13:29,299
+So your job will be, your job will be,
+
+192
+00:13:31,047 --> 00:13:37,571
+finding the nonce that generates a hash with
+
+193
+00:13:38,452 --> 00:13:42,754
+two zeros two leading zeros so your job will be this okay and then uh
+
+194
+00:13:44,965 --> 00:13:47,846
+you can actually click on this button, mine.
+
+195
+00:13:48,326 --> 00:13:53,987
+And when you do it, it will find the hash that is with four zeros, which is already doing the
+
+196
+00:13:54,027 --> 00:14:00,809
+job for you, okay? The computer is doing the mining for you and is finding the four zeros
+
+197
+00:14:00,849 --> 00:14:01,089
+that
+
+198
+00:14:02,370 --> 00:14:03,670
+I asked for the homework.
+
+199
+00:14:03,730 --> 00:14:06,891
+But your job will be to find the two zeros.
+
+200
+00:14:07,491 --> 00:14:09,592
+And do you know how you're going to do this?
+
+201
+00:14:09,972 --> 00:14:12,372
+I will explain, of course, in the homework.
+
+202
+00:14:12,732 --> 00:14:14,473
+You have to start with number one.
+
+203
+00:14:15,728 --> 00:14:16,969
+Did you get the two zeros?
+
+204
+00:14:17,289 --> 00:14:20,151
+No. Try with the two, number two.
+
+205
+00:14:21,472 --> 00:14:22,793
+Why I'm giving you this homework?
+
+206
+00:14:22,853 --> 00:14:24,855
+Because you will understand how the miners
+
+207
+00:14:25,796 --> 00:14:27,977
+go crazy every single day to find these numbers.
+
+208
+00:14:27,997 --> 00:14:33,982
+Look, two, no, three, four, five, six, seven, eight, nine,
+
+209
+00:14:34,842 --> 00:14:40,267
+10, 11, 12. Okay, I will not tell you the number now.
+
+210
+00:14:41,387 --> 00:14:41,908
+Okay, oh.
+
+211
+00:14:43,075 --> 00:14:43,736
+Okay, there was,
+
+212
+00:14:44,536 --> 00:14:49,039
+with 114, I saw one zero. Still not the solution, okay?
+
+213
+00:14:49,480 --> 00:14:51,241
+Who decides how many zeros?
+
+214
+00:14:51,461 --> 00:14:53,383
+I am deciding for the homework, okay?
+
+215
+00:14:53,423 --> 00:14:57,986
+I'm saying it must have two zeros, which will be very difficult for some students.
+
+216
+00:14:58,366 --> 00:15:03,190
+It will be unlucky. Last year, when I teach this course, let me
+
+217
+00:15:04,551 --> 00:15:05,031
+find it.
+
+218
+00:15:07,848 --> 00:15:09,489
+I teach this course also in the master's
+
+219
+00:15:10,230 --> 00:15:12,972
+degree, but master's degree course is quite
+
+220
+00:15:14,393 --> 00:15:18,717
+different than yours because they don't go into much detail.
+
+221
+00:15:20,258 --> 00:15:22,320
+So what was
+
+222
+00:15:23,081 --> 00:15:24,262
+last year? So last year
+
+223
+00:15:25,042 --> 00:15:30,227
+when I gave tasks to the students, they had to get their student's ID and
+
+224
+00:15:31,728 --> 00:15:33,770
+they had to try their
+
+225
+00:15:36,932 --> 00:15:42,393
+They had to find these two hash, double hash, but some students were very lucky because their
+
+226
+00:15:42,493 --> 00:15:44,774
+number was quite easy to find.
+
+227
+00:15:46,294 --> 00:15:51,215
+There were some students who had a very hard because they had to actually try many, many numbers.
+
+228
+00:15:51,495 --> 00:15:55,616
+Also in your case will be some students will be lucky to find it as soon as possible.
+
+229
+00:15:56,196 --> 00:15:57,817
+Some students will have a difficulty.
+
+230
+00:16:03,078 --> 00:16:03,318
+No.
+
+231
+00:16:04,260 --> 00:16:04,540
+20,
+
+232
+00:16:05,902 --> 00:16:06,042
+21,
+
+233
+00:16:07,003 --> 00:16:08,625
+22, 23,
+
+234
+00:16:09,346 --> 00:16:09,747
+24.
+
+235
+00:16:10,608 --> 00:16:15,354
+I promise you I will not spend the whole lecture by doing this, but I just wanted to show you.
+
+236
+00:16:15,394 --> 00:16:16,595
+Maybe I will be lucky.
+
+237
+00:16:17,676 --> 00:16:18,157
+Oh, no.
+
+238
+00:16:19,780 --> 00:16:23,301
+But again, I will tell you the details, not now, okay?
+
+239
+00:16:23,681 --> 00:16:25,221
+When you see the homework, you will see it.
+
+240
+00:16:25,301 --> 00:16:25,441
+But
+
+241
+00:16:26,161 --> 00:16:28,142
+what I'm showing you now is
+
+242
+00:16:28,982 --> 00:16:34,103
+the work of a miner. So miner doesn't sit with the computer, he tries every number.
+
+243
+00:16:34,123 --> 00:16:38,403
+So what he does, he writes some small program that will try
+
+244
+00:16:39,464 --> 00:16:41,284
+all the different numbers
+
+245
+00:16:42,604 --> 00:16:46,105
+and try to find the hash by clicking on the mine.
+
+246
+00:16:47,461 --> 00:16:54,345
+like this okay this one you see it it spent some time to think there is a mathematics behind
+
+247
+00:16:54,425 --> 00:16:56,687
+it to find it so he has to do a lot of stuff
+
+248
+00:16:57,487 --> 00:17:04,451
+uh random number guesses to find the hash and this requires some cpu power so when
+
+249
+00:17:04,471 --> 00:17:09,214
+you do this your computer has to do some calculation at least some random calculation to find
+
+250
+00:17:09,234 --> 00:17:11,876
+this number as i did manually like one
+
+251
+00:17:12,750 --> 00:17:17,595
+two, three, four, compare, five, compare, six, compare.
+
+252
+00:17:17,615 --> 00:17:19,096
+So he's doing some mathematics, okay?
+
+253
+00:17:19,456 --> 00:17:25,002
+So this requires some power and machines are quite today automatic.
+
+254
+00:17:25,022 --> 00:17:26,543
+You can write the problem to do this.
+
+255
+00:17:26,563 --> 00:17:29,386
+You can actually write the problem in Python to do this.
+
+256
+00:17:29,466 --> 00:17:29,806
+And then it
+
+257
+00:17:30,888 --> 00:17:31,148
+keeps
+
+258
+00:17:31,929 --> 00:17:34,731
+looking for a number. Finding four zeros
+
+259
+00:17:35,632 --> 00:17:36,874
+It's different from my homework.
+
+260
+00:17:37,314 --> 00:17:40,338
+Finding four zeros is not also that difficult.
+
+261
+00:17:40,358 --> 00:17:42,821
+Look, when I do it, it's not that difficult.
+
+262
+00:17:42,841 --> 00:17:44,443
+The computer is able to do it.
+
+263
+00:17:45,024 --> 00:17:48,388
+But the Bitcoin doesn't ask you for four zeros.
+
+264
+00:17:48,508 --> 00:17:50,290
+It would be quite easy. Everyone can do it.
+
+265
+00:17:50,811 --> 00:17:52,052
+Bitcoin asks for...
+
+266
+00:17:53,033 --> 00:17:59,036
+20 leading zeros and then it will be very difficult to find and today we'll cover all of this
+
+267
+00:17:59,176 --> 00:18:06,099
+okay for now just remember uh the idea the idea is a lottery okay you don't know which one
+
+268
+00:18:06,119 --> 00:18:09,941
+will fit you can even start from 1 million and then
+
+269
+00:18:10,741 --> 00:18:11,001
+keep
+
+270
+00:18:11,862 --> 00:18:17,044
+going down or count from here is also fine okay it's a lottery you decide where to count and
+
+271
+00:18:17,144 --> 00:18:20,146
+it's a lottery how you find the hash because there is no
+
+272
+00:18:21,502 --> 00:18:22,703
+pattern there is no
+
+273
+00:18:24,165 --> 00:18:29,089
+rule that gives you the exact number okay what I called it here there is no shortcut there
+
+274
+00:18:29,109 --> 00:18:30,190
+is no shortcut okay
+
+275
+00:18:31,011 --> 00:18:32,072
+that's what we are going to
+
+276
+00:18:32,853 --> 00:18:33,473
+study today
+
+277
+00:18:34,174 --> 00:18:34,374
+so
+
+278
+00:18:35,335 --> 00:18:36,656
+new words new words
+
+279
+00:18:37,377 --> 00:18:37,517
+so
+
+280
+00:18:39,740 --> 00:18:45,583
+the the miners has to do the mining and we'll see what is the what is the proof of work so
+
+281
+00:18:46,063 --> 00:18:52,326
+the miner every miner in the world they run this loop at the same time okay on its own block
+
+282
+00:18:52,987 --> 00:18:58,249
+so they what do they do they collect they they collect the payments waiting in the main pool
+
+283
+00:18:58,589 --> 00:18:59,170
+main pool
+
+284
+00:19:00,070 --> 00:19:04,552
+it is the collection of the transactions in the pool some kind of pool we said this in the
+
+285
+00:19:04,572 --> 00:19:05,933
+previous class if i'm not wrong
+
+286
+00:19:06,813 --> 00:19:07,354
+and they
+
+287
+00:19:08,174 --> 00:19:08,654
+go there
+
+288
+00:19:10,015 --> 00:19:15,717
+there are hundreds of millions of transactions sometimes here so you do you you pay for a coffee
+
+289
+00:19:16,037 --> 00:19:18,758
+okay you pay for a coffee and your transaction
+
+290
+00:19:19,459 --> 00:19:23,360
+is in the mempool it stays in the mempool until someone validates it
+
+291
+00:19:24,541 --> 00:19:28,923
+you pay for the flowers you pay for the food and everything is in the mempool
+
+292
+00:19:29,823 --> 00:19:29,943
+and
+
+293
+00:19:32,328 --> 00:19:38,679
+The miners on the internet, on the network of blockchain, there are many miners today,
+
+294
+00:19:39,099 --> 00:19:41,784
+they collect all your transactions.
+
+295
+00:19:42,600 --> 00:19:45,061
+based on the fee that you are willing to pay.
+
+296
+00:19:45,161 --> 00:19:50,003
+If you pay less fee for your transaction, your chances to be collected is quite low.
+
+297
+00:19:50,043 --> 00:19:51,223
+We'll study what is this.
+
+298
+00:19:51,603 --> 00:19:56,325
+And then after they collect them, okay, collect your transactions, they build something.
+
+299
+00:19:56,745 --> 00:20:01,247
+They build the transaction zero, pays me, so when they,
+
+300
+00:20:02,067 --> 00:20:05,889
+build it they got the they will pay some money okay
+
+301
+00:20:06,690 --> 00:20:11,752
+and they have to build uh the merkle root you remember the mercury calculation you did the
+
+302
+00:20:12,213 --> 00:20:13,093
+exercise on this
+
+303
+00:20:13,794 --> 00:20:18,036
+and they have to actually calculate the the header values like the hash the previous hash so
+
+304
+00:20:18,076 --> 00:20:23,258
+they have to do some work actually to to build it and then after this building which is not
+
+305
+00:20:23,418 --> 00:20:28,859
+expensive okay in terms of cpu this task is not that expensive the expensive part is this one
+
+306
+00:20:28,879 --> 00:20:32,620
+the one that i told you in the previous slide guys i'm going really fast
+
+307
+00:20:34,000 --> 00:20:39,822
+in a normal class i would teach this in in two three lectures but you're very lucky to have
+
+308
+00:20:39,862 --> 00:20:45,483
+this congested in one one video that's why my videos are not one hour and 20 minutes because
+
+309
+00:20:46,925 --> 00:20:52,693
+i don't have students here no one asking questions i don't see you your faces if you are
+
+310
+00:20:54,375 --> 00:20:56,498
+going behind or if you're not understanding my
+
+311
+00:20:57,379 --> 00:21:00,203
+speech that's why i keep the videos
+
+312
+00:21:03,201 --> 00:21:07,786
+with shorter amount but the content is quite quite a lot so
+
+313
+00:21:08,727 --> 00:21:13,492
+you have to follow if your questions ask also in the in the channel so now
+
+314
+00:21:14,353 --> 00:21:18,757
+they have to try they have to try the nonce okay so
+
+315
+00:21:19,750 --> 00:21:21,933
+they have to find the nodes, which
+
+316
+00:21:22,934 --> 00:21:29,762
+will find the hash that is applied the SHA-256 twice on the 80
+
+317
+00:21:29,802 --> 00:21:32,285
+bytes that he just built, which is expensive.
+
+318
+00:21:33,266 --> 00:21:33,387
+And
+
+319
+00:21:34,620 --> 00:21:40,445
+The system, for instance, in our case, the teacher, I, I tell how many
+
+320
+00:21:41,106 --> 00:21:46,171
+zeros there should be. I told you there should be two zeros, leading zeros, but the system,
+
+321
+00:21:46,191 --> 00:21:47,012
+the blockchain
+
+322
+00:21:47,892 --> 00:21:54,679
+algorithm tells them how small the nonce should, the hash should be for that
+
+323
+00:21:55,219 --> 00:21:58,943
+nonce. So the system tells this and they check.
+
+324
+00:21:59,929 --> 00:22:01,490
+So they did the mathematical operation.
+
+325
+00:22:01,510 --> 00:22:03,150
+Maybe they spent one watt
+
+326
+00:22:03,950 --> 00:22:08,832
+of energy for this in their computer, because computer, when it works, you spare
+
+327
+00:22:09,772 --> 00:22:13,214
+some wattage. And then they spend this much and
+
+328
+00:22:15,234 --> 00:22:18,055
+the system, they check, is it small enough?
+
+329
+00:22:18,596 --> 00:22:22,017
+The Bitcoin blockchain says, is it small or not?
+
+330
+00:22:22,037 --> 00:22:24,978
+So if it is not small, they go back, try.
+
+331
+00:22:25,818 --> 00:22:26,078
+check
+
+332
+00:22:26,858 --> 00:22:33,801
+go back try check okay you see that's the that's the the the difficulty part
+
+333
+00:22:34,101 --> 00:22:40,263
+okay this is called mining all are everything every step is easy mining but we mostly refer
+
+334
+00:22:40,303 --> 00:22:46,425
+to this as a mining because it's the building the block and trying the nonce part after the
+
+335
+00:22:46,465 --> 00:22:48,366
+nonce until the blocks as
+
+336
+00:22:49,206 --> 00:22:56,188
+hash is small enough as the system tells us and then the first miner who succeeds who finds
+
+337
+00:22:56,288 --> 00:23:00,050
+it the first one okay the fastest one he get paid okay
+
+338
+00:23:00,950 --> 00:23:04,991
+he get paid he will share it immediately with the network and the network of
+
+339
+00:23:05,952 --> 00:23:06,772
+miners they will
+
+340
+00:23:08,012 --> 00:23:13,837
+check this and then they say no What you did is fine, your header is fine,
+
+341
+00:23:14,778 --> 00:23:19,883
+your build is fine and your nonce actually is really small enough.
+
+342
+00:23:20,343 --> 00:23:23,387
+They have to verify. Otherwise anyone can come and
+
+343
+00:23:24,127 --> 00:23:30,194
+lie and the system has to accept it and this is bad and then everyone has to
+
+344
+00:23:30,814 --> 00:23:32,957
+validate. And this thing is called proof of work.
+
+345
+00:23:33,497 --> 00:23:39,980
+it's a block hash small enough to show that a great many tries were made so
+
+346
+00:23:40,580 --> 00:23:46,682
+to show that the people actually worked for it they spent some energy for it it's a very strange
+
+347
+00:23:46,762 --> 00:23:47,302
+idea
+
+348
+00:23:48,403 --> 00:23:53,745
+it's like wasting energy almost like wasting energy because we have to show that we tried enough
+
+349
+00:23:54,225 --> 00:24:00,687
+energy to do this but there is idea behind this okay so nobody why we have why we have this
+
+350
+00:24:02,812 --> 00:24:05,773
+idea behind this because nobody should be able to fake it.
+
+351
+00:24:06,253 --> 00:24:12,634
+Okay. If you want to fake it, like if you found the number non, somehow the only way by spending
+
+352
+00:24:12,674 --> 00:24:19,216
+in energy. Okay. If someone wants to attack the system by saying that, uh, I want to, I got,
+
+353
+00:24:19,396 --> 00:24:23,057
+I got, I got paid like a hundred thousand Bitcoins from someone else.
+
+354
+00:24:23,117 --> 00:24:24,757
+And they want to fake this transaction.
+
+355
+00:24:25,217 --> 00:24:30,639
+They have to do work. Like they have to spend a lot of energy, which is, uh, which is not easy.
+
+356
+00:24:30,679 --> 00:24:30,979
+Okay.
+
+357
+00:24:32,386 --> 00:24:38,571
+And anyone on the internet, on the blockchain, on the blockchain members, they can actually
+
+358
+00:24:38,631 --> 00:24:42,034
+check it, check it. Checking is very cheap, okay?
+
+359
+00:24:42,594 --> 00:24:45,497
+How do I check? Like in my previous website as a teacher.
+
+360
+00:24:47,058 --> 00:24:48,219
+If you find the number,
+
+361
+00:24:49,400 --> 00:24:49,860
+where is my, one
+
+362
+00:24:51,521 --> 00:24:51,682
+second.
+
+363
+00:24:56,225 --> 00:24:59,508
+Where is it? Hmm.
+
+364
+00:25:07,162 --> 00:25:07,322
+So
+
+365
+00:25:08,563 --> 00:25:08,863
+in this
+
+366
+00:25:09,764 --> 00:25:11,506
+case, as a teacher, how do I check it?
+
+367
+00:25:11,526 --> 00:25:12,827
+I just look at this number.
+
+368
+00:25:13,067 --> 00:25:15,809
+If you have two zeros, your homework is validated.
+
+369
+00:25:16,189 --> 00:25:17,851
+So checking is very cheap.
+
+370
+00:25:18,211 --> 00:25:20,733
+Finding is difficult. Finding is like
+
+371
+00:25:21,874 --> 00:25:23,095
+looking for this.
+
+372
+00:25:24,176 --> 00:25:25,798
+I should have a slide on this also.
+
+373
+00:25:28,740 --> 00:25:30,261
+So checking is...
+
+374
+00:25:32,051 --> 00:25:33,712
+Have you ever lost your
+
+375
+00:25:37,853 --> 00:25:38,773
+bag numbers?
+
+376
+00:25:40,294 --> 00:25:43,235
+Sometimes if you forget the number, what do you usually do?
+
+377
+00:25:43,455 --> 00:25:44,175
+You do this.
+
+378
+00:25:45,356 --> 00:25:48,997
+So you do this. So you try with 000.
+
+379
+00:25:49,377 --> 00:25:53,239
+Does it open it? No. You try with 0, 0, 1.
+
+380
+00:25:53,319 --> 00:25:58,842
+Does it open? No. You try with 0, 0, 2, 3, 4, 5, 6, 7, 8.
+
+381
+00:25:59,262 --> 00:26:01,503
+You have to try at least 999 times.
+
+382
+00:26:01,683 --> 00:26:04,044
+Okay. So you have to guess.
+
+383
+00:26:05,005 --> 00:26:09,507
+Same thing here. You have to guess and then I just check if your guess is correct or not.
+
+384
+00:26:10,547 --> 00:26:15,188
+there will be some smart students or lazy students to do it in a different way but we will
+
+385
+00:26:15,208 --> 00:26:21,870
+discuss this okay when the time arrives so the mining is the loop proof of work is the
+
+386
+00:26:21,910 --> 00:26:28,672
+small hash it leaves behind we call it proof of work okay this is actually the proof is the
+
+387
+00:26:28,772 --> 00:26:34,494
+nose that you found but it's not only about the nose it's a whole algorithm the algorithm the
+
+388
+00:26:34,514 --> 00:26:40,055
+bitcoin is based on where you have to spend a lot of energy The algorithm
+
+389
+00:26:40,756 --> 00:26:45,918
+is the whole steps. Actually, we refer to the whole steps as a proof of work algorithm.
+
+390
+00:26:47,079 --> 00:26:50,980
+And the proof of work noun is actually the nonce, okay?
+
+391
+00:26:51,261 --> 00:26:54,842
+The number. And why am I referring to this a lot?
+
+392
+00:26:54,922 --> 00:27:00,304
+Because the proof of work is very important idea so after finishing this course you have to
+
+393
+00:27:00,744 --> 00:27:07,326
+understand what what is the proof of work because when we study the the next topic proof of
+
+394
+00:27:07,727 --> 00:27:08,467
+stake which is
+
+395
+00:27:09,387 --> 00:27:11,988
+the algorithm of the ethereum okay
+
+396
+00:27:12,733 --> 00:27:19,060
+it's the ethereum versus the bitcoin this is the biggest difference between the bitcoin and
+
+397
+00:27:19,160 --> 00:27:24,426
+ethereum and all the coins that you have in in this life now we have more than thousands of
+
+398
+00:27:24,486 --> 00:27:28,090
+coins all they based on either of this okay either on
+
+399
+00:27:29,152 --> 00:27:34,437
+proof of stake or in the proof of work and we'll start this is a very interesting idea here
+
+400
+00:27:34,558 --> 00:27:39,863
+in order to do the mining you need very powerful computers instead in the proof of stake you
+
+401
+00:27:39,903 --> 00:27:46,009
+don't need computers here the power doesn't make sense here the stake is important how much
+
+402
+00:27:46,109 --> 00:27:52,255
+money you are willing to sacrifice is will be your stake okay it's very interesting idea guys
+
+403
+00:27:52,955 --> 00:27:57,798
+hope we will reach this point at some point but let's first understand what the proof of work
+
+404
+00:27:57,959 --> 00:28:03,222
+what is this okay now you know it is some kind of algorithm is to go through all these steps
+
+405
+00:28:03,582 --> 00:28:07,505
+and you have the basic idea now we'll go into more details okay so
+
+406
+00:28:09,630 --> 00:28:10,971
+hard to find
+
+407
+00:28:11,672 --> 00:28:14,194
+and easy to check. That's what I said earlier.
+
+408
+00:28:14,775 --> 00:28:19,979
+It will be very difficult for you to find that number, but for me it will be easy to check
+
+409
+00:28:20,080 --> 00:28:20,580
+because
+
+410
+00:28:21,321 --> 00:28:25,625
+as a miner, you have to find nodes that makes the hash small enough, so you have to do a lot
+
+411
+00:28:25,685 --> 00:28:30,629
+of work. Then other node like a teacher, I just check that it does or not.
+
+412
+00:28:30,890 --> 00:28:31,730
+That's it, very easy.
+
+413
+00:28:32,491 --> 00:28:39,117
+the work that you have to do today for this block for instance is an example you have to find
+
+414
+00:28:39,137 --> 00:28:41,159
+5.7 10 to the power 23 hashes
+
+415
+00:28:45,337 --> 00:28:47,498
+You see, it's very, very difficult.
+
+416
+00:28:48,218 --> 00:28:50,219
+I'm not asking to find the hash of this.
+
+417
+00:28:50,339 --> 00:28:52,641
+If we find it, guys, we'll be very rich in this course.
+
+418
+00:28:53,121 --> 00:28:55,942
+We'll have a Bitcoin, three Bitcoins for this work.
+
+419
+00:28:56,403 --> 00:28:57,023
+I'm not asking
+
+420
+00:28:59,244 --> 00:29:00,705
+the bribe for this course.
+
+421
+00:29:01,045 --> 00:29:06,688
+I will be asking only just two leading zeros, which doesn't cost money, which will just cost
+
+422
+00:29:06,708 --> 00:29:07,168
+your time.
+
+423
+00:29:08,430 --> 00:29:14,152
+And in reality, in the Bitcoin today, with this block, if you want to find, you need to find
+
+424
+00:29:14,432 --> 00:29:19,614
+this many hashes. Of course, you will not try all of them, which is very
+
+425
+00:29:20,795 --> 00:29:21,375
+expensive.
+
+426
+00:29:23,397 --> 00:29:23,777
+It might
+
+427
+00:29:24,718 --> 00:29:25,539
+also produce
+
+428
+00:29:26,339 --> 00:29:30,463
+this number even in the middle, because you don't have to try all the numbers.
+
+429
+00:29:30,503 --> 00:29:31,323
+Maybe the number is
+
+430
+00:29:32,164 --> 00:29:36,588
+hidden as a first value, is hidden in the middle, hidden in the last
+
+431
+00:29:37,328 --> 00:29:39,430
+number, so we'll see this, okay?
+
+432
+00:29:39,950 --> 00:29:45,595
+So we have to do a lot of work to find it, and it's a lottery, so it's a lottery to find it.
+
+433
+00:29:45,715 --> 00:29:51,479
+Again, if something is not clear, just, guys, keep watching the video till the end, It will
+
+434
+00:29:51,499 --> 00:29:56,341
+make sense at the end. After all of the video, if you have still questions, you can always
+
+435
+00:29:57,202 --> 00:30:01,683
+ask me on the question and answer section.
+
+436
+00:30:02,764 --> 00:30:06,305
+If someone cheats while doing this, like students will try to cheat, the
+
+437
+00:30:07,006 --> 00:30:10,327
+block with big hash is thrown away by everyone.
+
+438
+00:30:10,647 --> 00:30:14,130
+So I just look at your number and I know how to find it.
+
+439
+00:30:14,270 --> 00:30:19,154
+If it doesn't have two leading zeros, your homework will get zero point, okay?
+
+440
+00:30:19,455 --> 00:30:20,816
+The cheat is caught at once.
+
+441
+00:30:20,916 --> 00:30:25,039
+I just look at your number and I can easily find that you cheated or not, okay?
+
+442
+00:30:25,520 --> 00:30:26,441
+So that's the idea.
+
+443
+00:30:28,568 --> 00:30:29,789
+The number of tries
+
+444
+00:30:30,649 --> 00:30:34,951
+is 5.71023 is actually
+
+445
+00:30:35,871 --> 00:30:38,832
+how it's computed. We'll discuss in the next slides.
+
+446
+00:30:39,193 --> 00:30:42,254
+So writing the block is hard, checking it's very easy.
+
+447
+00:30:43,074 --> 00:30:44,635
+And why this protects
+
+448
+00:30:45,435 --> 00:30:51,879
+the past? Because in the lecture three, I told you that the change of an old payment, like
+
+449
+00:30:51,999 --> 00:30:58,223
+if you want to change some transaction in the past, say that you didn't get paid like two Bitcoins,
+
+450
+00:30:58,243 --> 00:31:00,705
+but you got paid four Bitcoins by someone else.
+
+451
+00:31:00,785 --> 00:31:04,908
+If you want to change the two to the four, the blocks has changes.
+
+452
+00:31:05,188 --> 00:31:08,130
+You saw this, right? If you change the number that has changes.
+
+453
+00:31:10,280 --> 00:31:15,342
+the link that connects the different blocks together, because they all contain the previous
+
+454
+00:31:15,442 --> 00:31:18,183
+hash, also this link breaks, okay?
+
+455
+00:31:18,583 --> 00:31:25,026
+The cheater must redo the puzzle for that block and for the other block, every block after
+
+456
+00:31:25,106 --> 00:31:29,087
+it, okay? Maybe I will show you this with an example, because it's very important.
+
+457
+00:31:29,667 --> 00:31:32,108
+So our powerful website
+
+458
+00:31:33,189 --> 00:31:35,930
+has the means to do this. So open the website.
+
+459
+00:31:38,030 --> 00:31:39,711
+So you go to the blockchain, okay?
+
+460
+00:31:41,080 --> 00:31:44,761
+and in the blockchain. So let's assume here Aziz
+
+461
+00:31:45,581 --> 00:31:46,141
+spent,
+
+462
+00:31:48,481 --> 00:31:51,502
+gave to Botter 50 Bitcoin,
+
+463
+00:31:53,142 --> 00:31:53,422
+okay?
+
+464
+00:31:55,663 --> 00:31:56,383
+Yasur
+
+465
+00:31:58,243 --> 00:31:58,663
+gave
+
+466
+00:32:00,783 --> 00:32:02,724
+Aziz 20 Bitcoin,
+
+467
+00:32:04,344 --> 00:32:05,764
+okay? Et cetera.
+
+468
+00:32:06,644 --> 00:32:07,605
+Here is 10,
+
+469
+00:32:08,805 --> 00:32:09,705
+here is five.
+
+470
+00:32:13,473 --> 00:32:17,319
+These are all the transactions that we have in the blockchain.
+
+471
+00:32:18,020 --> 00:32:18,200
+Why
+
+472
+00:32:19,442 --> 00:32:19,923
+is
+
+473
+00:32:22,006 --> 00:32:25,632
+it red? Red means that the hash
+
+474
+00:32:26,353 --> 00:32:26,874
+doesn't
+
+475
+00:32:28,644 --> 00:32:31,665
+correspond to the rule of the blockchain.
+
+476
+00:32:31,865 --> 00:32:33,206
+What is the rule of the blockchain?
+
+477
+00:32:33,406 --> 00:32:37,708
+For this website is only four leading zeros.
+
+478
+00:32:38,328 --> 00:32:40,349
+Nice, we got it, we found it, okay?
+
+479
+00:32:40,730 --> 00:32:43,451
+So for this transaction, it is this hash.
+
+480
+00:32:44,151 --> 00:32:46,712
+Then we are building the next block now.
+
+481
+00:32:46,912 --> 00:32:49,653
+So people did another transactions.
+
+482
+00:32:49,733 --> 00:32:52,354
+Aziz spent about 10 bitcoins and Justo spent
+
+483
+00:32:53,134 --> 00:32:56,955
+5 bitcoins to Aziz. So they made it in the mempool.
+
+484
+00:32:57,096 --> 00:32:59,236
+I am as a miner. I go to the mempool.
+
+485
+00:32:59,316 --> 00:33:02,657
+I get these two transactions and I keep checking the numbers.
+
+486
+00:33:03,438 --> 00:33:03,538
+One.
+
+487
+00:33:04,398 --> 00:33:04,858
+Did I get
+
+488
+00:33:05,598 --> 00:33:08,543
+four zeros? No. Two. Did I get four zeros?
+
+489
+00:33:08,603 --> 00:33:15,046
+No, three. And I keep doing it and my computer eventually, so it's taking time, you see?
+
+490
+00:33:15,626 --> 00:33:17,287
+So ready to find four zeros.
+
+491
+00:33:17,727 --> 00:33:18,767
+Oh my God, it's struggling.
+
+492
+00:33:19,248 --> 00:33:24,290
+We are, okay, found it. So we are actually using the power of some guy on the internet, their
+
+493
+00:33:24,330 --> 00:33:25,651
+computer. And then
+
+494
+00:33:26,471 --> 00:33:32,114
+another transaction, I have to do the mining again because if I want to build the blockchain.
+
+495
+00:33:32,154 --> 00:33:32,334
+Now,
+
+496
+00:33:33,034 --> 00:33:34,335
+why this is called blockchain?
+
+497
+00:33:35,790 --> 00:33:35,970
+Why?
+
+498
+00:33:36,710 --> 00:33:42,772
+Because we said that every node contains the hash of the previous guy.
+
+499
+00:33:43,292 --> 00:33:45,273
+Here is the previous guy and here is his hash.
+
+500
+00:33:45,793 --> 00:33:46,994
+Here is the previous
+
+501
+00:33:48,054 --> 00:33:49,574
+hash and here is the previous guy.
+
+502
+00:33:49,995 --> 00:33:54,836
+So what is this? This is the chain that connects each block to each other.
+
+503
+00:33:55,596 --> 00:33:57,097
+And assume now, assume,
+
+504
+00:33:58,425 --> 00:34:02,809
+attacker like me, I want to say that botter got not paid 50
+
+505
+00:34:03,769 --> 00:34:07,613
+Bitcoin because I am as a miner, I can actually change the block.
+
+506
+00:34:07,753 --> 00:34:09,614
+Okay. In the blockchain,
+
+507
+00:34:10,375 --> 00:34:12,557
+I can actually change this value to one.
+
+508
+00:34:12,737 --> 00:34:13,918
+What happens if I change it?
+
+509
+00:34:14,598 --> 00:34:15,819
+The hash changes, right?
+
+510
+00:34:16,180 --> 00:34:18,401
+The hash changes. Now,
+
+511
+00:34:19,182 --> 00:34:22,465
+if the hash changes, this previous hash,
+
+512
+00:34:24,907 --> 00:34:25,207
+what is it?
+
+513
+00:34:28,564 --> 00:34:30,427
+Okay, also previous hash also here changed.
+
+514
+00:34:30,467 --> 00:34:33,553
+But the previous hash that I had here also
+
+515
+00:34:35,116 --> 00:34:36,658
+doesn't correspond to this number.
+
+516
+00:34:36,739 --> 00:34:37,961
+This is the new number, okay?
+
+517
+00:34:38,201 --> 00:34:39,083
+So if it was 50...
+
+518
+00:34:41,028 --> 00:34:43,390
+Look, 0008. So let's assume they
+
+519
+00:34:44,271 --> 00:34:46,973
+store it somewhere. So it's kept here.
+
+520
+00:34:47,794 --> 00:34:50,456
+So 0008, something like here, for instance.
+
+521
+00:34:50,896 --> 00:34:52,738
+And then they remember it.
+
+522
+00:34:52,898 --> 00:34:57,462
+The blockchain, the ledger, everyone holding the ledger, they remember this.
+
+523
+00:34:58,042 --> 00:35:02,245
+And then when you change it to 51, this has changes.
+
+524
+00:35:02,566 --> 00:35:03,727
+It doesn't correspond to this.
+
+525
+00:35:03,767 --> 00:35:04,867
+Now the chain is broken.
+
+526
+00:35:05,857 --> 00:35:11,141
+and nobody will trust you but what you have to do now as an attacker so that they would want
+
+527
+00:35:11,181 --> 00:35:12,162
+to trust you
+
+528
+00:35:13,223 --> 00:35:14,564
+you have to go through hell but
+
+529
+00:35:16,205 --> 00:35:23,030
+let's assume you try so you do the mining for this good you got the idea now you have to put
+
+530
+00:35:23,110 --> 00:35:24,011
+this number
+
+531
+00:35:24,891 --> 00:35:26,412
+to the next block
+
+532
+00:35:27,413 --> 00:35:29,775
+the one after it and then do the mining again
+
+533
+00:35:30,810 --> 00:35:32,410
+and then do the mining for the others.
+
+534
+00:35:33,071 --> 00:35:38,212
+And then not only this, and then you have to take all this data that you did, you have to put
+
+535
+00:35:38,232 --> 00:35:38,912
+it on the,
+
+536
+00:35:39,613 --> 00:35:43,754
+all the other ledgers of the miners that is in the blockchain, which is
+
+537
+00:35:44,594 --> 00:35:49,535
+impossible, okay? You cannot just go to the computer of all the miners, attacking them with
+
+538
+00:35:49,715 --> 00:35:50,736
+the virus and then
+
+539
+00:35:51,456 --> 00:35:52,056
+like
+
+540
+00:35:53,296 --> 00:35:54,877
+change their, change their,
+
+541
+00:35:56,415 --> 00:35:59,796
+both chains okay it's not easy but if you do there is a way to do
+
+542
+00:36:00,616 --> 00:36:07,598
+but you have to do the mining for every transaction that follows it okay and then this is a
+
+543
+00:36:07,678 --> 00:36:14,400
+it's a quite quite uh difficult difficult task uh to do so that's why now at the
+
+544
+00:36:14,460 --> 00:36:19,742
+work the cheater must redo the puzzle for that block and every block after it
+
+545
+00:36:20,542 --> 00:36:26,004
+faster than everyone else because if someone else will build another block on top of the blockchain
+
+546
+00:36:26,064 --> 00:36:29,065
+and then you have to change also that one because people
+
+547
+00:36:30,165 --> 00:36:35,607
+keep doing the transaction that's the difficulty part that's why it's almost impossible i'm
+
+548
+00:36:35,647 --> 00:36:38,827
+not saying impossible almost impossible okay
+
+549
+00:36:39,628 --> 00:36:41,488
+so that's the idea now
+
+550
+00:36:44,712 --> 00:36:44,932
+Now,
+
+551
+00:36:46,154 --> 00:36:51,762
+four zeros. So I said for the homework, I will ask for two zeros, but this website is using
+
+552
+00:36:51,822 --> 00:36:54,706
+the four zeros. But who decides these numbers, okay?
+
+553
+00:36:55,106 --> 00:36:58,311
+And what is this? This number is called target, okay?
+
+554
+00:36:58,331 --> 00:37:01,174
+The target is... 256 bit
+
+555
+00:37:02,775 --> 00:37:08,120
+number actually in the Bitcoin is fixed by the rules of the moment.
+
+556
+00:37:08,280 --> 00:37:09,441
+It depends on the moment.
+
+557
+00:37:09,841 --> 00:37:11,703
+Okay, we'll see this very soon.
+
+558
+00:37:12,203 --> 00:37:15,366
+The block is valid only if it is hash
+
+559
+00:37:16,167 --> 00:37:18,649
+read as number is below the target.
+
+560
+00:37:18,829 --> 00:37:25,615
+So if the target says zero zero zero zero six zeros, your hash must be less than this.
+
+561
+00:37:26,447 --> 00:37:29,789
+at that moment because moment changes because sometimes
+
+562
+00:37:30,529 --> 00:37:36,992
+the network says what is it sometimes the network says uh not zero zero
+
+563
+00:37:37,072 --> 00:37:40,234
+zero zero zero but maybe only
+
+564
+00:37:40,994 --> 00:37:41,094
+uh
+
+565
+00:37:42,075 --> 00:37:46,997
+two enough for today maybe four is enough for today we'll see how it decides but that's the
+
+566
+00:37:47,037 --> 00:37:51,620
+that's the idea okay so it's the target we have to reach the target and
+
+567
+00:37:54,639 --> 00:37:58,963
+We will be using this number, so it's red left to right, so
+
+568
+00:37:59,804 --> 00:38:02,767
+two prices. If we have this example, where is it?
+
+569
+00:38:02,787 --> 00:38:03,889
+Yes, it's here.
+
+570
+00:38:05,953 --> 00:38:11,815
+the bits actually is the target we'll see in the next slide so it's this number so the block
+
+571
+00:38:11,895 --> 00:38:18,017
+counts only if this hash is below the target so the hash is here you see so many zeros today
+
+572
+00:38:18,077 --> 00:38:18,557
+is almost
+
+573
+00:38:19,438 --> 00:38:22,399
+quite a lot so this is the hash must be
+
+574
+00:38:23,179 --> 00:38:28,661
+where the target is this the target will be given with some value we'll see how this number
+
+575
+00:38:28,721 --> 00:38:31,702
+is derived okay you can already get an idea it's like
+
+576
+00:38:32,735 --> 00:38:35,257
+C5, C5, 1E,
+
+577
+00:38:36,197 --> 00:38:39,119
+21, 0, and strange, strange number.
+
+578
+00:38:39,139 --> 00:38:40,280
+I will teach you what is this.
+
+579
+00:38:40,760 --> 00:38:46,323
+So, the red is from left to right, again, the little end here, like two prices.
+
+580
+00:38:46,664 --> 00:38:48,825
+The first 19 digits are equal.
+
+581
+00:38:49,065 --> 00:38:51,406
+So, first 19 digits are equal.
+
+582
+00:38:52,387 --> 00:38:54,989
+The hash, 0, where the target has 2.
+
+583
+00:38:55,709 --> 00:38:56,670
+Look here, it has 2.
+
+584
+00:38:57,490 --> 00:38:58,391
+the edge is smaller so
+
+585
+00:38:59,092 --> 00:39:04,238
+look you compare you're comparing the numbers okay just comparing the numbers so if it is smaller
+
+586
+00:39:04,939 --> 00:39:05,259
+your
+
+587
+00:39:06,259 --> 00:39:11,564
+job is fine and you will get paid and how much we'll we'll see again so what is these bits
+
+588
+00:39:11,625 --> 00:39:16,870
+how do we read it how it is uh it is our target so target is actually the bits so
+
+589
+00:39:17,851 --> 00:39:24,698
+target has 64 hexadecimal digits the header has room for four bytes so it's written in a very
+
+590
+00:39:24,758 --> 00:39:28,542
+short way so it's written in this way so in the header if you saw it was uh
+
+591
+00:39:30,224 --> 00:39:30,924
+17, the
+
+592
+00:39:31,865 --> 00:39:36,430
+C5, one in, zero, two, 17, and in little endian.
+
+593
+00:39:36,570 --> 00:39:39,192
+And then if you read the number, actually it will be this.
+
+594
+00:39:39,653 --> 00:39:41,515
+And the first byte will tell us
+
+595
+00:39:42,836 --> 00:39:48,822
+length in bytes. So it says that 23, 17 in hexadecimal is equal to 23.
+
+596
+00:39:49,222 --> 00:39:50,524
+And it's telling us that
+
+597
+00:39:51,785 --> 00:39:52,966
+the length will be
+
+598
+00:39:54,166 --> 00:40:00,450
+23 in bytes. So other three are the digits of that number.
+
+599
+00:40:00,510 --> 00:40:04,032
+So the target is this number 021EC5 followed by 40 zeros
+
+600
+00:40:07,394 --> 00:40:13,360
+So you put the 40 zeros and the 21 EC5, this is the number, okay?
+
+601
+00:40:13,801 --> 00:40:20,648
+So the bits is the target, the packed into four bytes and lower target, the fewer good ashes
+
+602
+00:40:20,768 --> 00:40:22,369
+and harder to work to do this.
+
+603
+00:40:22,409 --> 00:40:25,953
+So the first byte says how long the number is 23 bytes.
+
+604
+00:40:25,973 --> 00:40:27,454
+The other are the,
+
+605
+00:40:30,077 --> 00:40:36,201
+fit the digits to make it uh four text decimal zeros okay and then eventually it should be
+
+606
+00:40:36,461 --> 00:40:42,946
+60 64 digits another example if you have this another number 17 means this is the
+
+607
+00:40:43,346 --> 00:40:49,753
+the exponent part and then this number the coefficient is the starting point after that here
+
+608
+00:40:49,813 --> 00:40:56,401
+comes the other number so the bit is the target so every block in the mempool also
+
+609
+00:40:56,461 --> 00:41:00,887
+contains the difficulty target for that block we'll see it in
+
+610
+00:41:01,708 --> 00:41:02,669
+an example and then
+
+611
+00:41:03,897 --> 00:41:05,037
+this number decides
+
+612
+00:41:06,158 --> 00:41:13,060
+if my hash is accepted by the blockchain okay four is already quite difficult in our website
+
+613
+00:41:13,360 --> 00:41:18,781
+i showed you the website can actually calculate it two i'm giving you as a homework because
+
+614
+00:41:18,941 --> 00:41:23,562
+finding two is not that difficult okay almost not that difficult we'll see who will be unlucky
+
+615
+00:41:23,602 --> 00:41:28,124
+student but it should not be that difficult then four is of course
+
+616
+00:41:28,844 --> 00:41:28,904
+uh
+
+617
+00:41:30,893 --> 00:41:34,715
+uh, five, six, seven, and this much is even difficult to, to find.
+
+618
+00:41:35,055 --> 00:41:37,176
+That's why the mining is not easy guys.
+
+619
+00:41:37,856 --> 00:41:38,057
+So,
+
+620
+00:41:39,117 --> 00:41:46,000
+uh, I, I have this, uh, the Python file, which will take the hash of this, uh,
+
+621
+00:41:46,781 --> 00:41:51,043
+uh, blockchain and it will try to find this and we can do it now.
+
+622
+00:41:51,063 --> 00:41:57,766
+Let me open the code Visual Studio, and then we'll see how long it will take to find this,
+
+623
+00:41:58,447 --> 00:41:59,327
+uh, hash. Okay.
+
+624
+00:42:02,462 --> 00:42:04,083
+That's not the other one,
+
+625
+00:42:06,245 --> 00:42:09,328
+but it's our, our well-known code.
+
+626
+00:42:10,248 --> 00:42:11,649
+So let's open the,
+
+627
+00:42:13,711 --> 00:42:15,653
+let's open the terminal.
+
+628
+00:42:15,833 --> 00:42:16,073
+Okay.
+
+629
+00:42:17,914 --> 00:42:19,035
+And then our job
+
+630
+00:42:21,858 --> 00:42:23,179
+is to do,
+
+631
+00:42:23,999 --> 00:42:24,580
+one second,
+
+632
+00:42:25,360 --> 00:42:27,062
+blockchain hash and the header.
+
+633
+00:42:28,583 --> 00:42:29,364
+So we call it
+
+634
+00:42:30,885 --> 00:42:32,126
+block python.
+
+635
+00:42:37,231 --> 00:42:38,131
+run it like this
+
+636
+00:42:41,533 --> 00:42:46,074
+of course I need to give provide the input and it will be my header
+
+637
+00:42:46,094 --> 00:42:50,736
+okay 91 hex let's check
+
+638
+00:42:52,937 --> 00:42:53,637
+it was quite
+
+639
+00:42:54,418 --> 00:42:54,898
+fast
+
+640
+00:42:56,198 --> 00:42:57,899
+was quite fast
+
+641
+00:42:59,680 --> 00:43:00,540
+why it was fast
+
+642
+00:43:03,653 --> 00:43:05,273
+Ah, because we are just calculating, because
+
+643
+00:43:06,654 --> 00:43:07,434
+it contains the
+
+644
+00:43:09,114 --> 00:43:12,475
+nonce inside, so it has the nonce inside, so it's the hash.
+
+645
+00:43:12,855 --> 00:43:16,636
+But let's change the nonce by just one, okay?
+
+646
+00:43:16,656 --> 00:43:20,417
+Try to change it by one, and you will see the hash also changes.
+
+647
+00:43:22,418 --> 00:43:25,198
+I will give you the files, you can also try at home.
+
+648
+00:43:25,698 --> 00:43:27,899
+Ta-da, the hash is different now, okay?
+
+649
+00:43:27,939 --> 00:43:28,279
+You see,
+
+650
+00:43:30,179 --> 00:43:32,040
+just changing the nonce by one,
+
+651
+00:43:32,958 --> 00:43:39,945
+in value it will it will break the hash and finding that hash will be very really bad and difficult
+
+652
+00:43:40,005 --> 00:43:45,991
+okay but we know it we have the block it's verified so someone found it nonsense inside so
+
+653
+00:43:46,031 --> 00:43:48,314
+we know the notes that's why it was fast so
+
+654
+00:43:49,910 --> 00:43:51,852
+It is in the header and the nonce
+
+655
+00:43:52,653 --> 00:43:59,543
+is this in that file so that someone found it this 3 billion times someone tried for
+
+656
+00:43:59,603 --> 00:44:03,668
+that block for that data they found this hash which is
+
+657
+00:44:05,030 --> 00:44:06,011
+under the
+
+658
+00:44:07,032 --> 00:44:08,453
+uh the requirements
+
+659
+00:44:09,173 --> 00:44:15,815
+of that moment of that moment okay someone at that moment uh decided so with this nonce the
+
+660
+00:44:15,895 --> 00:44:22,497
+hash starts with 20 zeros below the target okay one more and not single
+
+661
+00:44:22,537 --> 00:44:29,500
+zero is left okay one more if you try just one number you lose the the hash okay so it's
+
+662
+00:44:30,300 --> 00:44:31,580
+Not deterministic at all.
+
+663
+00:44:31,741 --> 00:44:32,921
+Not deterministic at all.
+
+664
+00:44:32,941 --> 00:44:36,062
+So nonce will ease our winning ticket.
+
+665
+00:44:36,082 --> 00:44:37,642
+So if you find it, you are the winner.
+
+666
+00:44:37,902 --> 00:44:40,963
+And one number that makes the hash small enough
+
+667
+00:44:41,683 --> 00:44:45,584
+and you will get paid. Okay?
+
+668
+00:44:47,005 --> 00:44:47,105
+And
+
+669
+00:44:49,268 --> 00:44:50,149
+Can you actually
+
+670
+00:44:51,170 --> 00:44:54,354
+try like four million times to find this hash?
+
+671
+00:44:54,414 --> 00:44:58,319
+Can you actually maybe brute force and go through these values?
+
+672
+00:44:58,759 --> 00:45:04,066
+Actually it's not enough because nonce has four bytes and is this enough room to find the block?
+
+673
+00:45:04,206 --> 00:45:04,867
+No, because
+
+674
+00:45:05,888 --> 00:45:06,048
+if...
+
+675
+00:45:06,892 --> 00:45:10,193
+you try the nonces you will try four
+
+676
+00:45:11,174 --> 00:45:17,276
+billion times but the tries needed for this block is actually 5.7 10
+
+677
+00:45:17,997 --> 00:45:20,678
+to the 23 times it's quite a lot okay
+
+678
+00:45:22,078 --> 00:45:25,460
+the nose runs out already at this time because if you
+
+679
+00:45:26,487 --> 00:45:29,189
+the total guess is needed for this, uh,
+
+680
+00:45:30,229 --> 00:45:35,893
+uh, uh, block, because at this moment is this much was, I will show you how to, how to calculate
+
+681
+00:45:35,953 --> 00:45:42,797
+it. But even if you try these guesses per run to four, uh, dot 29, 10
+
+682
+00:45:42,918 --> 00:45:48,101
+to the nine times, which is this many nozzles, you can actually try with this number.
+
+683
+00:45:48,581 --> 00:45:49,842
+You still be less,
+
+684
+00:45:51,183 --> 00:45:54,505
+uh, tries behind the actual number you will be one
+
+685
+00:45:55,269 --> 00:45:57,591
+that's written to the 14 times
+
+686
+00:45:58,292 --> 00:46:00,033
+behind the actual value, okay?
+
+687
+00:46:00,093 --> 00:46:00,814
+It's not easy
+
+688
+00:46:02,935 --> 00:46:05,398
+find that block, okay? Just trying is not easy.
+
+689
+00:46:05,758 --> 00:46:07,299
+That's why the
+
+690
+00:46:08,120 --> 00:46:09,821
+mining difficulty actually
+
+691
+00:46:10,522 --> 00:46:13,424
+fluctuates depending on the network activity.
+
+692
+00:46:13,464 --> 00:46:17,087
+So they automatically, the algorithm of blockchain decides
+
+693
+00:46:17,949 --> 00:46:19,350
+This is the decision, okay?
+
+694
+00:46:19,690 --> 00:46:22,892
+What will be the difficulty on that specific moment?
+
+695
+00:46:22,912 --> 00:46:25,834
+So the miners change other bytes too.
+
+696
+00:46:26,174 --> 00:46:27,815
+Not only this number,
+
+697
+00:46:28,516 --> 00:46:29,336
+when they have
+
+698
+00:46:30,277 --> 00:46:35,700
+4 billion nonces failed, the miner changes few free bytes inside its own transaction zero.
+
+699
+00:46:36,180 --> 00:46:42,484
+So they changed the Merkle root, so the header is new, and 4 million freshers again, you see?
+
+700
+00:46:42,904 --> 00:46:44,986
+Just trying 4 million times is not enough.
+
+701
+00:46:45,506 --> 00:46:50,388
+They have to, if they run out of these numbers, as I told you, they usually run out of these
+
+702
+00:46:50,468 --> 00:46:52,708
+numbers because they have to try this many times.
+
+703
+00:46:53,189 --> 00:46:59,431
+They slightly change some value in their transaction to get to these numbers.
+
+704
+00:46:59,671 --> 00:47:01,471
+Okay. To find the numbers in here.
+
+705
+00:47:01,912 --> 00:47:07,013
+And then if you change something, you will have 4 billion new fresh nonces to try.
+
+706
+00:47:07,694 --> 00:47:09,434
+Maybe with an example, I'll show you this,
+
+707
+00:47:10,595 --> 00:47:11,775
+what I want to say. Okay.
+
+708
+00:47:14,166 --> 00:47:15,767
+In the homework, I'm not going to
+
+709
+00:47:18,809 --> 00:47:20,670
+make it so difficult. So
+
+710
+00:47:21,651 --> 00:47:23,292
+this is your student number, okay?
+
+711
+00:47:23,592 --> 00:47:25,734
+You will try one. You will try two.
+
+712
+00:47:26,034 --> 00:47:27,695
+You will try three. You will try four.
+
+713
+00:47:27,735 --> 00:47:29,076
+You will try five. You will try six.
+
+714
+00:47:29,096 --> 00:47:33,059
+You will try seven. And you will not be able to find the number.
+
+715
+00:47:33,079 --> 00:47:34,700
+At some point, the numbers will run out.
+
+716
+00:47:35,901 --> 00:47:38,242
+And then you say, no, professor, it's not possible to find it.
+
+717
+00:47:38,282 --> 00:47:39,983
+And then I tell you, no,
+
+718
+00:47:41,504 --> 00:47:43,786
+try to change the block number, for instance, two.
+
+719
+00:47:45,756 --> 00:47:46,437
+If you try to,
+
+720
+00:47:47,938 --> 00:47:51,561
+you have again, same 4 million chances to try.
+
+721
+00:47:51,581 --> 00:47:55,964
+Of course, for the homework, I'm not going to tell you, just use the block one, I guess, I
+
+722
+00:47:55,984 --> 00:47:56,144
+will
+
+723
+00:47:57,466 --> 00:48:01,609
+prepare the file, but with one, you should be able to find it.
+
+724
+00:48:01,669 --> 00:48:03,851
+But this gives you an example, okay?
+
+725
+00:48:04,351 --> 00:48:11,175
+If you cannot find with 4 billion times, 4 billion answers, just change something in
+
+726
+00:48:11,215 --> 00:48:14,496
+your data and then keep trying, keep trying.
+
+727
+00:48:14,737 --> 00:48:18,999
+Okay. And difficulty actually increases year by year.
+
+728
+00:48:19,059 --> 00:48:19,339
+It is
+
+729
+00:48:20,119 --> 00:48:20,680
+almost
+
+730
+00:48:21,932 --> 00:48:24,513
+related to the price of
+
+731
+00:48:27,515 --> 00:48:33,058
+Bitcoin, but not always because sometimes the block difficulty
+
+732
+00:48:33,899 --> 00:48:39,662
+goes on a different path and the Bitcoin price goes on a different price, but usually it's
+
+733
+00:48:39,762 --> 00:48:42,643
+supposed to be in this relationship, okay?
+
+734
+00:48:43,124 --> 00:48:44,504
+But not always, not always.
+
+735
+00:48:44,624 --> 00:48:48,687
+If you look at the history of a Bitcoin price, it's not always like this, but
+
+736
+00:48:49,970 --> 00:48:51,857
+This should give you some idea.
+
+737
+00:48:55,013 --> 00:48:57,594
+And now we'll be looking at the difficulty.
+
+738
+00:48:57,614 --> 00:49:04,515
+What's the difficulty? So difficulty that we have seen is just how many times harder today
+
+739
+00:49:04,535 --> 00:49:05,515
+target
+
+740
+00:49:06,395 --> 00:49:08,935
+is than the first of the 2009.
+
+741
+00:49:08,955 --> 00:49:15,577
+So compared to the 2009, since the beginning, how it is difficult today to find the target,
+
+742
+00:49:15,617 --> 00:49:20,157
+the nonce. And every block's header carries, it's in its bits, okay?
+
+743
+00:49:20,177 --> 00:49:21,778
+So the first target,
+
+744
+00:49:22,678 --> 00:49:22,998
+when...
+
+745
+00:49:25,486 --> 00:49:26,310
+the blockchain was
+
+746
+00:49:27,375 --> 00:49:28,682
+started, it was this.
+
+747
+00:49:30,165 --> 00:49:34,246
+Agree, it's easy. The Satoshi Nakamoto was very lucky to find that nonce.
+
+748
+00:49:34,787 --> 00:49:35,647
+But today, it
+
+749
+00:49:36,787 --> 00:49:38,688
+is this. It's quite difficult, okay?
+
+750
+00:49:39,088 --> 00:49:42,349
+Difficulty compared to the first and today's is this number.
+
+751
+00:49:42,429 --> 00:49:44,790
+That's where the number is coming from.
+
+752
+00:49:44,850 --> 00:49:51,472
+Where is it? Yes, it is 5.710 to the 13 is actually this number divided by the hexadecimal.
+
+753
+00:49:51,792 --> 00:49:55,313
+So it is this much time harder compared to the
+
+754
+00:49:57,094 --> 00:49:57,514
+beginning.
+
+755
+00:49:58,414 --> 00:49:58,574
+And
+
+756
+00:50:00,636 --> 00:50:05,000
+that's the idea. So it is now, of course, difficult compared to the past.
+
+757
+00:50:05,060 --> 00:50:07,682
+Why things getting difficult every single year?
+
+758
+00:50:08,143 --> 00:50:09,204
+Because there is a reason.
+
+759
+00:50:09,244 --> 00:50:11,086
+There is a reason called the hash rate.
+
+760
+00:50:11,206 --> 00:50:18,072
+Hash rate is how many hashes the machine or the whole network computers per second.
+
+761
+00:50:18,112 --> 00:50:19,793
+That's depending on the hash rate.
+
+762
+00:50:20,334 --> 00:50:24,197
+So if we have many players in the network is trying to
+
+763
+00:50:25,778 --> 00:50:27,240
+uh uh find the hashes
+
+764
+00:50:28,140 --> 00:50:28,260
+uh
+
+765
+00:50:29,081 --> 00:50:35,106
+if you you want to compare if you want to find it on your laptop you need to you in your laptop
+
+766
+00:50:35,166 --> 00:50:40,490
+with the the power that you have on you have a cpu for instance if you don't have gpu if you
+
+767
+00:50:40,510 --> 00:50:44,674
+don't have an nvidia card on your computer and your laptop usually you don't in laptop
+
+768
+00:50:45,414 --> 00:50:45,534
+and
+
+769
+00:50:46,375 --> 00:50:50,979
+you can only approximately come on approximately one
+
+770
+00:50:52,140 --> 00:50:57,465
+uh million block hashes per second this is called hash rate that's what how many hashes you
+
+771
+00:50:57,485 --> 00:51:00,327
+can try in your computer okay but on the network
+
+772
+00:51:01,148 --> 00:51:07,954
+this many per second is going on okay for this alone if you run it on your laptop trust me
+
+773
+00:51:08,054 --> 00:51:09,355
+some people actually
+
+774
+00:51:10,816 --> 00:51:16,479
+they used CPU to find it in the past because it was easier but now with the laptop you need
+
+775
+00:51:17,900 --> 00:51:20,882
+12 billion years to compute it okay so
+
+776
+00:51:22,042 --> 00:51:23,123
+in the past
+
+777
+00:51:24,164 --> 00:51:27,786
+the older generation they actually
+
+778
+00:51:29,086 --> 00:51:33,169
+were able to do it using their CPUs but today
+
+779
+00:51:36,370 --> 00:51:43,033
+whole network of miners whole network miners will be able to find it only in nine
+
+780
+00:51:43,093 --> 00:51:46,575
+minutes not even one second so we have a lot of miners in the network
+
+781
+00:51:47,995 --> 00:51:53,398
+with their all hash rate together okay it will take nine minutes
+
+782
+00:51:54,282 --> 00:51:56,764
+With your computer, it will take 12 billion years.
+
+783
+00:51:57,465 --> 00:52:00,087
+Today is almost impossible to find it.
+
+784
+00:52:00,107 --> 00:52:03,230
+So we don't use laptops today to do the mining.
+
+785
+00:52:03,250 --> 00:52:06,393
+We use the machines called like miner, the
+
+786
+00:52:07,094 --> 00:52:08,435
+ASICs machines like this.
+
+787
+00:52:08,655 --> 00:52:12,559
+These are specifically designed to do only one job, okay?
+
+788
+00:52:14,200 --> 00:52:18,503
+so it only calculates the hash rate nothing else it doesn't do the microsoft word
+
+789
+00:52:19,243 --> 00:52:26,048
+it doesn't do any other stuff it only calculates and one of these device costs 539
+
+790
+00:52:27,969 --> 00:52:30,211
+dollars i just checked in the amazon so
+
+791
+00:52:31,712 --> 00:52:36,636
+uh if the universe is about 13.8 billion years it's just
+
+792
+00:52:37,606 --> 00:52:38,867
+public estimate
+
+793
+00:52:39,588 --> 00:52:40,228
+the mining
+
+794
+00:52:43,150 --> 00:52:44,631
+is done by also
+
+795
+00:52:47,533 --> 00:52:53,338
+the time would still not be enough for you to try it on your on your laptop so today we don't
+
+796
+00:52:53,438 --> 00:52:57,401
+actually use just one of these devices or one of your laptop we use
+
+797
+00:52:58,121 --> 00:53:02,805
+holds of full of special machines that do nothing else but
+
+798
+00:53:03,726 --> 00:53:06,288
+they do the calculation so now we have this kind of
+
+799
+00:53:09,810 --> 00:53:15,554
+big farms that actually does the mining.
+
+800
+00:53:15,935 --> 00:53:19,017
+Now, I hope you are coming to the point where
+
+801
+00:53:19,838 --> 00:53:21,679
+the idea is, what is mining?
+
+802
+00:53:21,719 --> 00:53:24,401
+What is mining and how do we do the mining?
+
+803
+00:53:24,881 --> 00:53:25,822
+It's not difficult, guys.
+
+804
+00:53:25,902 --> 00:53:27,183
+It's not actually difficult.
+
+805
+00:53:27,243 --> 00:53:32,207
+From now on, you should be able to explain to the guys who speak about Bitcoin and you can
+
+806
+00:53:32,267 --> 00:53:33,668
+ask them what is mining now.
+
+807
+00:53:34,252 --> 00:53:35,012
+you can actually
+
+808
+00:53:35,873 --> 00:53:38,754
+explain, okay? So don't take it too serious.
+
+809
+00:53:38,814 --> 00:53:39,174
+It's not
+
+810
+00:53:41,515 --> 00:53:44,116
+rocket science. It's just some mathematics.
+
+811
+00:53:44,556 --> 00:53:46,617
+Now I hope you got the idea.
+
+812
+00:53:47,377 --> 00:53:52,620
+If you didn't watch the video until here, because in the next section of the videos, I will
+
+813
+00:53:52,660 --> 00:53:52,880
+be...
+
+814
+00:53:53,720 --> 00:54:00,184
+speaking about something more but uh until now should be should be clear to you uh what the
+
+815
+00:54:00,224 --> 00:54:01,225
+idea is okay so
+
+816
+00:54:01,985 --> 00:54:07,148
+uh i will prepare the next video next portion of the video you can stop it watch it here
+
+817
+00:54:07,888 --> 00:54:09,169
+today and then
+
+818
+00:54:10,110 --> 00:54:13,752
+i will also share the share the home okay so see you
+
+819
+00:54:15,065 --> 00:54:16,207
+I need some feedback, guys.
+
+820
+00:54:16,367 --> 00:54:21,633
+I've been teaching for quite a lot of time and you are 300 students.
+
+821
+00:54:21,653 --> 00:54:24,056
+Come on, you are 200 something students.
+
+822
+00:54:24,577 --> 00:54:25,878
+So I need some feedback, guys.
+
+823
+00:54:25,938 --> 00:54:28,542
+If I'm going too fast, if I'm going slower, if
+
+824
+00:54:29,302 --> 00:54:30,444
+something is not clear, just...
+
+825
+00:54:31,593 --> 00:54:34,154
+Just saying, okay, it's fine is enough for me.
+
+826
+00:54:34,194 --> 00:54:35,355
+Just, I need some feedback from him.
+
+827
+00:54:35,435 --> 00:54:37,036
+Okay. I'm getting a homework.
+
+828
+00:54:37,056 --> 00:54:41,398
+So I see your quizzes. You're trying, I don't know if you're trying with AI or not, but,
+
+829
+00:54:42,118 --> 00:54:43,699
+uh, I need some actual feedback.
+
+830
+00:54:43,799 --> 00:54:46,761
+Maybe at some point we'll do some meeting online meeting.
+
+831
+00:54:46,801 --> 00:54:51,143
+If I find a platform to do that with 250 something students,
+
+832
+00:54:52,103 --> 00:54:53,164
+uh, we will do it. Okay.

@@ -1,0 +1,3535 @@
+1
+00:00:01,073 --> 00:00:01,313
+okay
+
+2
+00:00:02,274 --> 00:00:03,234
+today we're going to
+
+3
+00:00:04,015 --> 00:00:07,937
+start talking about the wallets the forks and type of the blockchain
+
+4
+00:00:09,438 --> 00:00:11,760
+but before that i wanted to
+
+5
+00:00:13,241 --> 00:00:13,861
+one second
+
+6
+00:00:16,443 --> 00:00:21,846
+so this will be quite important because that's where you're going to save where you're going
+
+7
+00:00:21,886 --> 00:00:22,687
+to store
+
+8
+00:00:24,720 --> 00:00:29,584
+This will tell us where we are going to store the data but before that I wanted to open the
+
+9
+00:00:29,704 --> 00:00:36,489
+the class with the very important news because unfortunately very recently we had a
+
+10
+00:00:36,569 --> 00:00:37,109
+very big
+
+11
+00:00:37,810 --> 00:00:41,613
+attack on the crypto giant like Binance.
+
+12
+00:00:42,053 --> 00:00:43,054
+It was hit by a
+
+13
+00:00:44,115 --> 00:00:46,416
+six billion dollar hack and
+
+14
+00:00:48,053 --> 00:00:49,374
+Just before explaining,
+
+15
+00:00:50,135 --> 00:00:51,435
+let me tell you what's Binance.
+
+16
+00:00:51,495 --> 00:00:54,397
+Binance is the world's largest cryptocurrency exchange.
+
+17
+00:00:54,778 --> 00:00:58,720
+It serves as a primary gateway to the global digital economy.
+
+18
+00:00:58,760 --> 00:01:00,061
+That's where we usually
+
+19
+00:01:01,422 --> 00:01:03,523
+store money, exchange money.
+
+20
+00:01:04,384 --> 00:01:06,625
+And this is a very reputable company.
+
+21
+00:01:07,306 --> 00:01:12,109
+Still, even after this hack, because it's one of the biggest, they have their own
+
+22
+00:01:12,729 --> 00:01:15,751
+cryptocurrency like Bitcoin.
+
+23
+00:01:15,771 --> 00:01:17,212
+They call it Binance coin, but
+
+24
+00:01:18,732 --> 00:01:21,014
+And this attack was quite big
+
+25
+00:01:21,814 --> 00:01:25,637
+if you compare with the attack that we studied on the empty jokes.
+
+26
+00:01:26,646 --> 00:01:26,986
+where
+
+27
+00:01:27,707 --> 00:01:33,790
+it was just like a half billion dollars but now the balance is almost six billion dollars and
+
+28
+00:01:33,810 --> 00:01:34,471
+we have more
+
+29
+00:01:35,592 --> 00:01:41,215
+attacks in the past but this one is the the largest known hack since the bitcoin's launch
+
+30
+00:01:42,055 --> 00:01:45,017
+from the 2008 that's that's a really big
+
+31
+00:01:46,078 --> 00:01:52,202
+problem that's why today is the price of bitcoin dropped drastically also
+
+32
+00:01:53,062 --> 00:01:53,582
+yesterday
+
+33
+00:01:54,884 --> 00:01:56,565
+because the estimated
+
+34
+00:01:57,326 --> 00:02:02,512
+funds stolen because of this attack is approximately 6 billion but
+
+35
+00:02:03,233 --> 00:02:04,515
+Binance was able to
+
+36
+00:02:05,916 --> 00:02:07,118
+froze some of the
+
+37
+00:02:09,140 --> 00:02:09,581
+stolen
+
+38
+00:02:10,702 --> 00:02:12,024
+cryptocurrencies and then
+
+39
+00:02:14,206 --> 00:02:14,306
+3
+
+40
+00:02:15,046 --> 00:02:18,068
+billion is almost paused for now, but
+
+41
+00:02:18,808 --> 00:02:21,409
+the rest is still still taking.
+
+42
+00:02:21,429 --> 00:02:28,312
+So after this the Bitcoin price dropped to the six week low below the 77k
+
+43
+00:02:28,332 --> 00:02:28,912
+because it was
+
+44
+00:02:30,032 --> 00:02:36,795
+hovering around the 80,000 but then also the Binance its own cryptocurrency it lost 5% and
+
+45
+00:02:36,895 --> 00:02:37,175
+in general
+
+46
+00:02:43,213 --> 00:02:45,534
+the crypto stocks also
+
+47
+00:02:46,274 --> 00:02:51,095
+dropped for five percent after this attack this attack is really huge
+
+48
+00:02:51,976 --> 00:02:58,797
+it's the biggest heist we see we say in the in the crypto world and this is
+
+49
+00:02:58,937 --> 00:03:03,098
+probably there are some conspiracies not conspiracy but some
+
+50
+00:03:03,819 --> 00:03:07,199
+suspicions that the some countries are involved in this
+
+51
+00:03:08,200 --> 00:03:08,700
+i don't want to
+
+52
+00:03:09,481 --> 00:03:11,564
+escalate on this topic but
+
+53
+00:03:12,854 --> 00:03:13,835
+That's the idea. So
+
+54
+00:03:14,955 --> 00:03:18,878
+we're not going to deal with the technicalities.
+
+55
+00:03:18,918 --> 00:03:20,319
+How was the attack carried out?
+
+56
+00:03:20,419 --> 00:03:20,519
+It's
+
+57
+00:03:21,720 --> 00:03:22,721
+a cybersecurity
+
+58
+00:03:24,402 --> 00:03:26,183
+topic, but in general,
+
+59
+00:03:27,724 --> 00:03:32,147
+the currency is highly volatile.
+
+60
+00:03:32,908 --> 00:03:35,489
+This word should be very important for this course.
+
+61
+00:03:35,569 --> 00:03:35,930
+I will
+
+62
+00:03:37,090 --> 00:03:38,952
+dedicate one slide for it maybe.
+
+63
+00:03:39,803 --> 00:03:42,184
+the price of a Bitcoin is very volatile.
+
+64
+00:03:42,224 --> 00:03:44,685
+The cryptocurrency in general is volatile, meaning that
+
+65
+00:03:45,566 --> 00:03:46,346
+it is very
+
+66
+00:03:47,907 --> 00:03:49,227
+not resilient to the news.
+
+67
+00:03:49,407 --> 00:03:50,268
+If something happens,
+
+68
+00:03:51,008 --> 00:03:51,689
+immediately
+
+69
+00:03:53,169 --> 00:03:55,030
+you see some money in your pocket
+
+70
+00:03:55,950 --> 00:03:58,632
+is gone. Just because of the news.
+
+71
+00:03:59,552 --> 00:04:00,152
+But
+
+72
+00:04:00,993 --> 00:04:03,194
+with the other assets like the gold or
+
+73
+00:04:04,054 --> 00:04:10,058
+The US dollars are not very volatile, the price stays intact
+
+74
+00:04:10,758 --> 00:04:13,620
+despite many big news but still
+
+75
+00:04:14,900 --> 00:04:20,403
+that's where we are. That's one of the disadvantages of the blockchain.
+
+76
+00:04:20,784 --> 00:04:24,466
+People say it's an advantage but still this is the idea.
+
+77
+00:04:27,399 --> 00:04:28,139
+We are going to
+
+78
+00:04:29,840 --> 00:04:30,260
+look at
+
+79
+00:04:31,201 --> 00:04:33,761
+who controls the Bitcoin,
+
+80
+00:04:34,922 --> 00:04:40,884
+where the key lives. We saw last time the key stays in some kind of wallets and today we'll
+
+81
+00:04:40,924 --> 00:04:42,805
+study what type of wallets we have.
+
+82
+00:04:43,925 --> 00:04:45,306
+The keys,
+
+83
+00:04:46,626 --> 00:04:49,607
+can the key be only one or you can have multiple keys?
+
+84
+00:04:51,228 --> 00:04:56,132
+How do the rules of a blockchain change sometimes if something happens in the blockchain?
+
+85
+00:04:56,152 --> 00:04:57,893
+What about the update of the blockchain?
+
+86
+00:04:57,913 --> 00:04:58,674
+Who will decide?
+
+87
+00:05:00,075 --> 00:05:07,020
+What happens if my coins, when the chain splits, will study the members
+
+88
+00:05:07,120 --> 00:05:09,202
+and the agreement in general?
+
+89
+00:05:11,179 --> 00:05:14,143
+Let's start from what happens when the rules
+
+90
+00:05:15,144 --> 00:05:20,550
+change themselves because in the beginning I told you that the Bitcoin
+
+91
+00:05:23,818 --> 00:05:30,781
+also the cryptocurrencies are all blockchains are decentralized and distributed so
+
+92
+00:05:30,821 --> 00:05:35,163
+the blockchain has no boss okay so who decides where your key is kept
+
+93
+00:05:36,043 --> 00:05:42,866
+and who may change the rules and who can take part at all in the in deciding so who is the
+
+94
+00:05:42,906 --> 00:05:45,588
+members of this so the six questions of the
+
+95
+00:05:48,976 --> 00:05:51,978
+Today's class will be answering on this.
+
+96
+00:05:51,998 --> 00:05:57,362
+The nobos, who controls the key, the rules and the membership.
+
+97
+00:05:57,422 --> 00:05:58,723
+Let's start from the
+
+98
+00:06:00,924 --> 00:06:07,209
+story where we can save our savings, our cryptocurrencies.
+
+99
+00:06:07,269 --> 00:06:09,530
+In lecture five, we saw that there is a wallet
+
+100
+00:06:10,911 --> 00:06:13,953
+that keeps the key and the key is the money.
+
+101
+00:06:17,422 --> 00:06:19,123
+already some students
+
+102
+00:06:21,385 --> 00:06:22,505
+sending me some money
+
+103
+00:06:23,566 --> 00:06:29,970
+so already some more students are here so as you can see there are three new students and
+
+104
+00:06:30,050 --> 00:06:33,972
+B0001 Ethereum thank you guys
+
+105
+00:06:36,214 --> 00:06:40,937
+imagine your parent walk in when you are sending money to the teacher and then they ask what
+
+106
+00:06:40,957 --> 00:06:44,419
+you're doing and you say I'm sending money to my professor and
+
+107
+00:06:47,461 --> 00:06:49,321
+Look at the expression of your parents.
+
+108
+00:06:49,521 --> 00:06:52,663
+It's not a real money. I hope you got the idea.
+
+109
+00:06:52,803 --> 00:06:55,244
+This is not the real Ethereum that you are sending me
+
+110
+00:06:56,084 --> 00:06:57,345
+and this is public.
+
+111
+00:06:58,185 --> 00:06:58,825
+Anyone can
+
+112
+00:06:59,805 --> 00:07:02,166
+look at my wallet. That's the idea of the real
+
+113
+00:07:03,207 --> 00:07:05,448
+blockchain where you can always check
+
+114
+00:07:06,208 --> 00:07:08,751
+how much money your professor is earning.
+
+115
+00:07:08,811 --> 00:07:13,697
+It's all public. Public only when I tell you my address.
+
+116
+00:07:14,157 --> 00:07:20,625
+I can have many addresses if I want to separate them and then nobody knows
+
+117
+00:07:21,466 --> 00:07:21,826
+how much
+
+118
+00:07:23,148 --> 00:07:23,568
+money is
+
+119
+00:07:24,449 --> 00:07:24,729
+being
+
+120
+00:07:26,135 --> 00:07:31,337
+But in this website, I mean in every blockchain, everything is visible if you know the address
+
+121
+00:07:31,737 --> 00:07:34,618
+and you can track the money and that's how we do it.
+
+122
+00:07:34,678 --> 00:07:37,119
+We can actually see where the money is flowing
+
+123
+00:07:37,839 --> 00:07:40,780
+from one account to another one and that's how it's done.
+
+124
+00:07:41,100 --> 00:07:43,461
+I can open up the transaction here
+
+125
+00:07:46,822 --> 00:07:52,604
+and see where the money came from, how did they got the money.
+
+126
+00:07:53,590 --> 00:07:55,172
+The student earned
+
+127
+00:07:56,995 --> 00:08:01,321
+some more money. I can see his account because his account is available.
+
+128
+00:08:01,341 --> 00:08:02,042
+Just let me.
+
+129
+00:08:03,277 --> 00:08:07,280
+Let me log in. Let's check how many students are submitting the homework.
+
+130
+00:08:08,161 --> 00:08:12,964
+This homework, I agree, is difficult, but it's quite fun because
+
+131
+00:08:13,905 --> 00:08:18,168
+it teaches you the very basics of the blockchain, which is very important.
+
+132
+00:08:18,308 --> 00:08:20,890
+Only one student submitted it by now, but
+
+133
+00:08:22,091 --> 00:08:24,713
+speed up, guys. It's important.
+
+134
+00:08:24,733 --> 00:08:25,233
+Times are
+
+135
+00:08:26,354 --> 00:08:27,415
+also approaching, I guess.
+
+136
+00:08:29,432 --> 00:08:29,673
+Then
+
+137
+00:08:31,414 --> 00:08:33,455
+the old question about savings.
+
+138
+00:08:33,535 --> 00:08:35,056
+Are you going to save it in your pocket?
+
+139
+00:08:35,096 --> 00:08:38,458
+Are you going to save it in a safe in your house or in the bank?
+
+140
+00:08:38,478 --> 00:08:39,198
+So this is
+
+141
+00:08:39,899 --> 00:08:41,440
+the key question for today.
+
+142
+00:08:41,460 --> 00:08:44,321
+So each play trace the convenience against the safety.
+
+143
+00:08:44,722 --> 00:08:50,025
+So in your pocket is very convenient but it's not safe and the bank gets the third thing that's
+
+144
+00:08:50,125 --> 00:08:53,527
+the trust in someone else that we didn't want to
+
+145
+00:08:54,368 --> 00:08:54,708
+have it.
+
+146
+00:09:02,377 --> 00:09:03,439
+So is it in your
+
+147
+00:09:04,160 --> 00:09:09,689
+pocket? But if you store it in your pocket, it is very convenient.
+
+148
+00:09:09,709 --> 00:09:14,117
+You can spend it whenever you want, but it can be lost or stolen in a second.
+
+149
+00:09:15,211 --> 00:09:22,079
+If it is in your home, it's very slow to reach, but it's safe from the
+
+150
+00:09:22,580 --> 00:09:23,380
+pickpocketers.
+
+151
+00:09:24,402 --> 00:09:28,086
+And in a bank, bank is very good, but again, as always,
+
+152
+00:09:29,007 --> 00:09:31,570
+we wanted to get rid of the banks for the
+
+153
+00:09:32,711 --> 00:09:33,592
+cryptocurrency.
+
+154
+00:09:34,849 --> 00:09:38,832
+is safe only as your bank now if you want to save it in the bank so
+
+155
+00:09:39,753 --> 00:09:45,578
+as it says savings where he can keep the decide how easy are to use and
+
+156
+00:09:46,558 --> 00:09:53,284
+to lose so remember this picture will be referring to this a lot when we start
+
+157
+00:09:53,464 --> 00:09:56,586
+speaking about the wallet so where you keep your keys
+
+158
+00:09:58,127 --> 00:09:59,368
+traced between the
+
+159
+00:10:00,409 --> 00:10:02,071
+convenience safety and trust
+
+160
+00:10:03,031 --> 00:10:03,211
+And
+
+161
+00:10:07,034 --> 00:10:09,616
+instead of storing the Bitcoin in the
+
+162
+00:10:10,837 --> 00:10:15,541
+hardware wallets, you can even store them in different stock exchanges.
+
+163
+00:10:16,441 --> 00:10:19,284
+But this is not the brilliant idea.
+
+164
+00:10:19,504 --> 00:10:20,324
+We'll study
+
+165
+00:10:21,025 --> 00:10:23,927
+about the metatask that you already did.
+
+166
+00:10:24,548 --> 00:10:26,449
+It was stored in the metatask's
+
+167
+00:10:28,170 --> 00:10:28,951
+browser and then
+
+168
+00:10:29,688 --> 00:10:33,152
+we have a hardware wallet one that i have i will show you now and
+
+169
+00:10:34,694 --> 00:10:34,794
+uh
+
+170
+00:10:37,993 --> 00:10:40,355
+This is the hardware wallet.
+
+171
+00:10:40,815 --> 00:10:42,816
+I will study the hardware wallets today.
+
+172
+00:10:43,637 --> 00:10:46,979
+And storing the Bitcoin can be also done on a paper.
+
+173
+00:10:47,879 --> 00:10:48,460
+Some people,
+
+174
+00:10:49,781 --> 00:10:55,865
+the crazy ones, can do it still, but you can also remember the project in your mind.
+
+175
+00:10:56,085 --> 00:10:58,806
+It's too crazy.
+
+176
+00:11:00,255 --> 00:11:05,297
+where we're going to save them so we have multiple options we have options like called there's
+
+177
+00:11:05,357 --> 00:11:11,819
+a hot wallet and then the cold wallet in the hot wallet we have a wallet whose key sits
+
+178
+00:11:12,320 --> 00:11:15,261
+on a device connected to the internet
+
+179
+00:11:15,961 --> 00:11:21,547
+the browser extension like we did with the metatask the phone app or the quick to use open
+
+180
+00:11:21,567 --> 00:11:24,330
+to anything and reach that the device so
+
+181
+00:11:25,131 --> 00:11:30,096
+metatask that you installed it was on your laptop the key sits online
+
+182
+00:11:31,217 --> 00:11:35,301
+machine so in is connected to internet so
+
+183
+00:11:36,262 --> 00:11:37,664
+what is the disadvantage
+
+184
+00:11:40,492 --> 00:11:45,496
+anyone can reach this device if it's attacked but this one is easy because
+
+185
+00:11:46,257 --> 00:11:52,462
+you can use it whenever you want and then we have the next option which is called code wallet
+
+186
+00:11:52,642 --> 00:11:58,847
+where the key is kept where the internet cannot reach look my code wallet it's
+
+187
+00:11:59,627 --> 00:11:59,828
+not
+
+188
+00:12:00,548 --> 00:12:05,917
+attached okay today we have a treasure with the wi-fi but this one has no wi-fi so i have to
+
+189
+00:12:05,977 --> 00:12:10,023
+connect it so it's a cold okay it's not connected to internet so
+
+190
+00:12:10,764 --> 00:12:10,824
+uh
+
+191
+00:12:11,794 --> 00:12:15,138
+on paper or on the device that stays offline.
+
+192
+00:12:15,198 --> 00:12:17,581
+Mine is not on paper, it's on a device.
+
+193
+00:12:17,601 --> 00:12:24,289
+So it is very slow to use because I have to connect it to the computer when I want to use,
+
+194
+00:12:24,869 --> 00:12:27,252
+but this is very safe from the remote thieves.
+
+195
+00:12:27,372 --> 00:12:29,975
+If my computer gets attacked, hacked,
+
+196
+00:12:32,198 --> 00:12:35,642
+my device cannot be hacked so we have two options we have
+
+197
+00:12:36,703 --> 00:12:42,410
+the only 12 words on a paper so we saw that it can fully backup
+
+198
+00:12:44,512 --> 00:12:45,433
+from these words
+
+199
+00:12:46,154 --> 00:12:48,316
+you have homework on this you are doing this
+
+200
+00:12:49,197 --> 00:12:49,297
+and
+
+201
+00:12:50,613 --> 00:12:51,494
+The other one is the
+
+202
+00:12:52,414 --> 00:12:56,297
+device. It's connected only for the moment of signing.
+
+203
+00:12:56,597 --> 00:13:03,082
+If I want to send some money, I usually connect it to the computer and I can do the sign.
+
+204
+00:13:03,622 --> 00:13:07,545
+Your course wallet is hot in this case
+
+205
+00:13:08,805 --> 00:13:11,787
+and write for free to test on coins.
+
+206
+00:13:12,228 --> 00:13:18,012
+People keep large savings on a cold and small spending amount hot like in the safe or in the
+
+207
+00:13:18,092 --> 00:13:19,593
+pocket. What happens?
+
+208
+00:13:20,433 --> 00:13:21,736
+uh when you have a lot of money
+
+209
+00:13:23,989 --> 00:13:25,370
+You save
+
+210
+00:13:26,390 --> 00:13:28,411
+most of it at home in a safe
+
+211
+00:13:30,832 --> 00:13:34,474
+environment and some of them you bring with you.
+
+212
+00:13:34,654 --> 00:13:36,835
+You don't want to bring all your money in your pocket.
+
+213
+00:13:36,855 --> 00:13:40,477
+It will be quite a lot. So you bring some of the
+
+214
+00:13:41,778 --> 00:13:42,618
+money with you.
+
+215
+00:13:43,699 --> 00:13:47,440
+So instead the code will be used for the savings.
+
+216
+00:13:47,480 --> 00:13:49,281
+The same is in the cryptocurrency.
+
+217
+00:13:49,321 --> 00:13:52,463
+So most of my money is located here.
+
+218
+00:13:54,093 --> 00:13:59,838
+and some portion of it I have it in my Telegram wallet because Telegram wallet also
+
+219
+00:14:01,180 --> 00:14:03,382
+supports now the cryptocurrency
+
+220
+00:14:04,343 --> 00:14:05,824
+or in my card.
+
+221
+00:14:07,025 --> 00:14:09,608
+Today there are cards, I will show you one now.
+
+222
+00:14:11,533 --> 00:14:12,053
+So I have
+
+223
+00:14:12,754 --> 00:14:16,016
+this device, this card, for instance, from
+
+224
+00:14:16,937 --> 00:14:19,599
+the Asterium. It's a Humo card
+
+225
+00:14:20,800 --> 00:14:27,605
+from Asterium. And I have some of the cryptocurrency on
+
+226
+00:14:27,645 --> 00:14:32,829
+that card. And whenever I do the transaction, when I go to cafe, I can pay from
+
+227
+00:14:34,370 --> 00:14:36,932
+from the bitcoins or ethereums I own okay so
+
+228
+00:14:37,873 --> 00:14:43,597
+that's the idea so some of your money you keep it in your pocket and the big savings you can
+
+229
+00:14:44,137 --> 00:14:44,558
+save it
+
+230
+00:14:45,618 --> 00:14:50,622
+on the cold wallet so that's the idea
+
+231
+00:14:51,583 --> 00:14:51,723
+and
+
+232
+00:14:53,705 --> 00:14:54,305
+about the
+
+233
+00:14:55,125 --> 00:14:55,846
+cold wallet
+
+234
+00:14:56,806 --> 00:14:58,528
+we have one more additional
+
+235
+00:15:01,049 --> 00:15:06,393
+introduction this is called hardware wallet that i showed you so the hardware wallet is a small
+
+236
+00:15:06,413 --> 00:15:13,157
+device that is made only to keep the private key and sign with it so when you do the transaction
+
+237
+00:15:13,197 --> 00:15:19,300
+you just use it to sign it The computer sends its payment and it shows the payment on its own
+
+238
+00:15:19,340 --> 00:15:24,823
+screen. In my case, I see a screen when I want to send it and then there are two buttons here.
+
+239
+00:15:25,343 --> 00:15:28,324
+I click on Yes or on Cancel.
+
+240
+00:15:28,644 --> 00:15:32,046
+You press this button and it sends back only the signature.
+
+241
+00:15:32,066 --> 00:15:33,707
+Do you remember? The signature, not
+
+242
+00:15:34,507 --> 00:15:36,708
+my private key. Never send your private key.
+
+243
+00:15:36,748 --> 00:15:38,949
+It doesn't share my public key.
+
+244
+00:15:38,969 --> 00:15:40,050
+Public key is available.
+
+245
+00:15:40,790 --> 00:15:45,033
+it only sends a signature that it signs the transaction okay so
+
+246
+00:15:45,754 --> 00:15:50,857
+in lecture four we saw that the signature is computed from the message and the key that i have
+
+247
+00:15:50,897 --> 00:15:55,781
+in my card again the private key is installed in this hardware vault and then the keys can
+
+248
+00:15:55,821 --> 00:16:02,345
+stay inside the device only the signature will travel okay so my private key
+
+249
+00:16:02,365 --> 00:16:05,508
+stays and never leaves the place so it only
+
+250
+00:16:06,568 --> 00:16:12,330
+gets the payment and then signs it gives it back to the laptop even my laptop if is impacted
+
+251
+00:16:13,030 --> 00:16:13,750
+it cannot
+
+252
+00:16:14,570 --> 00:16:21,552
+connect to my Trezor hardware wallet and copy the stuff because it has its own security
+
+253
+00:16:21,852 --> 00:16:27,733
+measures so it protects the key not your judgment okay so device signs whatever you approve
+
+254
+00:16:28,073 --> 00:16:29,353
+if you make the wrong
+
+255
+00:16:31,174 --> 00:16:32,174
+transaction of course
+
+256
+00:16:32,874 --> 00:16:33,254
+it cannot
+
+257
+00:16:36,115 --> 00:16:42,960
+cancel it so the thief who tricks you into approving the wrong payment needs no key they
+
+258
+00:16:43,020 --> 00:16:49,645
+read the device's screen not the laptop so you have a control
+
+259
+00:16:49,906 --> 00:16:50,066
+and
+
+260
+00:16:51,106 --> 00:16:51,347
+these
+
+261
+00:16:52,247 --> 00:16:56,390
+hardware wallets have only one disadvantage sometimes they can get broke okay
+
+262
+00:16:57,191 --> 00:17:00,874
+like if you physically break it or if you lost it
+
+263
+00:17:04,164 --> 00:17:10,770
+of course you will lose, but again you studied from the previous videos if you keep
+
+264
+00:17:11,311 --> 00:17:13,112
+also your seed words
+
+265
+00:17:14,153 --> 00:17:17,977
+on a different separate paper you can always recover from them, so this
+
+266
+00:17:19,299 --> 00:17:21,120
+is another additional aspect
+
+267
+00:17:23,042 --> 00:17:28,267
+Not only this, we have even more different types of the wallets that you have to study now,
+
+268
+00:17:28,327 --> 00:17:31,491
+so you have to know now the two different types of
+
+269
+00:17:32,371 --> 00:17:37,356
+the wallets. The wallets again is divided into two categories based on
+
+270
+00:17:38,319 --> 00:17:44,803
+where you keep the the keys we call custodial and non-custodial wallets the custodial wallet
+
+271
+00:17:44,883 --> 00:17:51,708
+is where someone else holds the key for you non-custodial means that you hold it yourself the
+
+272
+00:17:51,768 --> 00:17:54,330
+keys okay so that's the very distinct
+
+273
+00:17:55,430 --> 00:18:00,674
+uh difference between the between the two categories so the wallets can be divided into two
+
+274
+00:18:01,474 --> 00:18:05,357
+uh this kind of category so in non-custodial wallet
+
+275
+00:18:06,730 --> 00:18:11,373
+You hold your key, the private key, so the hardware wallet
+
+276
+00:18:12,073 --> 00:18:14,835
+by default is what? Is non-custodial.
+
+277
+00:18:15,856 --> 00:18:21,019
+And what you hold? You hold your key and the 12 words yourself.
+
+278
+00:18:21,700 --> 00:18:27,283
+If you forget your password, you have your 12 words, you can actually restore them from the
+
+279
+00:18:27,303 --> 00:18:29,725
+homework, you already should be doing this now.
+
+280
+00:18:31,255 --> 00:18:33,977
+If the company fails, nothing changes because I
+
+281
+00:18:34,818 --> 00:18:40,743
+have it here. It doesn't matter if the Asterium, the company where I got the money from, is
+
+282
+00:18:42,325 --> 00:18:43,065
+a reputable,
+
+283
+00:18:44,326 --> 00:18:44,807
+licensed
+
+284
+00:18:45,908 --> 00:18:47,609
+blockchain exchange in Uzbekistan.
+
+285
+00:18:47,629 --> 00:18:48,930
+We'll study this soon.
+
+286
+00:18:52,118 --> 00:18:57,545
+If they get broke, nothing happens because I have it in my hardware non-custodial
+
+287
+00:18:57,585 --> 00:19:04,413
+wallet. Also, the meta task that you have on your browser is called non-custodial
+
+288
+00:19:04,453 --> 00:19:09,360
+because you are keeping them with you, not on someone else's computer.
+
+289
+00:19:11,222 --> 00:19:18,027
+In contrast, the custodial wallet is where you save your private key on a company,
+
+290
+00:19:18,307 --> 00:19:19,628
+usually in an exchange.
+
+291
+00:19:20,349 --> 00:19:22,710
+You remember my first slide about Binance?
+
+292
+00:19:23,171 --> 00:19:26,073
+So people go to Binance, okay?
+
+293
+00:19:27,568 --> 00:19:33,754
+They go to the Binance, they open the wallet there and then they save their savings.
+
+294
+00:19:33,854 --> 00:19:39,919
+They keep their savings in a Binance, which is a very not good idea for the big savings because
+
+295
+00:19:40,500 --> 00:19:43,742
+this company will have your keys and
+
+296
+00:19:44,583 --> 00:19:50,767
+attackers if they get an access to the binance they take the money of yours that's what happened
+
+297
+00:19:50,847 --> 00:19:57,611
+now with the binance three billion dollars is lost because the many people still keep
+
+298
+00:19:57,671 --> 00:20:03,214
+their money in binance and then you can ask me a question why people do this even if it is
+
+299
+00:20:03,254 --> 00:20:08,897
+not secure because not every people are studying this course and not every people are
+
+300
+00:20:09,697 --> 00:20:12,458
+experts or they like to chinkering like me
+
+301
+00:20:13,559 --> 00:20:15,159
+having the hardware wallet.
+
+302
+00:20:15,219 --> 00:20:17,260
+For people, most of the people,
+
+303
+00:20:18,701 --> 00:20:23,923
+they just know what is the cryptocurrency and then if the company offers a way to save your
+
+304
+00:20:23,983 --> 00:20:25,464
+money, they always take it.
+
+305
+00:20:25,844 --> 00:20:27,465
+Like with the Telegram. Telegram,
+
+306
+00:20:29,506 --> 00:20:30,967
+let me prepare it. I hope
+
+307
+00:20:31,807 --> 00:20:34,168
+I will not show you too much with my account.
+
+308
+00:20:40,720 --> 00:20:42,101
+I have another account which is
+
+309
+00:20:42,522 --> 00:20:49,948
+empty.
+
+310
+00:20:51,109 --> 00:20:57,055
+Telegram. Look, in Telegram, I have...
+
+311
+00:20:57,075 --> 00:20:59,657
+Let's go to the exchange.
+
+312
+00:21:00,478 --> 00:21:03,661
+Here in the exchange, you can buy Bitcoin.
+
+313
+00:21:07,494 --> 00:21:10,136
+is now licensed to operate in Uzbekistan.
+
+314
+00:21:10,156 --> 00:21:11,457
+So nothing is
+
+315
+00:21:12,278 --> 00:21:13,398
+wrong here. You can do it.
+
+316
+00:21:13,438 --> 00:21:17,641
+You can actually pay for a Bitcoin, okay?
+
+317
+00:21:18,222 --> 00:21:21,804
+So, and then you receive a Bitcoin into your wallet.
+
+318
+00:21:21,844 --> 00:21:25,767
+So your wallet will contain now the Bitcoin.
+
+319
+00:21:26,468 --> 00:21:26,688
+So
+
+320
+00:21:27,669 --> 00:21:29,470
+what is it? Earn a reward.
+
+321
+00:21:31,692 --> 00:21:32,112
+The
+
+322
+00:21:32,933 --> 00:21:34,714
+interface changes every single time.
+
+323
+00:21:36,688 --> 00:21:38,408
+Okay, in this account, I don't have it.
+
+324
+00:21:39,509 --> 00:21:40,909
+But if you go there, you can
+
+325
+00:21:41,729 --> 00:21:46,770
+see I have some amount. So this money is in the Telegram wallet.
+
+326
+00:21:46,890 --> 00:21:48,911
+And as you can see, I don't have my
+
+327
+00:21:50,251 --> 00:21:51,892
+private keys or my seed word.
+
+328
+00:21:52,652 --> 00:21:54,212
+I should have somewhere my seed word, but
+
+329
+00:21:55,592 --> 00:21:56,633
+the private key is stored
+
+330
+00:21:57,493 --> 00:21:59,793
+inside the Telegram wallet.
+
+331
+00:21:59,813 --> 00:22:00,934
+So Telegram
+
+332
+00:22:01,634 --> 00:22:02,014
+has it.
+
+333
+00:22:03,499 --> 00:22:09,589
+Many people are happy with this, many people actually trust in this way but it has a lot of
+
+334
+00:22:09,769 --> 00:22:10,631
+problems because
+
+335
+00:22:11,933 --> 00:22:16,861
+what you hold is only the login and password to the company's website or in my case in Telegram
+
+336
+00:22:16,901 --> 00:22:17,382
+it is the
+
+337
+00:22:19,907 --> 00:22:22,770
+it is my phone number with an sms
+
+338
+00:22:23,751 --> 00:22:29,456
+and if you forget the password the company can reset it for you you just tell him i forgot
+
+339
+00:22:29,496 --> 00:22:34,240
+my password and then you just reset your password not your private keys because they are stored
+
+340
+00:22:34,280 --> 00:22:36,562
+in the company and your coins are only
+
+341
+00:22:37,553 --> 00:22:40,075
+a promise in its books.
+
+342
+00:22:41,096 --> 00:22:46,059
+If the company gets bankrupt, and many companies do, you will lose your money.
+
+343
+00:22:46,239 --> 00:22:49,041
+That's the disadvantage of
+
+344
+00:22:50,202 --> 00:22:52,144
+this system. The account
+
+345
+00:22:54,165 --> 00:22:54,946
+at an exchange
+
+346
+00:22:55,821 --> 00:22:58,344
+is the example for this.
+
+347
+00:22:59,725 --> 00:23:03,369
+Let's go on again. The custodian is intermediary.
+
+348
+00:23:03,429 --> 00:23:07,594
+The blockchains were built to remove this thing and then still we have it.
+
+349
+00:23:07,994 --> 00:23:09,236
+Some people still use it.
+
+350
+00:23:16,609 --> 00:23:19,012
+the core idea of the Bitcoin.
+
+351
+00:23:19,032 --> 00:23:25,258
+So there is a very interesting thing saying that not your keys, not your coins.
+
+352
+00:23:25,278 --> 00:23:26,760
+So if you don't own the,
+
+353
+00:23:28,478 --> 00:23:34,782
+Remember, you don't own the coins, but many people still do it.
+
+354
+00:23:34,842 --> 00:23:35,443
+I have the
+
+355
+00:23:36,183 --> 00:23:37,644
+example from the
+
+356
+00:23:39,005 --> 00:23:41,847
+Joy, where Phoebe says, not your keys.
+
+357
+00:23:41,987 --> 00:23:46,951
+He says, not your keys, it's not your, not mine, not my Bitcoin.
+
+358
+00:23:47,692 --> 00:23:49,253
+And not your keys, not your Bitcoin.
+
+359
+00:23:49,273 --> 00:23:51,394
+He says, I leave my Bitcoin in exchange.
+
+360
+00:23:54,839 --> 00:23:58,365
+I think he will be studying the Jimapelle with the Phoebe.
+
+361
+00:24:01,575 --> 00:24:02,616
+People still, if
+
+362
+00:24:03,336 --> 00:24:06,378
+you keep telling to people don't save your money, I mean,
+
+363
+00:24:07,158 --> 00:24:11,140
+account, the keys in a custodial, people still do.
+
+364
+00:24:11,240 --> 00:24:12,880
+I mean, people still do it because
+
+365
+00:24:13,841 --> 00:24:17,422
+this is the safest way. They don't care too much about the technicalities.
+
+366
+00:24:17,903 --> 00:24:23,245
+If they want to understand what's a custodial, they have to attend one semester course on
+
+367
+00:24:24,125 --> 00:24:25,746
+Bitcoin because it's not easy
+
+368
+00:24:26,586 --> 00:24:27,647
+simply to follow.
+
+369
+00:24:28,347 --> 00:24:28,507
+and
+
+370
+00:24:29,648 --> 00:24:31,269
+most people still use it.
+
+371
+00:24:31,289 --> 00:24:36,253
+So custodial is someone else holds your key and non-custodial you hold your key.
+
+372
+00:24:36,273 --> 00:24:43,198
+So you have to know these two important differences because this comes back around
+
+373
+00:24:43,278 --> 00:24:46,940
+all the time, this problem, because whenever you hear
+
+374
+00:24:48,101 --> 00:24:53,345
+some hack happened, someone lost their money, remember they are because most of the reason
+
+375
+00:24:53,405 --> 00:24:54,645
+is because of the custodial.
+
+376
+00:24:54,665 --> 00:24:59,227
+They trust their private keys to another company and that happened with the FTX.
+
+377
+00:24:59,327 --> 00:25:02,687
+FTX had a very big problem in the past so
+
+378
+00:25:04,528 --> 00:25:06,008
+in early November 2022
+
+379
+00:25:06,948 --> 00:25:13,570
+the FTX is one of the largest exchanges in the world again like Binance, the custodian for
+
+380
+00:25:13,670 --> 00:25:17,230
+millions of customers in the past and then early November
+
+381
+00:25:18,451 --> 00:25:21,131
+there was a lot of problems with FTX.
+
+382
+00:25:21,191 --> 00:25:23,832
+The owner of the FTX was
+
+383
+00:25:24,997 --> 00:25:29,983
+bankman freeman or something like this uh the guy i will show you his photo in the moment so
+
+384
+00:25:30,544 --> 00:25:34,389
+uh he had another company he thought he was doing a lot of uh uh
+
+385
+00:25:37,690 --> 00:25:42,435
+illegal stuff with his money of his customers.
+
+386
+00:25:42,515 --> 00:25:43,757
+People found out about this.
+
+387
+00:25:43,917 --> 00:25:44,718
+They found out that
+
+388
+00:25:45,458 --> 00:25:46,339
+he was
+
+389
+00:25:47,781 --> 00:25:54,047
+doing illegal stuff with the money of the customers because they store their money in the FTX
+
+390
+00:25:54,548 --> 00:25:57,531
+and this was the custodial wallet for them, most of them.
+
+391
+00:25:59,353 --> 00:26:00,814
+people started to get
+
+392
+00:26:01,555 --> 00:26:06,978
+their money back and in 8th and 11th november withdrawal stopped at some point
+
+393
+00:26:07,999 --> 00:26:13,382
+the company filed for bankruptcy so he stopped giving your money back okay so its founder was
+
+394
+00:26:13,442 --> 00:26:20,407
+sentenced for 25 years in prison for fraud because he was involved in fraud and about 10 billion
+
+395
+00:26:20,447 --> 00:26:25,810
+dollars taken from the customers investors and lenders and as reported so this guy
+
+396
+00:26:26,751 --> 00:26:27,551
+very young guy
+
+397
+00:26:29,500 --> 00:26:30,761
+He appeared in many many
+
+398
+00:26:31,581 --> 00:26:34,083
+shows in the past. He was very reputable guy.
+
+399
+00:26:34,103 --> 00:26:39,626
+At some point he was involved in fraud and then 10 billion dollars lost after this.
+
+400
+00:26:39,947 --> 00:26:43,389
+People's money. Your money where you
+
+401
+00:26:44,389 --> 00:26:46,751
+trusted your private key.
+
+402
+00:26:48,981 --> 00:26:51,862
+to store in his company, in FTX.
+
+403
+00:26:52,042 --> 00:26:56,444
+Why? Because you don't know the difference between custodial and not custodial.
+
+404
+00:26:56,464 --> 00:27:01,647
+Now you know it. So custodial wallet is the one that you
+
+405
+00:27:04,448 --> 00:27:04,888
+trust
+
+406
+00:27:05,629 --> 00:27:06,309
+to a company
+
+407
+00:27:07,149 --> 00:27:08,590
+and you save it in your company.
+
+408
+00:27:08,610 --> 00:27:11,171
+So if I show you again this website,
+
+409
+00:27:12,432 --> 00:27:14,653
+Ethereum, okay, let's go to Ethereum.
+
+410
+00:27:20,200 --> 00:27:22,362
+so always have this kind of
+
+411
+00:27:24,444 --> 00:27:27,086
+two-factor or multiple factor authentication
+
+412
+00:27:27,847 --> 00:27:31,530
+i always have this kind of multiple factor authentication with your account because
+
+413
+00:27:32,711 --> 00:27:36,394
+it's a cryptocurrency you have to be very careful
+
+414
+00:27:37,455 --> 00:27:37,736
+why
+
+415
+00:27:39,717 --> 00:27:40,678
+it's a different one
+
+416
+00:27:47,034 --> 00:27:50,596
+because this number changes every 30 seconds, you cannot log in now.
+
+417
+00:27:51,056 --> 00:27:52,177
+So that's my account.
+
+418
+00:27:52,977 --> 00:27:53,877
+Let me check if I have
+
+419
+00:27:55,438 --> 00:27:56,719
+not much stuff to show you.
+
+420
+00:27:56,739 --> 00:28:02,041
+Okay, so here that's the exchange where you can send and buy.
+
+421
+00:28:02,261 --> 00:28:04,302
+Okay, now they're offering also a gold now.
+
+422
+00:28:04,342 --> 00:28:04,483
+So
+
+423
+00:28:05,943 --> 00:28:08,264
+when you buy, you have your
+
+424
+00:28:09,905 --> 00:28:11,326
+crypto cards with my
+
+425
+00:28:13,127 --> 00:28:13,547
+wallet.
+
+426
+00:28:14,800 --> 00:28:16,162
+my account my balance
+
+427
+00:28:16,943 --> 00:28:21,389
+my card and check
+
+428
+00:28:29,239 --> 00:28:35,373
+okay So here is my card, Humo card, and I can buy something, right?
+
+429
+00:28:35,413 --> 00:28:36,353
+When I buy, I
+
+430
+00:28:37,113 --> 00:28:38,994
+receive it to my main account.
+
+431
+00:28:39,014 --> 00:28:45,718
+So my main account is the place where my Bitcoin is stored.
+
+432
+00:28:45,998 --> 00:28:52,901
+And then this is not my private, the hardware wallet or non-custodial wallet that I have
+
+433
+00:28:52,941 --> 00:28:53,982
+it in my computer.
+
+434
+00:28:55,062 --> 00:29:01,843
+money is stored in their website if at some point a stadium gets hacked or a stadium
+
+435
+00:29:01,884 --> 00:29:08,365
+says no guys we're now leaving with all your money and then they leave if they get bankrupt
+
+436
+00:29:08,785 --> 00:29:15,286
+what will happen I lose my money so that's the idea so the custodial and non-custodial is very
+
+437
+00:29:15,326 --> 00:29:22,231
+important and I always suggest you to have your private keys with you but having it with you
+
+438
+00:29:22,411 --> 00:29:26,394
+it has some drawbacks again because this thing can get stalled
+
+439
+00:29:27,295 --> 00:29:32,360
+your house can burn and also your seed phrase can burn and then
+
+440
+00:29:33,561 --> 00:29:34,321
+you lost everything
+
+441
+00:29:35,622 --> 00:29:36,683
+where instead if you
+
+442
+00:29:37,744 --> 00:29:43,410
+trust your money to Asterium or FTX, they manage the
+
+443
+00:29:43,430 --> 00:29:45,653
+electricity,
+
+444
+00:29:47,114 --> 00:29:52,980
+they have the funds. Sometimes, yes, some students ask me last year what happens, what about
+
+445
+00:29:53,041 --> 00:29:55,803
+the insurance? Do they have some insurance?
+
+446
+00:29:55,823 --> 00:29:58,045
+Yes. Sometimes we have an insurance.
+
+447
+00:29:58,485 --> 00:30:02,187
+Some companies actually provide the insurance, like with the Asterium,
+
+448
+00:30:02,988 --> 00:30:03,608
+according to the
+
+449
+00:30:04,668 --> 00:30:05,489
+Big Stone law,
+
+450
+00:30:06,369 --> 00:30:10,832
+banks holding the assets, I don't know if it relates to the crypto
+
+451
+00:30:11,772 --> 00:30:12,072
+banks,
+
+452
+00:30:13,835 --> 00:30:16,496
+if a company gets bankrupt the the
+
+453
+00:30:17,337 --> 00:30:18,617
+national bank of uzbekistan
+
+454
+00:30:19,418 --> 00:30:20,338
+will replace
+
+455
+00:30:21,339 --> 00:30:28,042
+at least 200 million sums worth of your money so there is some kind of insurance but still
+
+456
+00:30:28,542 --> 00:30:28,942
+still
+
+457
+00:30:30,443 --> 00:30:36,206
+is not is not a good idea so you have to decide where your key lives okay so that's that's
+
+458
+00:30:36,266 --> 00:30:36,906
+the idea so
+
+459
+00:30:39,077 --> 00:30:45,386
+What happened is that the ordinary people lost their savings they had trusted to the company.
+
+460
+00:30:46,188 --> 00:30:49,850
+And that looked safe because it was very reputable company.
+
+461
+00:30:49,870 --> 00:30:52,812
+If you watch some
+
+462
+00:30:53,553 --> 00:30:55,774
+sport events, FTX was always
+
+463
+00:30:57,075 --> 00:30:58,996
+the biggest investors there.
+
+464
+00:30:59,056 --> 00:31:03,199
+It had a lot of visibility in terms of advertisements in
+
+465
+00:31:04,280 --> 00:31:04,620
+the
+
+466
+00:31:05,320 --> 00:31:07,301
+show. So it was very safe.
+
+467
+00:31:07,401 --> 00:31:10,944
+And then years of court work followed after these people
+
+468
+00:31:13,225 --> 00:31:13,926
+went to the
+
+469
+00:31:15,227 --> 00:31:19,110
+court they sued the company some people got their money back but
+
+470
+00:31:20,051 --> 00:31:24,575
+still this doesn't worth the the hustle okay I'm not telling you
+
+471
+00:31:25,315 --> 00:31:25,816
+every
+
+472
+00:31:26,797 --> 00:31:32,942
+platform is not safe like Binance for instance Binance everyone trusts this company
+
+473
+00:31:33,603 --> 00:31:38,046
+Binance is even bigger the one from the one that I told you the code
+
+474
+00:31:41,684 --> 00:31:47,225
+Coinbase. Coinbase. So Coinbase is smaller company compared to the Binance.
+
+475
+00:31:47,305 --> 00:31:49,905
+And then I never used Binance.
+
+476
+00:31:50,126 --> 00:31:51,826
+I used Binance, but I used
+
+477
+00:31:52,546 --> 00:31:55,306
+Coinbase for most of my transactions because
+
+478
+00:31:56,127 --> 00:31:57,407
+it is more user friendly.
+
+479
+00:31:57,427 --> 00:32:01,007
+But Coinbase still got hacked at some point.
+
+480
+00:32:01,067 --> 00:32:07,869
+And the same thing happened from the very respectable company like Binance three days ago.
+
+481
+00:32:08,269 --> 00:32:09,029
+It got hacked.
+
+482
+00:32:09,730 --> 00:32:15,942
+because of AI, today everyone is using AI to hack even more systems, but still they got hacked,
+
+483
+00:32:16,043 --> 00:32:16,884
+so don't trust
+
+484
+00:32:17,946 --> 00:32:18,447
+your card.
+
+485
+00:32:20,068 --> 00:32:22,889
+The engineering lesson from this is that no blockchain failed.
+
+486
+00:32:22,909 --> 00:32:24,229
+The blockchain is still working.
+
+487
+00:32:24,269 --> 00:32:30,771
+The Bitcoin and Ethereum are still keeping blocks every minute and no problem with the blockchain.
+
+488
+00:32:30,791 --> 00:32:34,712
+The problem what failed is the intermediary, the guy in the middle.
+
+489
+00:32:34,912 --> 00:32:37,872
+Always, always the guy in the middle like the banks.
+
+490
+00:32:38,333 --> 00:32:44,016
+Banks also fail. The custodial balance is promise, not a
+
+491
+00:32:44,076 --> 00:32:48,099
+coin. It's just the balance that you see in your browser
+
+492
+00:32:52,802 --> 00:32:55,844
+and it's just the balance, not the coin.
+
+493
+00:32:55,884 --> 00:32:57,986
+The chain did not fail.
+
+494
+00:33:05,702 --> 00:33:10,606
+So now I will introduce the new terminology about the multi-sig.
+
+495
+00:33:10,686 --> 00:33:11,887
+The multi-sig is
+
+496
+00:33:13,048 --> 00:33:18,252
+the lock that needs signatures from several keys.
+
+497
+00:33:19,813 --> 00:33:25,298
+M , so in the lecture 6 we saw that there is a P2SH lock that is the
+
+498
+00:33:25,918 --> 00:33:28,660
+Ne2 is one key where
+
+499
+00:33:29,541 --> 00:33:29,841
+you
+
+500
+00:33:30,942 --> 00:33:33,044
+have multiple keys and 2
+
+501
+00:33:34,485 --> 00:33:40,871
+three can open the lock so for making a transaction you need to have at least two of them
+
+502
+00:33:41,411 --> 00:33:42,652
+the if you lose
+
+503
+00:33:43,793 --> 00:33:44,373
+one of them
+
+504
+00:33:45,554 --> 00:33:52,300
+you can always get the third key which you store it in your house in in your safe it's
+
+505
+00:33:52,400 --> 00:33:52,781
+another
+
+506
+00:33:53,781 --> 00:33:54,302
+extra
+
+507
+00:33:56,670 --> 00:34:03,615
+additional security on top of your big funds so if you have a lot of funds make it two signature
+
+508
+00:34:04,356 --> 00:34:10,660
+true just like I did with the Asterion very recently I have two factor authentication one is
+
+509
+00:34:10,700 --> 00:34:12,261
+my password and the other is
+
+510
+00:34:13,202 --> 00:34:19,066
+the application that I have that generates the key so I have two factor authentication if I
+
+511
+00:34:19,106 --> 00:34:23,710
+don't have both I cannot log into the to the platform here they are saying three
+
+512
+00:34:24,430 --> 00:34:25,233
+two of three
+
+513
+00:34:26,035 --> 00:34:28,041
+algorithms. Multisig is about this.
+
+514
+00:34:28,061 --> 00:34:31,129
+You have multiple keys to open to do the transaction.
+
+515
+00:34:33,175 --> 00:34:39,278
+This was the real address from the lecture 6, it has been used for 4000 transactions so far
+
+516
+00:34:39,318 --> 00:34:40,279
+if you look at this
+
+517
+00:34:41,139 --> 00:34:41,299
+and
+
+518
+00:34:43,360 --> 00:34:44,221
+it's mostly
+
+519
+00:34:45,442 --> 00:34:52,245
+a company treasury or the service, most likely, I don't know, but this account is being used
+
+520
+00:34:52,345 --> 00:34:56,567
+for this. So the multisig is not a single key, it can move the coins.
+
+521
+00:34:58,048 --> 00:34:59,449
+For instance, in this example,
+
+522
+00:35:01,169 --> 00:35:02,290
+I will stop it. You
+
+523
+00:35:03,191 --> 00:35:04,953
+pause the video and
+
+524
+00:35:05,654 --> 00:35:06,755
+try to answer and then I
+
+525
+00:35:09,377 --> 00:35:14,081
+will tell you the answer in a moment.
+
+526
+00:35:14,141 --> 00:35:14,862
+In this case,
+
+527
+00:35:15,883 --> 00:35:17,725
+how many keys can you lose?
+
+528
+00:35:20,654 --> 00:35:22,555
+So how many keys can you lose?
+
+529
+00:35:22,595 --> 00:35:29,439
+You have a lock. If it is one out of one, which is mostly people do, if you lose the only your
+
+530
+00:35:29,479 --> 00:35:29,740
+key,
+
+531
+00:35:36,909 --> 00:35:40,131
+The keys that you may lose, there is no keys that you may lose.
+
+532
+00:35:40,211 --> 00:35:42,373
+If you lose, you lose. You cannot access the funds.
+
+533
+00:35:42,853 --> 00:35:45,515
+But the thief can steal it.
+
+534
+00:35:46,015 --> 00:35:50,358
+If they steal only one key, they can access all of your accounts.
+
+535
+00:35:51,359 --> 00:35:52,380
+Two of two, again,
+
+536
+00:35:54,501 --> 00:35:55,762
+if you lose one of them,
+
+537
+00:35:56,843 --> 00:35:58,925
+you cannot open your funds.
+
+538
+00:35:59,005 --> 00:36:01,086
+And then, of course, the thief has to
+
+539
+00:36:03,208 --> 00:36:06,911
+steal at least two of them, otherwise they cannot access.
+
+540
+00:36:07,051 --> 00:36:08,732
+Why two of three is ideal?
+
+541
+00:36:08,772 --> 00:36:10,093
+Because here you just
+
+542
+00:36:11,094 --> 00:36:18,079
+can lose one of them and always recover, but the thief has to has to access uh
+
+543
+00:36:18,219 --> 00:36:19,300
+two of your keys to
+
+544
+00:36:20,161 --> 00:36:25,826
+they have to steal two of them to access your account so why is the classic because you lose
+
+545
+00:36:25,986 --> 00:36:29,289
+one key it's still safe and still and usable
+
+546
+00:36:30,009 --> 00:36:36,995
+one key stolen the thief cannot move anything so one and one normal wallet fails
+
+547
+00:36:37,095 --> 00:36:42,479
+at both so it's not the best idea now we are studying how to secure your money
+
+548
+00:36:43,580 --> 00:36:49,424
+For starting to work with the blockchain, people start with the simple wallet, but in the future
+
+549
+00:36:49,464 --> 00:36:56,188
+you have to have this. The family keeps saving 3 out of 5, for instance, in this
+
+550
+00:36:56,268 --> 00:36:59,050
+lock. The other option. What about not to have a lot of keys?
+
+551
+00:36:59,110 --> 00:37:03,573
+What happens? The three keys are at home and the house burns down.
+
+552
+00:37:03,653 --> 00:37:04,274
+What happens?
+
+553
+00:37:05,584 --> 00:37:09,792
+Can they still spend? Can the burglar who took the three
+
+554
+00:37:10,513 --> 00:37:12,096
+home keys, can they access?
+
+555
+00:37:12,156 --> 00:37:12,878
+Yes, of course.
+
+556
+00:37:15,514 --> 00:37:17,475
+That's the idea. The best
+
+557
+00:37:18,176 --> 00:37:21,237
+option is always two out of three.
+
+558
+00:37:21,537 --> 00:37:26,940
+M of N, you may lose N minus M keys and the CIF needs only the
+
+559
+00:37:27,420 --> 00:37:33,503
+M. That's it. Today, we responded to two questions for
+
+560
+00:37:33,563 --> 00:37:40,449
+now. The place where should your keys should stay and the key is can we have only
+
+561
+00:37:40,589 --> 00:37:46,256
+one key or can we have more keys so the multi-sig will answer this question now we'll be studying
+
+562
+00:37:46,776 --> 00:37:52,403
+what happens with the blockchain when it changes and who controls these rules okay so the two
+
+563
+00:37:52,463 --> 00:37:55,447
+questions gone next next rules so
+
+564
+00:37:56,657 --> 00:37:57,918
+guys my videos are
+
+565
+00:37:59,059 --> 00:38:00,960
+quite fast because
+
+566
+00:38:02,281 --> 00:38:08,606
+I speak non-stop even if I stop I pause the video I go back I relax and come back again I resume
+
+567
+00:38:08,666 --> 00:38:11,568
+and record and for you of course I always
+
+568
+00:38:13,189 --> 00:38:14,110
+know that
+
+569
+00:38:15,771 --> 00:38:18,173
+it's exhausting because for 40 minutes
+
+570
+00:38:19,494 --> 00:38:25,799
+watching it for non-stop i think it's not easy so my suggestion is that watch it by
+
+571
+00:38:25,879 --> 00:38:31,204
+pausing take a rest try to digest the information i give you because if i used to teach this
+
+572
+00:38:31,264 --> 00:38:35,647
+in class i would give you some time okay i would be asking questions
+
+573
+00:38:36,548 --> 00:38:41,712
+and we would be in a slower pace i would say but since we lost the two weeks
+
+574
+00:38:42,718 --> 00:38:43,999
+In the beginning of the course, I'm
+
+575
+00:38:45,040 --> 00:38:48,404
+showing you a lot of topics, of course, with a certain
+
+576
+00:38:50,826 --> 00:38:51,587
+load. I'm not
+
+577
+00:38:52,848 --> 00:38:56,752
+sharing too many at once, but I know the load is quite a lot.
+
+578
+00:38:57,312 --> 00:39:00,095
+So you have to first digest this, okay?
+
+579
+00:39:00,575 --> 00:39:06,461
+Stop the video, understand what I said, and then go to the next section because too many things
+
+580
+00:39:06,481 --> 00:39:07,082
+we are covering.
+
+581
+00:39:09,478 --> 00:39:11,979
+So, changing the rules of the game.
+
+582
+00:39:12,419 --> 00:39:18,622
+Imagine the football with no federation, thousands of referees, each with printed rulebook.
+
+583
+00:39:18,662 --> 00:39:21,624
+They have their own rulebook all over the world.
+
+584
+00:39:21,664 --> 00:39:24,965
+Someone publishes the new edition, new rulebook.
+
+585
+00:39:25,005 --> 00:39:25,485
+They say,
+
+586
+00:39:26,206 --> 00:39:26,746
+okay, the
+
+587
+00:39:29,330 --> 00:39:35,451
+Goalkeeper can also play, for instance, this kind of rule they introduced.
+
+588
+00:39:35,831 --> 00:39:42,053
+Some referees can decide to adopt this rule, some can keep the old
+
+589
+00:39:42,153 --> 00:39:45,673
+one. What happens? The same thing happens with the Bitcoin.
+
+590
+00:39:46,134 --> 00:39:52,115
+In Bitcoin, we have two different ideas, the stricter rule and the loser rule idea.
+
+591
+00:39:52,575 --> 00:39:57,116
+In the stricter rule, no more than five substitutes instead of seven.
+
+592
+00:39:57,616 --> 00:39:59,798
+So in the football example,
+
+593
+00:40:01,220 --> 00:40:03,242
+Zamena, I guess the five is the Zamena.
+
+594
+00:40:03,262 --> 00:40:03,422
+So
+
+595
+00:40:04,223 --> 00:40:08,107
+if you have five substitutes instead of seven, this is a very strict rule.
+
+596
+00:40:08,768 --> 00:40:11,150
+The game can be played under the new rule.
+
+597
+00:40:11,984 --> 00:40:17,465
+is still a legal game to an older referee, five is allowed under the boss.
+
+598
+00:40:19,626 --> 00:40:21,666
+This is a stricter rule, but
+
+599
+00:40:22,766 --> 00:40:25,367
+you can also play with the older games.
+
+600
+00:40:25,687 --> 00:40:26,967
+What about the loser's rule?
+
+601
+00:40:27,267 --> 00:40:30,808
+The goals from your own half count as double.
+
+602
+00:40:30,828 --> 00:40:32,969
+The old referee refuses this
+
+603
+00:40:33,689 --> 00:40:38,810
+score, the older new referees now disagree about who will win.
+
+604
+00:40:39,530 --> 00:40:41,671
+This kind of loser rule is where
+
+605
+00:40:43,391 --> 00:40:44,292
+people can decide.
+
+606
+00:40:46,072 --> 00:40:47,553
+If I have a goal
+
+607
+00:40:49,653 --> 00:40:50,394
+from your own,
+
+608
+00:40:51,214 --> 00:40:57,776
+it will count as double. Some referees can accept it and the goal will be counted as double.
+
+609
+00:40:57,796 --> 00:41:00,097
+But some referees will not accept it.
+
+610
+00:41:00,457 --> 00:41:04,878
+Now the same rule doesn't apply in two different
+
+611
+00:41:05,579 --> 00:41:07,839
+branches. The same thing happens in the
+
+612
+00:41:10,199 --> 00:41:15,824
+in the blockchain so the tightening the rule keeps on the one game loosening can make it into
+
+613
+00:41:15,904 --> 00:41:20,668
+two different ideas so in the first option no problem because
+
+614
+00:41:21,389 --> 00:41:24,131
+even older referees and the new referees can
+
+615
+00:41:25,292 --> 00:41:27,494
+work with it but with the loser rule
+
+616
+00:41:28,235 --> 00:41:32,358
+people start to divide and that's what happens with the blockchain that's what we are going
+
+617
+00:41:32,398 --> 00:41:35,942
+to study today and we call it fork okay the fork
+
+618
+00:41:36,842 --> 00:41:42,890
+is the change of the blockchain's rules, sometimes the blockchain's rule changes, which every
+
+619
+00:41:42,950 --> 00:41:48,918
+node must choose to accept it or not, because it's not federated, no federation, there is no
+
+620
+00:41:49,559 --> 00:41:53,704
+intermediary in the middle who decides what the blockchain has to do.
+
+621
+00:41:54,385 --> 00:42:01,089
+There is no one. So you have either two ways you agree, accept the new rule or not.
+
+622
+00:42:01,689 --> 00:42:04,250
+Okay. Based on these two things can happen.
+
+623
+00:42:04,550 --> 00:42:07,212
+This is named after the fork in the road.
+
+624
+00:42:07,232 --> 00:42:12,795
+So when you are coming with the version one in Bitcoin at some point, someone will introduce,
+
+625
+00:42:12,815 --> 00:42:19,580
+someone is the researchers, the players, the members, they decide something, we'll study this
+
+626
+00:42:19,600 --> 00:42:25,765
+today and then they decide something and if you agree on this rule everyone will keep
+
+627
+00:42:26,706 --> 00:42:29,368
+on this track but sometimes some
+
+628
+00:42:32,065 --> 00:42:38,527
+older guys who don't agree with this new upgrade, they can still
+
+629
+00:42:39,507 --> 00:42:42,027
+use the blockchain, but the problem is now
+
+630
+00:42:43,028 --> 00:42:43,128
+the
+
+631
+00:42:44,008 --> 00:42:49,709
+road becomes too. That's a very big problem actually in the blockchain.
+
+632
+00:42:49,749 --> 00:42:51,630
+Nobody can force the node to update.
+
+633
+00:42:51,790 --> 00:42:56,771
+We cannot force all the nodes in the network to say, there is an update, please update.
+
+634
+00:42:56,791 --> 00:42:59,251
+No, the blockchain doesn't work in this way.
+
+635
+00:42:59,291 --> 00:43:01,692
+The rules are whatever the nodes run.
+
+636
+00:43:02,352 --> 00:43:04,874
+What they run, it will be the rule for them.
+
+637
+00:43:04,994 --> 00:43:08,116
+It's just like the example on the football game.
+
+638
+00:43:08,556 --> 00:43:13,119
+The change works only if enough people choose to run it.
+
+639
+00:43:13,499 --> 00:43:16,141
+The change works only if enough people.
+
+640
+00:43:16,201 --> 00:43:23,045
+If you just yourself go to the blockchain today and say from today the blockchain
+
+641
+00:43:23,085 --> 00:43:28,728
+color will be blue, you can decide, you can use it on your own, but if not enough people will
+
+642
+00:43:28,788 --> 00:43:29,249
+choose it,
+
+643
+00:43:30,629 --> 00:43:32,310
+your update would be simply lost.
+
+644
+00:43:32,390 --> 00:43:33,932
+It will be available for yourself.
+
+645
+00:43:33,952 --> 00:43:34,152
+So
+
+646
+00:43:35,553 --> 00:43:39,016
+who writes the rules? Usually the volunteers write it.
+
+647
+00:43:39,076 --> 00:43:40,317
+Like with
+
+648
+00:43:41,318 --> 00:43:43,759
+Vitalik, he's the owner of the Ethereum.
+
+649
+00:43:43,799 --> 00:43:45,721
+He always does a lot of volunteering work.
+
+650
+00:43:45,741 --> 00:43:48,423
+He still does, he still quotes in the Ethereum.
+
+651
+00:43:48,443 --> 00:43:50,225
+We'll study it in the next lecture, I guess.
+
+652
+00:43:50,585 --> 00:43:55,469
+But this guy, the volunteers, the researchers who published a number of proposals, like
+
+653
+00:43:56,209 --> 00:43:59,432
+BIP for the Bitcoin, there is an AIP for the Ethereum,
+
+654
+00:44:00,132 --> 00:44:06,334
+and they argue for it in public so they propose this in public and then the public decides
+
+655
+00:44:06,354 --> 00:44:11,955
+hello guys let's use it it's very nice update we agree it improves the security let's use it
+
+656
+00:44:11,995 --> 00:44:17,576
+but some people will come and say no i don't like it i want to use the previous one and then
+
+657
+00:44:17,616 --> 00:44:23,418
+that's where the problem happens where the chain divides into two we have a fork now okay and
+
+658
+00:44:23,458 --> 00:44:23,918
+the fork
+
+659
+00:44:24,938 --> 00:44:25,499
+introduce
+
+660
+00:44:26,619 --> 00:44:30,722
+many interesting ideas that we are going to study today.
+
+661
+00:44:32,303 --> 00:44:36,967
+Fork is the change of the rules and the nodes by what they run.
+
+662
+00:44:37,267 --> 00:44:39,008
+There are different types of
+
+663
+00:44:39,909 --> 00:44:41,710
+forks we will study today.
+
+664
+00:44:43,592 --> 00:44:46,273
+The first one is called soft fork where
+
+665
+00:44:47,274 --> 00:44:47,895
+the change
+
+666
+00:44:49,081 --> 00:44:55,423
+that only makes the rules stricter the blocks under the new rules are still
+
+667
+00:44:55,723 --> 00:45:02,264
+valid under the old ones so nodes that didn't update stay on the same chain so
+
+668
+00:45:02,444 --> 00:45:07,326
+example you have a block old rules okay one chain
+
+669
+00:45:08,126 --> 00:45:14,927
+old rules and then the new stricter rule arrives but under the stricter rule
+
+670
+00:45:15,208 --> 00:45:16,508
+whatever the rule
+
+671
+00:45:17,248 --> 00:45:18,929
+was before that
+
+672
+00:45:19,729 --> 00:45:25,472
+it will strictly follow it so it will not introduce something drastically different from the
+
+673
+00:45:25,492 --> 00:45:31,756
+previous one so even if the guys who didn't accept this rule their system still works like
+
+674
+00:45:32,736 --> 00:45:34,417
+about the private key and public key
+
+675
+00:45:35,898 --> 00:45:41,681
+this idea still works even with the new upgrades and then this is a very nice one that's why
+
+676
+00:45:41,721 --> 00:45:44,162
+we call it let me turn on my light
+
+677
+00:45:48,765 --> 00:45:50,465
+And we still call it
+
+678
+00:45:51,226 --> 00:45:52,006
+in this way. So
+
+679
+00:45:53,086 --> 00:45:54,467
+soft fork is much better.
+
+680
+00:45:54,507 --> 00:45:58,348
+And then we'll have also the hard fork in the next slide.
+
+681
+00:45:58,788 --> 00:46:00,108
+We'll see.
+
+682
+00:46:01,008 --> 00:46:01,748
+And the last one,
+
+683
+00:46:02,489 --> 00:46:04,509
+and then the rest works like this.
+
+684
+00:46:04,529 --> 00:46:10,011
+So new blocks obey the old rules too, only more strictly.
+
+685
+00:46:10,471 --> 00:46:13,852
+So nodes that didn't update still accept them.
+
+686
+00:46:14,052 --> 00:46:14,872
+That's the idea.
+
+687
+00:46:15,952 --> 00:46:18,114
+You have met one in the past.
+
+688
+00:46:18,774 --> 00:46:24,758
+I showed you what is the segregation witness where we segregated the witness data from the
+
+689
+00:46:24,798 --> 00:46:26,179
+block to the separate
+
+690
+00:46:27,800 --> 00:46:28,640
+entity. Now
+
+691
+00:46:29,581 --> 00:46:32,583
+it's switched on this block and it was soft block because
+
+692
+00:46:33,804 --> 00:46:37,626
+If you remember, some people were still using the old
+
+693
+00:46:39,688 --> 00:46:44,831
+version of the Bitcoin without the segregated witness and then there was some people already
+
+694
+00:46:45,271 --> 00:46:46,652
+using the segregated witness.
+
+695
+00:46:46,712 --> 00:46:46,953
+Now
+
+696
+00:46:48,133 --> 00:46:49,855
+this is called soft fork.
+
+697
+00:46:49,875 --> 00:46:53,897
+The soft fork tightens the rules, one chain remains.
+
+698
+00:46:53,917 --> 00:46:56,539
+There is no actually two different
+
+699
+00:46:57,240 --> 00:46:59,181
+branches after the fork.
+
+700
+00:46:59,601 --> 00:47:05,544
+This is called fork, but still fork because we are forking the new new version but the one
+
+701
+00:47:05,584 --> 00:47:11,447
+that divides the blockchain into two is called hard fork i really don't like this idea but
+
+702
+00:47:11,947 --> 00:47:14,869
+still we have this in the in the history
+
+703
+00:47:15,789 --> 00:47:21,451
+after even after the satoshi nakamoto introduced the first version of the bitcoin it skipped
+
+704
+00:47:22,952 --> 00:47:28,140
+keeping evolving so people are introducing new changes and sometimes these changes are called
+
+705
+00:47:28,320 --> 00:47:34,909
+hard fork where the change that loosens the rules or change them outright
+
+706
+00:47:35,310 --> 00:47:38,655
+new blocks are invalid under the old rules.
+
+707
+00:47:40,062 --> 00:47:43,966
+It's very strange, but with examples it will be clear for you now.
+
+708
+00:47:45,828 --> 00:47:50,572
+Everyone must update. If you don't update, you cannot use this chain.
+
+709
+00:47:50,712 --> 00:47:52,254
+And then here comes the problem.
+
+710
+00:47:52,634 --> 00:47:55,497
+Not many people sometimes agree on this.
+
+711
+00:47:55,617 --> 00:47:57,278
+If everyone updates, it's perfect.
+
+712
+00:47:57,679 --> 00:47:59,320
+Hard fork is just an upgrade.
+
+713
+00:48:01,038 --> 00:48:05,622
+hard fork is just an upgrade so this is a very interesting question for the i'm preparing a
+
+714
+00:48:05,702 --> 00:48:08,945
+project guys so i think i will propose it tomorrow i don't know
+
+715
+00:48:09,845 --> 00:48:11,807
+but that's that's the idea
+
+716
+00:48:18,192 --> 00:48:18,633
+but what if
+
+717
+00:48:20,938 --> 00:48:24,741
+Ethereum, what if not
+
+718
+00:48:25,542 --> 00:48:31,006
+everyone agrees? For instance, Ethereum did a lot of upgrades, but if the larger group refuses,
+
+719
+00:48:31,046 --> 00:48:33,888
+sometimes they refuse, the both sides keep going and
+
+720
+00:48:34,768 --> 00:48:37,490
+with one shared path, but with two features.
+
+721
+00:48:37,711 --> 00:48:38,131
+And that's
+
+722
+00:48:38,891 --> 00:48:40,312
+really the one that I don't like.
+
+723
+00:48:41,533 --> 00:48:47,835
+used keep working until block 100 so the last block both sides accepted but at some point
+
+724
+00:48:48,915 --> 00:48:52,497
+they introduced the new update so new nodes can
+
+725
+00:48:53,937 --> 00:48:59,199
+follow the other side so here we have the old rules old rules will keep going on
+
+726
+00:48:59,939 --> 00:49:01,759
+and here we have the new rules
+
+727
+00:49:02,500 --> 00:49:04,300
+new nodes arrive and then they
+
+728
+00:49:05,140 --> 00:49:06,181
+adopt the new rules
+
+729
+00:49:08,092 --> 00:49:10,354
+Now here the old nodes are invalid.
+
+730
+00:49:10,374 --> 00:49:12,857
+So old nodes cannot work with this
+
+731
+00:49:14,038 --> 00:49:16,941
+chain because they didn't accept it.
+
+732
+00:49:17,001 --> 00:49:18,522
+So now we have two chains.
+
+733
+00:49:18,562 --> 00:49:20,805
+So the hard fork loosens the rules.
+
+734
+00:49:20,925 --> 00:49:23,687
+Whoever does not follow end up in another chain.
+
+735
+00:49:23,747 --> 00:49:26,270
+And that's really a huge, huge problem.
+
+736
+00:49:26,490 --> 00:49:28,812
+And with Bitcoin this actually happened.
+
+737
+00:49:29,633 --> 00:49:33,878
+and bitcoin is divided into two now so
+
+738
+00:49:34,698 --> 00:49:35,739
+now we have the
+
+739
+00:49:36,440 --> 00:49:40,825
+hard fork of the bitcoin and the bitcoin is divided into the bitcoin
+
+740
+00:49:41,806 --> 00:49:45,369
+original coin and then the bitcoin cash so in august one
+
+741
+00:49:46,270 --> 00:49:47,651
+What happened is that
+
+742
+00:49:48,871 --> 00:49:52,974
+some people wanted to have bigger blocks than the original rule of Bitcoin.
+
+743
+00:49:52,994 --> 00:49:54,554
+Their block was 478,559.
+
+744
+00:50:03,983 --> 00:50:04,864
+It was
+
+745
+00:50:05,584 --> 00:50:09,427
+bigger than 1 million bytes that the original
+
+746
+00:50:10,247 --> 00:50:13,570
+Bitcoin agreed on and then they wanted to have it.
+
+747
+00:50:14,450 --> 00:50:16,272
+For many many reasons, we'll study
+
+748
+00:50:17,132 --> 00:50:23,817
+also some part of it, where they said we should include more data inside the block.
+
+749
+00:50:24,317 --> 00:50:30,222
+and then the rest of the the the original guys of the bitcoin they didn't agree on this no
+
+750
+00:50:30,262 --> 00:50:36,148
+we cannot do it and then that here become the this become the hard for the new chain first
+
+751
+00:50:36,228 --> 00:50:41,953
+block came after five hours after last shared one so the few miners had allowed it and followed
+
+752
+00:50:42,033 --> 00:50:48,138
+it and then the block stayed as a hard to make as before so now today we have the new coin
+
+753
+00:50:48,198 --> 00:50:49,680
+it's called bitcoin cash
+
+754
+00:50:50,961 --> 00:50:56,729
+The same passed until the $470,558, you can have a look at it now
+
+755
+00:50:57,490 --> 00:50:58,792
+and the
+
+756
+00:50:59,693 --> 00:51:04,279
+different blocks there were things and then now they are separated into two.
+
+757
+00:51:04,299 --> 00:51:07,523
+So now we have Bitcoin and Bitcoin Cash and we have
+
+758
+00:51:08,544 --> 00:51:14,826
+green coin and the orange coin alternative and most of the reason behind it is to
+
+759
+00:51:15,366 --> 00:51:18,527
+allow with bigger size of the block
+
+760
+00:51:19,408 --> 00:51:21,909
+to have a smaller transaction so
+
+761
+00:51:23,209 --> 00:51:24,649
+if you want to get a coffee
+
+762
+00:51:25,790 --> 00:51:30,831
+you can easily spend the bitcoin cash but instead with the original bitcoin if you want to
+
+763
+00:51:30,871 --> 00:51:34,933
+pay for coffee you remember what happens you have to wait for the
+
+764
+00:51:37,070 --> 00:51:39,073
+validation by the nodes.
+
+765
+00:51:39,133 --> 00:51:41,877
+So they have to see your transaction and validate it.
+
+766
+00:51:41,917 --> 00:51:42,057
+So
+
+767
+00:51:42,918 --> 00:51:46,123
+that was the main idea. But then this idea didn't
+
+768
+00:51:47,385 --> 00:51:48,787
+grow because
+
+769
+00:51:50,958 --> 00:51:53,279
+same coins the two chains problem
+
+770
+00:51:54,119 --> 00:51:56,680
+you can see from this chart where
+
+771
+00:51:57,481 --> 00:51:59,301
+the bitcoin prices are going up
+
+772
+00:52:00,442 --> 00:52:02,383
+but the bitcoin cash didn't
+
+773
+00:52:03,243 --> 00:52:09,685
+grow and the miners in that chain is not also quite a lot because if you look at the numbers
+
+774
+00:52:09,965 --> 00:52:15,968
+at the moment of the split every unspent output existed on both chains and whoever hold the
+
+775
+00:52:16,008 --> 00:52:16,328
+key of
+
+776
+00:52:17,068 --> 00:52:20,091
+one Bitcoin, they also held the one Bitcoin Cash because
+
+777
+00:52:20,991 --> 00:52:23,093
+until then you have the same key.
+
+778
+00:52:23,494 --> 00:52:25,195
+The same key works in both chains.
+
+779
+00:52:27,366 --> 00:52:34,109
+your coins in the if it was in the non-custodial wallet before this fork you held both of them
+
+780
+00:52:34,329 --> 00:52:34,709
+so you
+
+781
+00:52:35,410 --> 00:52:40,652
+if you have the the private key this private key opens the the account of also the bitcoin
+
+782
+00:52:40,672 --> 00:52:42,193
+cash and also the bitcoin
+
+783
+00:52:43,113 --> 00:52:44,514
+the original bitcoin and then
+
+784
+00:52:45,254 --> 00:52:50,396
+because they are based on the same history and then you have same outputs on each chain
+
+785
+00:52:51,397 --> 00:52:55,739
+but if you in this case if you save your money in the custodial wallet
+
+786
+00:52:56,793 --> 00:53:02,415
+you receive the new coins only if exchange decide to give them to you so since
+
+787
+00:53:04,836 --> 00:53:05,357
+you only
+
+788
+00:53:06,797 --> 00:53:08,078
+don't have your keys
+
+789
+00:53:08,878 --> 00:53:08,958
+and
+
+790
+00:53:11,757 --> 00:53:14,360
+exchange like binance they didn't want to
+
+791
+00:53:15,441 --> 00:53:17,103
+adopt the new
+
+792
+00:53:18,704 --> 00:53:25,311
+blockchain you will lose your keys on the other chain okay on the bitcoin cash and that's the
+
+793
+00:53:25,431 --> 00:53:26,572
+another idea of
+
+794
+00:53:27,353 --> 00:53:29,956
+having the non-custodian wallet with you because
+
+795
+00:53:32,137 --> 00:53:37,560
+Then you have two money in the same
+
+796
+00:53:38,400 --> 00:53:43,343
+chains but this is a big problem because if the payment signature is valid on both of them,
+
+797
+00:53:43,423 --> 00:53:44,123
+it is valid,
+
+798
+00:53:44,984 --> 00:53:50,206
+anyone can copy your payment from one chain to another one and I will show you in the Ethereum
+
+799
+00:53:50,346 --> 00:53:52,928
+example. In Ethereum this happened actually after the
+
+800
+00:53:53,708 --> 00:53:59,490
+a hard fork, people used the same transaction on another chain and then they claimed more money
+
+801
+00:53:59,611 --> 00:54:03,572
+on those and the program lost millions, the community had
+
+802
+00:54:06,653 --> 00:54:11,075
+to decide, but this is about the other problem I will mention you now.
+
+803
+00:54:13,656 --> 00:54:15,077
+2016 in June
+
+804
+00:54:15,958 --> 00:54:22,261
+the DAO is the one of the biggest investment funds in the Ethereum world we'll come back to
+
+805
+00:54:22,301 --> 00:54:27,783
+this when we study also the Ethereum there was a big hack and this investment fund
+
+806
+00:54:28,624 --> 00:54:31,845
+on Ethereum holding money from thousands of people
+
+807
+00:54:32,586 --> 00:54:36,588
+attacker used the bug there was a bug actual bug in Ethereum
+
+808
+00:54:37,588 --> 00:54:44,150
+chain and then it drained the 3.6 million of ethereums from the blockchain
+
+809
+00:54:44,530 --> 00:54:50,151
+of ethereum. They changed ethereum's rules to give the money back and then what they said?
+
+810
+00:54:50,231 --> 00:54:57,153
+They said someone got hacked the ethereum because of the problem of the ethereum itself
+
+811
+00:54:57,713 --> 00:54:59,874
+and then there was two ideas what to do.
+
+812
+00:55:00,703 --> 00:55:03,645
+They know who hacked it, they know the address,
+
+813
+00:55:04,426 --> 00:55:05,567
+and they had two options.
+
+814
+00:55:05,647 --> 00:55:08,149
+They can either fix this problem, bug,
+
+815
+00:55:09,370 --> 00:55:12,232
+and everyone has to follow it, or they keep
+
+816
+00:55:13,562 --> 00:55:17,345
+the bug there and let these 3 million ETH to that guy.
+
+817
+00:55:17,665 --> 00:55:19,006
+Two ideas.
+
+818
+00:55:20,047 --> 00:55:26,091
+You would say that everyone would agree not to give the money to the other guy and upgrade
+
+819
+00:55:26,131 --> 00:55:32,295
+the system, everyone would agree this, but not everyone agreed on this because of this reason.
+
+820
+00:55:32,495 --> 00:55:39,020
+Most of the community run hard work at this block, you can check it, move the funds to the
+
+821
+00:55:39,080 --> 00:55:45,645
+refund program. Many people actually agreed okay we'll upgrade and refund
+
+822
+00:55:46,045 --> 00:55:51,290
+we will refund from that guy who stole the money we'll get it back because everyone agreed
+
+823
+00:55:51,370 --> 00:55:52,691
+most of the people agreed
+
+824
+00:55:53,572 --> 00:55:53,672
+and
+
+825
+00:55:55,973 --> 00:55:59,015
+instead some other people they said we will fix
+
+826
+00:55:59,795 --> 00:56:02,957
+the theft the rules exist to serve the people and then
+
+827
+00:56:04,478 --> 00:56:06,679
+the people divided into two
+
+828
+00:56:07,439 --> 00:56:07,899
+different
+
+829
+00:56:09,340 --> 00:56:15,763
+tracks some people said let's fix the problem the others say the code is law and if the rules
+
+830
+00:56:15,803 --> 00:56:21,146
+can be changed after the loss nothing is certain so both sides that they kept their change
+
+831
+00:56:21,166 --> 00:56:26,469
+so the other part they said the other second part they said No, we don't agree on this.
+
+832
+00:56:26,929 --> 00:56:27,189
+Let's
+
+833
+00:56:28,349 --> 00:56:32,251
+keep the code as low. If we have a code, it's our law.
+
+834
+00:56:32,411 --> 00:56:34,652
+If someone hacked it, it's fine.
+
+835
+00:56:35,152 --> 00:56:38,033
+It was our mistake. Let them have the money.
+
+836
+00:56:38,053 --> 00:56:39,314
+We will use the same code.
+
+837
+00:56:39,374 --> 00:56:43,555
+Don't change it, okay? And that's why the people divide it into two.
+
+838
+00:56:43,615 --> 00:56:45,616
+Now the Ethereum has two
+
+839
+00:56:48,203 --> 00:56:51,165
+A different change, one we call it again the original
+
+840
+00:56:52,045 --> 00:56:54,947
+Ethereum, the other we call it Ethereum Classic.
+
+841
+00:56:55,528 --> 00:56:59,150
+About this in a moment. And Ethereum has now the Ethereum
+
+842
+00:56:59,910 --> 00:57:00,331
+itself.
+
+843
+00:57:01,330 --> 00:57:02,811
+and ethereum classic so
+
+844
+00:57:03,632 --> 00:57:10,157
+it started the hard fork on this number and then we have now two different chains the shared
+
+845
+00:57:10,177 --> 00:57:11,658
+block is this one and then
+
+846
+00:57:12,539 --> 00:57:19,004
+two different chains one is written DAO the hard fork and the other is written in chinese for
+
+847
+00:57:19,084 --> 00:57:22,807
+the ethereum classic so two people kept the two differences so
+
+848
+00:57:23,628 --> 00:57:26,250
+this is a hexadecimal ASCII you can also
+
+849
+00:57:27,491 --> 00:57:28,952
+recover this value and check
+
+850
+00:57:37,545 --> 00:57:39,946
+They put this in the
+
+851
+00:57:41,326 --> 00:57:42,646
+fork and then after that
+
+852
+00:57:43,487 --> 00:57:45,267
+we have the coin,
+
+853
+00:57:47,107 --> 00:57:51,789
+Ethereum divided into two, but we'll come back for this also in the future.
+
+854
+00:57:52,349 --> 00:57:56,090
+One parent, two children, now that is the hard fork in two blocks.
+
+855
+00:57:57,250 --> 00:58:00,271
+Ethereum and Ethereum classic today.
+
+856
+00:58:01,091 --> 00:58:05,652
+In order to differentiate them, now they introduced the new idea of the chain ID.
+
+857
+00:58:06,800 --> 00:58:10,063
+now based on the chain you can understand which one is the
+
+858
+00:58:10,824 --> 00:58:16,469
+ethereum which one is the ethereum classic news blocks here is more than the news blocks in
+
+859
+00:58:16,509 --> 00:58:22,155
+the ethereum classic of course and if you look the gaps between the last seven blocks is always
+
+860
+00:58:22,315 --> 00:58:27,159
+12 seconds like with the normal ethereum but here is very random because not many
+
+861
+00:58:30,602 --> 00:58:31,063
+not many
+
+862
+00:58:31,943 --> 00:58:32,443
+miners
+
+863
+00:58:33,243 --> 00:58:35,464
+are still there so difficulty
+
+864
+00:58:38,185 --> 00:58:41,207
+of the new block is no longer mined
+
+865
+00:58:42,247 --> 00:58:47,890
+because they have a new update we'll talk about this later I think in the second part of the
+
+866
+00:58:47,930 --> 00:58:51,911
+video but here is like in Bitcoin difficulty is this much today
+
+867
+00:58:52,912 --> 00:58:53,212
+and what
+
+868
+00:58:54,492 --> 00:58:55,293
+happened with the
+
+869
+00:58:56,373 --> 00:59:02,658
+DAO's money is returned by the fork since this was the attack the money came back because people
+
+870
+00:59:02,718 --> 00:59:03,959
+are using the new version
+
+871
+00:59:04,680 --> 00:59:10,124
+what about the other the Ethereum classic since they didn't wanted to have the upgrade now
+
+872
+00:59:11,526 --> 00:59:16,830
+the money is in the attacker attacker has it so in that chain attacker has the money it's very
+
+873
+00:59:16,930 --> 00:59:21,033
+very interesting and strange ideas but the
+
+874
+00:59:22,614 --> 00:59:24,596
+community is divided into two in this way.
+
+875
+00:59:24,616 --> 00:59:27,998
+So same history until July 16.
+
+876
+00:59:28,519 --> 00:59:35,463
+Now two networks since everything and each with its own block writers, its own
+
+877
+00:59:35,543 --> 00:59:37,465
+coin and its own explorers.
+
+878
+00:59:37,505 --> 00:59:39,346
+The explorer is even different now.
+
+879
+00:59:39,907 --> 00:59:42,749
+Ethereum's blocks come after every seconds like a clock.
+
+880
+00:59:43,229 --> 00:59:47,212
+Ethereum classics come at a random the way the miners blocks do.
+
+881
+00:59:49,293 --> 00:59:50,354
+it depends on when it's
+
+882
+00:59:51,335 --> 00:59:58,201
+mine so one history and then that's it so I will teach the replay attack I guess in the
+
+883
+00:59:58,261 --> 00:59:59,062
+next video
+
+884
+01:00:00,283 --> 01:00:04,527
+I will stop this one is quite long now and then I will share the next video

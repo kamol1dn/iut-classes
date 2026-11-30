@@ -1277,7 +1277,7 @@ Hong Jeong
 </tbody>
 </table>
 <p>A planner keeps no controller at all. At every decision it asks <em>“what happens next if I do this?”</em> for 64 different <em>this</em>, does the best for 40 ms, and asks again. It needs a model that runs forward: MuJoCo, since week 1.</p>
-<p>One file, <code>lab.py</code>: you edit <code>cost()</code> for part 1 and <code>INPUTS</code> for part 2. <strong>Layer 4, Control &amp; Planning</strong>, then <strong>Layer 5</strong>, learning without a reward.</p>
+<p>One file, <code>lab.py</code>: you edit <code>cost()</code> for part 1 and <code>INPUTS</code> for part 2. The theory around it — planning as RL, three sampling planners, model-based RL, behaviour cloning and DAgger — each comes with a short template you can run, on a pendulum where the right answer is known. <strong>Layer 4, Control &amp; Planning</strong>, then <strong>Layer 5</strong>, learning without a reward.</p>
 </section>
 <section id="where-this-week-sits-on-the-map" class="slide level2 smaller">
 <h2>Where this week sits on the map</h2>
@@ -1393,7 +1393,7 @@ Hong Jeong
 </section>
 <section id="setting-up" class="slide level2 smaller">
 <h2>Setting up</h2>
-<div id="a2b14d76" class="cell" data-execution_count="1">
+<div id="22b80722" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href aria-label="1"></a><span class="im">import</span> importlib.util, sys, urllib.request</span>
 <span id="cb1-2"><a href aria-label="2"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-3"><a href aria-label="3"></a><span class="cf">try</span>:</span>
@@ -1406,7 +1406,7 @@ Hong Jeong
 <span id="cb1-10"><a href aria-label="10"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path.cwd()))</span>
 <span id="cb1-11"><a href aria-label="11"></a><span class="im">import</span> soc4180, lab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="e466f75e" class="cell" data-execution_count="2">
+<div id="efb175b4" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href aria-label="1"></a><span class="im">import</span> inspect, os, time</span>
 <span id="cb2-2"><a href aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -1425,11 +1425,12 @@ Hong Jeong
 </div>
 </div>
 <p><code>lab.World</code> is the G1 from <code>planning.planning_model()</code> — six position sensors added by <code>MjSpec</code> (feet, hands, head, centre of mass), so every imagined future records where they went.</p>
+<style>.reveal div.cell[data-class-source="small-code"] pre code { font-size: 0.78em; line-height: 1.2; max-height: 620px; } .reveal div.cell[data-class-source="small-code"] div.sourceCode, .reveal div.cell[data-class-source="small-code"] pre { max-height: 620px; }</style>
 </section>
 <section id="lab.world-one-robot-crouched" class="slide level2 smaller">
 <h2><code>lab.World</code>: one robot, crouched</h2>
 <p>Everything the lab does happens to one <code>World</code>. Its first three methods, printed from <code>lab.py</code> (the fourth, <code>inputs()</code>, is part 2’s and comes later):</p>
-<div id="f16f73f5" class="cell" data-execution_count="3">
+<div id="782e682a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href aria-label="1"></a><span class="bu">print</span>(<span class="st">&quot;class World:&quot;</span>)</span>
 <span id="cb4-2"><a href aria-label="2"></a><span class="cf">for</span> f <span class="kw">in</span> (lab.World.<span class="fu">__init__</span>, lab.World.reset, lab.World.tilt_deg):</span>
 <span id="cb4-3"><a href aria-label="3"></a>    <span class="bu">print</span>(inspect.getsource(f))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1553,7 +1554,7 @@ Hong Jeong
 </section>
 <section id="receding-horizon-step-by-step" class="slide level2 smaller">
 <h2>Receding horizon, step by step</h2>
-<div id="a78bbc4c" class="cell" data-execution_count="4">
+<div id="8b3510bb" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href aria-label="1"></a>steps <span class="op">=</span> mppi.H <span class="op">*</span> mppi.substeps</span>
 <span id="cb6-2"><a href aria-label="2"></a><span class="bu">print</span>(<span class="ss">f&quot;H          = </span><span class="sc">{</span>mppi<span class="sc">.</span>H<span class="sc">}</span><span class="ss"> knots of </span><span class="sc">{</span>mppi<span class="sc">.</span>knot <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.0f}</span><span class="ss"> ms = </span><span class="sc">{</span>mppi<span class="sc">.</span>H <span class="op">*</span> mppi<span class="sc">.</span>knot<span class="sc">:.1f}</span><span class="ss"> s ahead &quot;</span></span>
 <span id="cb6-3"><a href aria-label="3"></a>      <span class="ss">f&quot;= </span><span class="sc">{</span>steps<span class="sc">}</span><span class="ss"> physics steps of </span><span class="sc">{</span>world<span class="sc">.</span>model<span class="sc">.</span>opt<span class="sc">.</span>timestep <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.0f}</span><span class="ss"> ms&quot;</span>)</span>
@@ -1576,6 +1577,59 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 <li><strong>Shift</strong>: <span class="math inline">\({\color{#e8743b}{u_1, \dots, u_{H-1}}}\)</span> start the next plan; a zero is appended. Go to 1.</li>
 </ol>
 <p>The plan always reaches 0.4 s ahead, and that future keeps moving — it <em>recedes</em> like a horizon as you walk toward it.</p>
+</section>
+<section id="planning-and-rl-the-same-problem-solved-at-a-different-time" class="slide level2 smaller">
+<h2>Planning and RL: the same problem, solved at a different time</h2>
+<p>Write week 8’s reward as a cost, <span class="math inline">\({\color{#2a9d5c}{c}} = -r\)</span>. RL wants a policy good <strong>from every state</strong>; MPC solves the problem <strong>only from the state it is in</strong>, over <span class="math inline">\(H\)</span> steps, and repeats:</p>
+<p><span class="math display">\[\underbrace{V^*({\color{#3b7dd8}{x}}) = \min_{\color{#e8743b}{u}}\big[{\color{#2a9d5c}{c}}({\color{#3b7dd8}{x}}, {\color{#e8743b}{u}}) + V^*(f({\color{#3b7dd8}{x}}, {\color{#e8743b}{u}}))\big]}_{\text{Bellman (week 7): every } x \text{, before acting}}
+\qquad
+\underbrace{\min_{{\color{#e8743b}{U}}}\ \sum_{t=0}^{H-1} {\color{#2a9d5c}{c}}({\color{#3b7dd8}{x_t}}, {\color{#e8743b}{u_t}}) + \hat V({\color{#3b7dd8}{x_H}})}_{\text{MPC: this } x \text{, while acting}}\]</span></p>
+<p>Unroll Bellman <span class="math inline">\(H\)</span> times and the two are the same, with <span class="math inline">\(\hat V = V^*\)</span> at the end. So:</p>
+<ul>
+<li><strong><span class="math inline">\(H = 1\)</span> with an exact <span class="math inline">\(\hat V\)</span></strong> is acting greedily on a value function: week 7’s <span class="math inline">\(\pi^*\)</span>.</li>
+<li><strong>Large <span class="math inline">\(H\)</span>, <span class="math inline">\(\hat V = 0\)</span></strong> is today’s MPPI: no value function at all, only a long look ahead. Past 0.4 s it is blind, which is why the cost must make “good now” mean “good later” (stay upright, CoM over the feet).</li>
+<li><strong>In between</strong>: a short horizon ended by a <em>learned</em> <span class="math inline">\(\hat V\)</span> (AlphaZero, TD-MPC): learning supplies the far future, search the near one.</li>
+</ul>
+</section>
+<section id="learn-before-or-plan-while" class="slide level2 smaller">
+<h2>Learn before, or plan while?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>learn a policy (weeks 7–9)</th>
+<th>plan (today)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>thinking happens</td>
+<td>before, for hours</td>
+<td>every 40 ms, for 90 ms</td>
+</tr>
+<tr class="even">
+<td>needs</td>
+<td>a reward and many episodes</td>
+<td>a model that can be <strong>restarted from any state</strong></td>
+</tr>
+<tr class="odd">
+<td>a new task</td>
+<td>retrain</td>
+<td>edit <code>cost()</code> and run</td>
+</tr>
+<tr class="even">
+<td>fails when</td>
+<td>the robot meets a state it never trained on</td>
+<td>the model is wrong, or the horizon too short</td>
+</tr>
+</tbody>
+</table>
+<p>The two combine: learn a policy or value <strong>from</strong> a planner (part 2 of today, AlphaZero), or plan <strong>with</strong> a learned value at the horizon (TD-MPC).</p>
 </section>
 <section id="mppi-which-future" class="slide level2 smaller">
 <h2>MPPI: which future?</h2>
@@ -1607,7 +1661,7 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 <section id="one-mppi-update-in-one-dimension" class="slide level2 smaller">
 <h2>One MPPI update in one dimension</h2>
 <p>A <strong>made-up</strong> cost of one number <span class="math inline">\(u\)</span>: a shallow valley on the left, a deeper one near <span class="math inline">\(u = 1.2\)</span>. Plan <span class="math inline">\({\color{#e8743b}{U}} = 0.4\)</span>; twelve changes, <span class="math inline">\({\color{#b07d12}{\sigma}} = 0.5\)</span>, the first kept at 0; <span class="math inline">\({\color{#c0392b}{\lambda}} = 0.1\)</span>.</p>
-<div id="e7d1222c" class="cell" data-execution_count="5">
+<div id="b89b208f" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href aria-label="1"></a><span class="kw">def</span> J1(u):</span>
 <span id="cb8-2"><a href aria-label="2"></a>    <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> (u <span class="op">**</span> <span class="dv">2</span> <span class="op">-</span> <span class="fl">1.2</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">-</span> <span class="fl">0.35</span> <span class="op">*</span> u <span class="op">+</span> <span class="fl">0.6</span>         <span class="co"># made up: two valleys</span></span>
 <span id="cb8-3"><a href aria-label="3"></a></span>
@@ -1623,7 +1677,7 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 <pre><code>best sample +1.181   plain mean +0.535   weighted mean +1.083   K_eff 4.1 of 12</code></pre>
 </div>
 </div>
-<div id="6c2a6493" class="cell" data-execution_count="6">
+<div id="641ae661" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1634,12 +1688,140 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 </div>
 <p>Nothing needed <span class="math inline">\(dJ/du\)</span>: the planner only <em>evaluated</em> <span class="math inline">\(J\)</span> at twelve points, which is all a simulator can do for us. On the robot <span class="math inline">\(u\)</span> is 120 numbers and each evaluation is 200 physics steps; the update is exactly this.</p>
 </section>
+<section id="algorithm-13-three-sampling-planners" class="slide level2 smaller">
+<h2>Algorithm 13: three sampling planners</h2>
+<p>All three only <strong>run</strong> the model; they differ in what they do with <span class="math inline">\(K\)</span> scored plans:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href aria-label="1"></a>every decision, from the true state x:</span>
+<span id="cb10-2"><a href aria-label="2"></a>  RANDOM SHOOTING                    CROSS-ENTROPY METHOD (CEM)             MPPI (today)</span>
+<span id="cb10-3"><a href aria-label="3"></a>  draw K plans U_k uniformly         μ ← the old plan, shifted;  s ← σ      draw ε_k ~ N(0, σ²), ε_1 = 0</span>
+<span id="cb10-4"><a href aria-label="4"></a>  J_k ← cost of rolling out U_k      repeat I times:                        J_k ← cost of rolling out U + ε_k</span>
+<span id="cb10-5"><a href aria-label="5"></a>  U ← the U_k with the lowest J          draw U_k ~ N(μ, s²)                w_k ∝ exp(−(J_k − min J) / λ)</span>
+<span id="cb10-6"><a href aria-label="6"></a>                                         J_k ← cost of rolling out U_k      U ← Σ_k w_k (U + ε_k)</span>
+<span id="cb10-7"><a href aria-label="7"></a>                                         elite ← the E lowest-cost U_k</span>
+<span id="cb10-8"><a href aria-label="8"></a>                                         μ, s ← mean, std of elite</span>
+<span id="cb10-9"><a href aria-label="9"></a>                                     U ← μ</span>
+<span id="cb10-10"><a href aria-label="10"></a>  apply U[0];  shift U one step left, append 0;  next decision     (random shooting keeps nothing)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="font-size: 0.8em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>keeps the old plan?</th>
+<th>refines?</th>
+<th>rollouts per decision</th>
+<th>soft or hard choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>random shooting</td>
+<td>no</td>
+<td>no</td>
+<td><span class="math inline">\(K\)</span></td>
+<td>hard: the single best</td>
+</tr>
+<tr class="even">
+<td>CEM</td>
+<td>yes (<span class="math inline">\(\mu\)</span>)</td>
+<td>yes, <span class="math inline">\(I\)</span> rounds</td>
+<td><span class="math inline">\(I \cdot K\)</span></td>
+<td>hard: the elite, equally weighted</td>
+</tr>
+<tr class="odd">
+<td>MPPI</td>
+<td>yes (<span class="math inline">\(U\)</span>)</td>
+<td>one round per decision; continues next decision</td>
+<td><span class="math inline">\(K\)</span></td>
+<td>soft: <span class="math inline">\(\lambda\)</span> decides</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="core-template-a-sampling-planner" class="slide level2 smaller">
+<h2>Core template: a sampling planner</h2>
+<p>An inverted pendulum (upright = 0) with a <strong>weak motor</strong>: <span class="math inline">\(\ddot\theta = 9.81\sin\theta + u - 0.1\dot\theta\)</span>, <span class="math inline">\(|u| \le 3\)</span>. It can hold at most <span class="math inline">\(\sin\theta = 3/9.81\)</span>: kick it too hard and nothing saves it.</p>
+<div id="3a6dee12" class="cell" data-class-source="small-code" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href aria-label="1"></a>DT, UMAX <span class="op">=</span> <span class="fl">0.02</span>, <span class="fl">3.0</span></span>
+<span id="cb11-2"><a href aria-label="2"></a><span class="kw">def</span> pend(x, u):                       <span class="co"># the model f: works on a batch of K states at once</span></span>
+<span id="cb11-3"><a href aria-label="3"></a>    th, om <span class="op">=</span> x[..., <span class="dv">0</span>], x[..., <span class="dv">1</span>]</span>
+<span id="cb11-4"><a href aria-label="4"></a>    om2 <span class="op">=</span> om <span class="op">+</span> DT <span class="op">*</span> (<span class="fl">9.81</span> <span class="op">*</span> np.sin(th) <span class="op">+</span> np.clip(u, <span class="op">-</span>UMAX, UMAX) <span class="op">-</span> <span class="fl">0.1</span> <span class="op">*</span> om)</span>
+<span id="cb11-5"><a href aria-label="5"></a>    <span class="cf">return</span> np.stack([th <span class="op">+</span> DT <span class="op">*</span> om2, om2], <span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb11-6"><a href aria-label="6"></a><span class="kw">def</span> c(x, u): <span class="cf">return</span> x[..., <span class="dv">0</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> x[..., <span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> <span class="fl">0.001</span> <span class="op">*</span> u <span class="op">**</span> <span class="dv">2</span>   <span class="co"># upright, still, little effort</span></span>
+<span id="cb11-7"><a href aria-label="7"></a><span class="kw">def</span> J(model, x0, Us):                 <span class="co"># K plans (K, H) -&gt; K costs: imagine each future</span></span>
+<span id="cb11-8"><a href aria-label="8"></a>    x, total <span class="op">=</span> np.repeat(x0[<span class="va">None</span>], <span class="bu">len</span>(Us), <span class="dv">0</span>), np.zeros(<span class="bu">len</span>(Us))</span>
+<span id="cb11-9"><a href aria-label="9"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(Us.shape[<span class="dv">1</span>]):</span>
+<span id="cb11-10"><a href aria-label="10"></a>        total <span class="op">+=</span> c(x, Us[:, t])<span class="op">;</span> x <span class="op">=</span> model(x, Us[:, t])</span>
+<span id="cb11-11"><a href aria-label="11"></a>    <span class="cf">return</span> total <span class="op">+</span> <span class="dv">10</span> <span class="op">*</span> c(x, <span class="fl">0.0</span>)     <span class="co"># a terminal cost: where the future ends up</span></span>
+<span id="cb11-12"><a href aria-label="12"></a></span>
+<span id="cb11-13"><a href aria-label="13"></a><span class="kw">class</span> Planner:</span>
+<span id="cb11-14"><a href aria-label="14"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, kind, model<span class="op">=</span>pend, K<span class="op">=</span><span class="dv">64</span>, H<span class="op">=</span><span class="dv">25</span>, sigma<span class="op">=</span><span class="fl">1.0</span>, lam<span class="op">=</span><span class="fl">0.1</span>, iters<span class="op">=</span><span class="dv">3</span>, elite<span class="op">=</span><span class="dv">8</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb11-15"><a href aria-label="15"></a>        <span class="va">self</span>.kind, <span class="va">self</span>.model, <span class="va">self</span>.K, <span class="va">self</span>.H, <span class="va">self</span>.sigma, <span class="va">self</span>.lam <span class="op">=</span> kind, model, K, H, sigma, lam</span>
+<span id="cb11-16"><a href aria-label="16"></a>        <span class="va">self</span>.iters, <span class="va">self</span>.elite, <span class="va">self</span>.rng, <span class="va">self</span>.U <span class="op">=</span> iters, elite, np.random.default_rng(seed), np.zeros(H)</span>
+<span id="cb11-17"><a href aria-label="17"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, x):</span>
+<span id="cb11-18"><a href aria-label="18"></a>        <span class="cf">if</span> <span class="va">self</span>.kind <span class="op">==</span> <span class="st">&quot;random&quot;</span>:</span>
+<span id="cb11-19"><a href aria-label="19"></a>            Us <span class="op">=</span> <span class="va">self</span>.rng.uniform(<span class="op">-</span>UMAX, UMAX, (<span class="va">self</span>.K, <span class="va">self</span>.H))<span class="op">;</span> U <span class="op">=</span> Us[np.argmin(J(<span class="va">self</span>.model, x, Us))]</span>
+<span id="cb11-20"><a href aria-label="20"></a>        <span class="cf">elif</span> <span class="va">self</span>.kind <span class="op">==</span> <span class="st">&quot;cem&quot;</span>:</span>
+<span id="cb11-21"><a href aria-label="21"></a>            mu, s <span class="op">=</span> <span class="va">self</span>.U.copy(), np.full(<span class="va">self</span>.H, <span class="va">self</span>.sigma)</span>
+<span id="cb11-22"><a href aria-label="22"></a>            <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.iters):</span>
+<span id="cb11-23"><a href aria-label="23"></a>                Us <span class="op">=</span> np.clip(mu <span class="op">+</span> s <span class="op">*</span> <span class="va">self</span>.rng.standard_normal((<span class="va">self</span>.K, <span class="va">self</span>.H)), <span class="op">-</span>UMAX, UMAX)</span>
+<span id="cb11-24"><a href aria-label="24"></a>                el <span class="op">=</span> Us[np.argsort(J(<span class="va">self</span>.model, x, Us))[:<span class="va">self</span>.elite]]<span class="op">;</span> mu, s <span class="op">=</span> el.mean(<span class="dv">0</span>), el.std(<span class="dv">0</span>) <span class="op">+</span> <span class="fl">0.05</span></span>
+<span id="cb11-25"><a href aria-label="25"></a>            U <span class="op">=</span> mu</span>
+<span id="cb11-26"><a href aria-label="26"></a>        <span class="cf">else</span>:                         <span class="co"># &quot;mppi&quot;</span></span>
+<span id="cb11-27"><a href aria-label="27"></a>            E <span class="op">=</span> <span class="va">self</span>.sigma <span class="op">*</span> <span class="va">self</span>.rng.standard_normal((<span class="va">self</span>.K, <span class="va">self</span>.H))<span class="op">;</span> E[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb11-28"><a href aria-label="28"></a>            Us <span class="op">=</span> np.clip(<span class="va">self</span>.U <span class="op">+</span> E, <span class="op">-</span>UMAX, UMAX)<span class="op">;</span> Jk <span class="op">=</span> J(<span class="va">self</span>.model, x, Us)</span>
+<span id="cb11-29"><a href aria-label="29"></a>            w <span class="op">=</span> np.exp(<span class="op">-</span>(Jk <span class="op">-</span> Jk.<span class="bu">min</span>()) <span class="op">/</span> <span class="va">self</span>.lam)<span class="op">;</span> w <span class="op">/=</span> w.<span class="bu">sum</span>()<span class="op">;</span> U <span class="op">=</span> w <span class="op">@</span> Us</span>
+<span id="cb11-30"><a href aria-label="30"></a>        <span class="va">self</span>.U <span class="op">=</span> np.append(U[<span class="dv">1</span>:], <span class="fl">0.0</span>)  <span class="co"># receding horizon</span></span>
+<span id="cb11-31"><a href aria-label="31"></a>        <span class="cf">return</span> U[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="three-planners-and-a-pd-rule-measured" class="slide level2 smaller">
+<h2>Three planners and a PD rule, measured</h2>
+<p>Kick the upright pendulum (<span class="math inline">\(\dot\theta_0\)</span>, both signs); success = within 0.05 rad of upright after 2 s. The largest kick each controller saves:</p>
+<div id="332b81c5" class="cell" data-class-source="small-code" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href aria-label="1"></a><span class="kw">def</span> stands(ctrl, kick, T<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb12-2"><a href aria-label="2"></a>    x <span class="op">=</span> np.array([<span class="fl">0.0</span>, kick])</span>
+<span id="cb12-3"><a href aria-label="3"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb12-4"><a href aria-label="4"></a>        x <span class="op">=</span> pend(x, ctrl(x))</span>
+<span id="cb12-5"><a href aria-label="5"></a>        <span class="cf">if</span> <span class="bu">abs</span>(x[<span class="dv">0</span>]) <span class="op">&gt;</span> <span class="fl">1.0</span>: <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb12-6"><a href aria-label="6"></a>    <span class="cf">return</span> <span class="bu">abs</span>(x[<span class="dv">0</span>]) <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb12-7"><a href aria-label="7"></a><span class="kw">def</span> largest(make):                    <span class="co"># the largest kick saved, with every smaller one saved too</span></span>
+<span id="cb12-8"><a href aria-label="8"></a>    best <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb12-9"><a href aria-label="9"></a>    <span class="cf">for</span> k <span class="kw">in</span> np.arange(<span class="fl">0.05</span>, <span class="fl">1.21</span>, <span class="fl">0.05</span>):</span>
+<span id="cb12-10"><a href aria-label="10"></a>        <span class="cf">if</span> <span class="kw">not</span> (stands(make(), k) <span class="kw">and</span> stands(make(), <span class="op">-</span>k)): <span class="cf">break</span></span>
+<span id="cb12-11"><a href aria-label="11"></a>        best <span class="op">=</span> k</span>
+<span id="cb12-12"><a href aria-label="12"></a>    <span class="cf">return</span> best</span>
+<span id="cb12-13"><a href aria-label="13"></a><span class="bu">print</span>(<span class="ss">f&quot;capture-point bound (week 4, linearised): kick &lt; omega * UMAX / g = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(<span class="fl">9.81</span>) <span class="op">*</span> UMAX <span class="op">/</span> <span class="fl">9.81</span><span class="sc">:.2f}</span><span class="ss"> rad/s&quot;</span>)</span>
+<span id="cb12-14"><a href aria-label="14"></a><span class="bu">print</span>(<span class="ss">f&quot;PD  u = -30 theta - 6 theta&#39;   saves </span><span class="sc">{</span>largest(<span class="kw">lambda</span>: <span class="kw">lambda</span> x: <span class="bu">float</span>(np.clip(<span class="op">-</span><span class="dv">30</span> <span class="op">*</span> x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">6</span> <span class="op">*</span> x[<span class="dv">1</span>], <span class="op">-</span>UMAX, UMAX)))<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-15"><a href aria-label="15"></a><span class="cf">for</span> kind <span class="kw">in</span> (<span class="st">&quot;random&quot;</span>, <span class="st">&quot;cem&quot;</span>, <span class="st">&quot;mppi&quot;</span>):</span>
+<span id="cb12-16"><a href aria-label="16"></a>    t0 <span class="op">=</span> time.time()<span class="op">;</span> best <span class="op">=</span> largest(<span class="kw">lambda</span>: Planner(kind))</span>
+<span id="cb12-17"><a href aria-label="17"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>kind<span class="sc">:6s}</span><span class="ss"> K 64, H 25 (0.5 s)       saves </span><span class="sc">{</span>best<span class="sc">:.2f}</span><span class="ss">   (</span><span class="sc">{</span>time<span class="sc">.</span>time() <span class="op">-</span> t0<span class="sc">:.1f}</span><span class="ss"> s)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>capture-point bound (week 4, linearised): kick &lt; omega * UMAX / g = 0.96 rad/s
+PD  u = -30 theta - 6 theta&#39;   saves 1.00
+random K 64, H 25 (0.5 s)       saves 0.40   (0.8 s)
+cem    K 64, H 25 (0.5 s)       saves 0.90   (6.0 s)
+mppi   K 64, H 25 (0.5 s)       saves 0.80   (1.7 s)</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>Random shooting</strong> starts from nothing each decision: its best of 64 random plans never settles. <strong>CEM</strong> and <strong>MPPI</strong> keep and refine a plan; CEM pays 3 × 64 rollouts for its extra 0.1.</li>
+<li><strong>The PD rule beats every planner</strong> (its 1.00 passes the linearised bound, which ignores damping and <span class="math inline">\(\sin\theta &lt; \theta\)</span>). With dynamics this simple, write the controller; the planner earns its cost on the G1.</li>
+</ul>
+</section>
 <section id="the-whole-planner" class="slide level2 smaller">
 <h2>The whole planner</h2>
 <p><code>soc4180.planning.MPPI.plan</code>, printed from the package:</p>
-<div id="ac63a3dd" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href aria-label="1"></a>src <span class="op">=</span> inspect.getsource(planning.MPPI.plan)</span>
-<span id="cb10-2"><a href aria-label="2"></a><span class="bu">print</span>(src[src.index(<span class="st">&quot;        mujoco.mj_getState&quot;</span>):])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cc8b6632" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href aria-label="1"></a>src <span class="op">=</span> inspect.getsource(planning.MPPI.plan)</span>
+<span id="cb14-2"><a href aria-label="2"></a><span class="bu">print</span>(src[src.index(<span class="st">&quot;        mujoco.mj_getState&quot;</span>):])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        mujoco.mj_getState(self.model, data, self._state, self._spec)          # 1. where we are
         eps = self.rng.normal(0.0, self.sigma, (self.K, self.H, len(self.actuators)))
@@ -1822,8 +2004,8 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 </section>
 <section id="the-cost-is-the-specification" class="slide level2 smaller">
 <h2>The cost <em>is</em> the specification</h2>
-<div id="82103c45" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.cost))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="45709ad5" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.cost))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>def cost(r):
     mid = 0.5 * (r.foot(&quot;left&quot;) + r.foot(&quot;right&quot;))                     # between the feet
@@ -1938,8 +2120,8 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 <section id="lab.run-one-shove" class="slide level2 smaller">
 <h2><code>lab.run</code>: one shove</h2>
 <p>Every experiment in the lab, part 1 and part 2, is a call to this function with a different <code>decide</code>:</p>
-<div id="c3932593" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.run))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2cb5d0b1" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.run))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>def run(world, push, decide, seconds=4.0, *, record=False):
     &quot;&quot;&quot;One shove. decide(world) -&gt; full ctrl, called every knot. Returns (stood, info).&quot;&quot;&quot;
@@ -2102,30 +2284,30 @@ per decision: 64 x 200 = 12,800 physics steps, to choose 40 ms of action</code><
 <section id="shove-it-150-n" class="slide level2 smaller">
 <h2>Shove it: 150 N</h2>
 <p><code>lab.run(world, push, decide)</code> is the lab’s whole experiment: reset, call <code>decide</code> every 40 ms, shove at t = 1.0–1.2 s, and count a fall as a pelvis below 0.5 m or a final tilt over 15°.</p>
-<div id="7c50ac48" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href aria-label="1"></a>hold <span class="op">=</span> <span class="kw">lambda</span> w: w.ctrl0                          <span class="co"># do nothing: hold the crouch</span></span>
-<span id="cb16-2"><a href aria-label="2"></a>cost_log <span class="op">=</span> []</span>
-<span id="cb16-3"><a href aria-label="3"></a><span class="kw">def</span> plan(w):                                      <span class="co"># the planner, logging its 64 costs</span></span>
-<span id="cb16-4"><a href aria-label="4"></a>    ctrl <span class="op">=</span> mppi.plan(w.data)<span class="op">;</span> cost_log.append((w.data.time, mppi.last_costs.copy()))</span>
-<span id="cb16-5"><a href aria-label="5"></a>    <span class="cf">return</span> ctrl</span>
-<span id="cb16-6"><a href aria-label="6"></a></span>
-<span id="cb16-7"><a href aria-label="7"></a><span class="cf">for</span> name, decide <span class="kw">in</span> ((<span class="st">&quot;hold&quot;</span>, hold), (<span class="st">&quot;MPPI&quot;</span>, plan)):</span>
-<span id="cb16-8"><a href aria-label="8"></a>    mppi.reset()<span class="op">;</span> t0 <span class="op">=</span> time.time()</span>
-<span id="cb16-9"><a href aria-label="9"></a>    stood, info <span class="op">=</span> lab.run(world, <span class="fl">150.0</span>, decide, record<span class="op">=</span>(name <span class="op">==</span> <span class="st">&quot;MPPI&quot;</span>))</span>
-<span id="cb16-10"><a href aria-label="10"></a>    ms <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> (time.time() <span class="op">-</span> t0) <span class="op">/</span> <span class="bu">len</span>(info[<span class="st">&quot;X&quot;</span>])</span>
-<span id="cb16-11"><a href aria-label="11"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:5s}</span><span class="ss"> 150 N: </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> stood <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">:5s}</span><span class="ss">  feet moved </span><span class="sc">{</span>info[<span class="st">&#39;moved&#39;</span>]<span class="sc">:.2f}</span><span class="ss"> m&quot;</span></span>
-<span id="cb16-12"><a href aria-label="12"></a>          <span class="op">+</span> (<span class="ss">f&quot;   </span><span class="sc">{</span>ms<span class="sc">:.0f}</span><span class="ss"> ms per decision&quot;</span> <span class="cf">if</span> name <span class="op">==</span> <span class="st">&quot;MPPI&quot;</span> <span class="cf">else</span> <span class="st">&quot;&quot;</span>))</span>
-<span id="cb16-13"><a href aria-label="13"></a>planned <span class="op">=</span> info</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="868eec82" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href aria-label="1"></a>hold <span class="op">=</span> <span class="kw">lambda</span> w: w.ctrl0                          <span class="co"># do nothing: hold the crouch</span></span>
+<span id="cb20-2"><a href aria-label="2"></a>cost_log <span class="op">=</span> []</span>
+<span id="cb20-3"><a href aria-label="3"></a><span class="kw">def</span> plan(w):                                      <span class="co"># the planner, logging its 64 costs</span></span>
+<span id="cb20-4"><a href aria-label="4"></a>    ctrl <span class="op">=</span> mppi.plan(w.data)<span class="op">;</span> cost_log.append((w.data.time, mppi.last_costs.copy()))</span>
+<span id="cb20-5"><a href aria-label="5"></a>    <span class="cf">return</span> ctrl</span>
+<span id="cb20-6"><a href aria-label="6"></a></span>
+<span id="cb20-7"><a href aria-label="7"></a><span class="cf">for</span> name, decide <span class="kw">in</span> ((<span class="st">&quot;hold&quot;</span>, hold), (<span class="st">&quot;MPPI&quot;</span>, plan)):</span>
+<span id="cb20-8"><a href aria-label="8"></a>    mppi.reset()<span class="op">;</span> t0 <span class="op">=</span> time.time()</span>
+<span id="cb20-9"><a href aria-label="9"></a>    stood, info <span class="op">=</span> lab.run(world, <span class="fl">150.0</span>, decide, record<span class="op">=</span>(name <span class="op">==</span> <span class="st">&quot;MPPI&quot;</span>))</span>
+<span id="cb20-10"><a href aria-label="10"></a>    ms <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> (time.time() <span class="op">-</span> t0) <span class="op">/</span> <span class="bu">len</span>(info[<span class="st">&quot;X&quot;</span>])</span>
+<span id="cb20-11"><a href aria-label="11"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:5s}</span><span class="ss"> 150 N: </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> stood <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">:5s}</span><span class="ss">  feet moved </span><span class="sc">{</span>info[<span class="st">&#39;moved&#39;</span>]<span class="sc">:.2f}</span><span class="ss"> m&quot;</span></span>
+<span id="cb20-12"><a href aria-label="12"></a>          <span class="op">+</span> (<span class="ss">f&quot;   </span><span class="sc">{</span>ms<span class="sc">:.0f}</span><span class="ss"> ms per decision&quot;</span> <span class="cf">if</span> name <span class="op">==</span> <span class="st">&quot;MPPI&quot;</span> <span class="cf">else</span> <span class="st">&quot;&quot;</span>))</span>
+<span id="cb20-13"><a href aria-label="13"></a>planned <span class="op">=</span> info</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>hold  150 N: FELL   feet moved 0.95 m
-MPPI  150 N: stood  feet moved 3.77 m   313 ms per decision</code></pre>
+MPPI  150 N: stood  feet moved 3.77 m   316 ms per decision</code></pre>
 </div>
 </div>
 <p>Measured with <code>lab.py</code> on the course machine: hold falls; MPPI stands, feet moved <strong>3.04 m</strong>, <strong>81–98 ms</strong> per decision on 16 threads. Your laptop differs in milliseconds, not in who falls.</p>
 </section>
 <section id="how-it-steps-and-never-stops" class="slide level2 smaller">
 <h2>How: it steps, and never stops</h2>
-<div id="ab00e50c" class="cell" data-execution_count="11">
+<div id="79030971" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2140,16 +2322,16 @@ MPPI  150 N: stood  feet moved 3.77 m   313 ms per decision</code></pre>
 <section id="temperature-how-many-futures-vote" class="slide level2 smaller">
 <h2>Temperature: how many futures vote?</h2>
 <p>The 100 decisions of that run, each with its 64 costs, re-weighted at four temperatures:</p>
-<div id="c20c3e50" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href aria-label="1"></a><span class="kw">def</span> k_eff(J, lam):</span>
-<span id="cb18-2"><a href aria-label="2"></a>    w <span class="op">=</span> np.exp(<span class="op">-</span>(J <span class="op">-</span> J.<span class="bu">min</span>()) <span class="op">/</span> lam)<span class="op">;</span> w <span class="op">/=</span> w.<span class="bu">sum</span>()</span>
-<span id="cb18-3"><a href aria-label="3"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> np.<span class="bu">sum</span>(w <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb18-4"><a href aria-label="4"></a></span>
-<span id="cb18-5"><a href aria-label="5"></a><span class="cf">for</span> label, sel <span class="kw">in</span> ((<span class="st">&quot;before the shove&quot;</span>, [c <span class="cf">for</span> t, c <span class="kw">in</span> cost_log <span class="cf">if</span> t <span class="op">&lt;</span> <span class="fl">1.0</span>]),</span>
-<span id="cb18-6"><a href aria-label="6"></a>                   (<span class="st">&quot;shove and after &quot;</span>, [c <span class="cf">for</span> t, c <span class="kw">in</span> cost_log <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="fl">1.0</span>])):</span>
-<span id="cb18-7"><a href aria-label="7"></a>    gap <span class="op">=</span> np.median([np.sort(c)[<span class="dv">1</span>] <span class="op">-</span> np.sort(c)[<span class="dv">0</span>] <span class="cf">for</span> c <span class="kw">in</span> sel])</span>
-<span id="cb18-8"><a href aria-label="8"></a>    row <span class="op">=</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;lam </span><span class="sc">{</span>l<span class="sc">:&lt;5}</span><span class="ss">: </span><span class="sc">{</span>np<span class="sc">.</span>median([k_eff(c, l) <span class="cf">for</span> c <span class="kw">in</span> sel])<span class="sc">:4.1f}</span><span class="ss">&quot;</span> <span class="cf">for</span> l <span class="kw">in</span> (<span class="fl">0.005</span>, <span class="fl">0.05</span>, <span class="fl">0.5</span>, <span class="fl">5.0</span>))</span>
-<span id="cb18-9"><a href aria-label="9"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">: runner-up behind the best by </span><span class="sc">{</span>gap<span class="sc">:4.1f}</span><span class="ss"> (median)</span><span class="ch">\n</span><span class="ss">    K_eff of 64 -&gt; </span><span class="sc">{</span>row<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b102f3d0" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href aria-label="1"></a><span class="kw">def</span> k_eff(J, lam):</span>
+<span id="cb22-2"><a href aria-label="2"></a>    w <span class="op">=</span> np.exp(<span class="op">-</span>(J <span class="op">-</span> J.<span class="bu">min</span>()) <span class="op">/</span> lam)<span class="op">;</span> w <span class="op">/=</span> w.<span class="bu">sum</span>()</span>
+<span id="cb22-3"><a href aria-label="3"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> np.<span class="bu">sum</span>(w <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb22-4"><a href aria-label="4"></a></span>
+<span id="cb22-5"><a href aria-label="5"></a><span class="cf">for</span> label, sel <span class="kw">in</span> ((<span class="st">&quot;before the shove&quot;</span>, [c <span class="cf">for</span> t, c <span class="kw">in</span> cost_log <span class="cf">if</span> t <span class="op">&lt;</span> <span class="fl">1.0</span>]),</span>
+<span id="cb22-6"><a href aria-label="6"></a>                   (<span class="st">&quot;shove and after &quot;</span>, [c <span class="cf">for</span> t, c <span class="kw">in</span> cost_log <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="fl">1.0</span>])):</span>
+<span id="cb22-7"><a href aria-label="7"></a>    gap <span class="op">=</span> np.median([np.sort(c)[<span class="dv">1</span>] <span class="op">-</span> np.sort(c)[<span class="dv">0</span>] <span class="cf">for</span> c <span class="kw">in</span> sel])</span>
+<span id="cb22-8"><a href aria-label="8"></a>    row <span class="op">=</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;lam </span><span class="sc">{</span>l<span class="sc">:&lt;5}</span><span class="ss">: </span><span class="sc">{</span>np<span class="sc">.</span>median([k_eff(c, l) <span class="cf">for</span> c <span class="kw">in</span> sel])<span class="sc">:4.1f}</span><span class="ss">&quot;</span> <span class="cf">for</span> l <span class="kw">in</span> (<span class="fl">0.005</span>, <span class="fl">0.05</span>, <span class="fl">0.5</span>, <span class="fl">5.0</span>))</span>
+<span id="cb22-9"><a href aria-label="9"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">: runner-up behind the best by </span><span class="sc">{</span>gap<span class="sc">:4.1f}</span><span class="ss"> (median)</span><span class="ch">\n</span><span class="ss">    K_eff of 64 -&gt; </span><span class="sc">{</span>row<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>before the shove: runner-up behind the best by  8.9 (median)
     K_eff of 64 -&gt; lam 0.005:  1.0  lam 0.05 :  1.0  lam 0.5  :  1.0  lam 5.0  :  4.7
@@ -2195,6 +2377,78 @@ shove and after : runner-up behind the best by  2.3 (median)
 <p>A decision covers 40 ms of robot time, so ~90 ms of planning is about <strong>0.4× real time</strong> on 16 threads: the planner is <em>slower</em> than the robot it drives, and slower still on a laptop with fewer cores. Real planners (MuJoCo MPC, Atlas) use a simpler model, fewer samples, or a GPU.</p>
 <p>How much search is enough was measured earlier on the same robot (CLAUDE.md, week 11 of the old course): 2 samples fall at 150 N; 4 and 16 stand at 150 and fall at 300; 16 with σ 0.25 stand at 300. <strong>More samples find rarer good futures, and width trades against count.</strong></p>
 <p><strong>Part 2 is the other answer to this slide</strong>: copy the slow planner into a fast reflex.</p>
+</section>
+<section id="when-there-is-no-simulator-learn-the-model" class="slide level2 smaller">
+<h2>When there is no simulator: learn the model</h2>
+<p>MPPI needed <span class="math inline">\(f\)</span>, restartable from any state; a real robot has none. <strong>Model-based RL</strong> learns <span class="math inline">\(\hat f \approx f\)</span> from the robot’s own transitions, then plans (or trains a policy) inside <span class="math inline">\(\hat f\)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a href aria-label="1"></a>ALGORITHM 14: MODEL-BASED RL (Dyna 1990 with a table; PETS, MBPO, Dreamer below)</span>
+<span id="cb24-2"><a href aria-label="2"></a>D ← transitions (x, u, x&#39;) from a few random actions on the real system</span>
+<span id="cb24-3"><a href aria-label="3"></a>repeat:</span>
+<span id="cb24-4"><a href aria-label="4"></a>    f̂ ← argmin_f̂  Σ_D | f̂(x, u) − x&#39; |²             # supervised: a regression, like part 2&#39;s fit</span>
+<span id="cb24-5"><a href aria-label="5"></a>    run the real system with MPC on f̂ (or a policy trained inside f̂) for a while</span>
+<span id="cb24-6"><a href aria-label="6"></a>    D ← D ∪ the new transitions                      # data where the controller actually goes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="font-size: 0.8em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>method</th>
+<th>the model</th>
+<th>what it does with it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PETS (2018)</td>
+<td>an ensemble of networks</td>
+<td>MPC by CEM; the ensemble’s disagreement says where <span class="math inline">\(\hat f\)</span> is unsure</td>
+</tr>
+<tr class="even">
+<td>MBPO (2019)</td>
+<td>an ensemble</td>
+<td>short imagined rollouts feed SAC (week 8’s Algorithm 8)</td>
+</tr>
+<tr class="odd">
+<td>Dreamer (2020–)</td>
+<td>a network in a learned latent space, from pixels</td>
+<td>trains an actor–critic entirely in imagination</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Pays</strong>: real samples are expensive (week 9’s bill), imagined ones cheap. <strong>Fails</strong>: the planner hunts for where <span class="math inline">\(\hat f\)</span> is wrong in its favour.</p>
+</section>
+<section id="core-template-learn-the-model-then-plan" class="slide level2 smaller">
+<h2>Core template: learn the model, then plan</h2>
+<p>Learn the pendulum from <strong>10 random transitions</strong>, by least squares on two feature sets, and plan with <em>Core template</em>’s MPPI on the learned model:</p>
+<div id="7167a2c4" class="cell" data-class-source="small-code" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href aria-label="1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb25-2"><a href aria-label="2"></a>n <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb25-3"><a href aria-label="3"></a>X <span class="op">=</span> np.c_[rng.uniform(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, n), rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, n)]       <span class="co"># random states (angle, speed)</span></span>
+<span id="cb25-4"><a href aria-label="4"></a>U <span class="op">=</span> rng.uniform(<span class="op">-</span>UMAX, UMAX, n)                                <span class="co"># random torques</span></span>
+<span id="cb25-5"><a href aria-label="5"></a>Xn <span class="op">=</span> pend(X, U)                                                <span class="co"># ...and what the real system did</span></span>
+<span id="cb25-6"><a href aria-label="6"></a><span class="kw">def</span> feats(x, u, kind):</span>
+<span id="cb25-7"><a href aria-label="7"></a>    th, om <span class="op">=</span> x[..., <span class="dv">0</span>], x[..., <span class="dv">1</span>]</span>
+<span id="cb25-8"><a href aria-label="8"></a>    <span class="cf">return</span> np.stack([th, om, np.clip(u, <span class="op">-</span>UMAX, UMAX)] <span class="op">+</span> ([np.sin(th)] <span class="cf">if</span> kind <span class="op">==</span> <span class="st">&quot;sin&quot;</span> <span class="cf">else</span> []), <span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb25-9"><a href aria-label="9"></a><span class="cf">for</span> kind <span class="kw">in</span> (<span class="st">&quot;linear&quot;</span>, <span class="st">&quot;sin&quot;</span>):</span>
+<span id="cb25-10"><a href aria-label="10"></a>    W <span class="op">=</span> np.linalg.lstsq(feats(X, U, kind), Xn <span class="op">-</span> X, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]   <span class="co"># predict the CHANGE of state</span></span>
+<span id="cb25-11"><a href aria-label="11"></a>    err <span class="op">=</span> np.sqrt(np.mean((feats(X, U, kind) <span class="op">@</span> W <span class="op">-</span> (Xn <span class="op">-</span> X)) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb25-12"><a href aria-label="12"></a>    learned <span class="op">=</span> <span class="kw">lambda</span> x, u, W<span class="op">=</span>W, kind<span class="op">=</span>kind: x <span class="op">+</span> feats(x, u, kind) <span class="op">@</span> W</span>
+<span id="cb25-13"><a href aria-label="13"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>kind<span class="sc">:6s}</span><span class="ss"> model: </span><span class="sc">{</span>W<span class="sc">.</span>size<span class="sc">}</span><span class="ss"> numbers, fit error </span><span class="sc">{</span>err<span class="sc">:.1e}</span><span class="ss">; &quot;</span></span>
+<span id="cb25-14"><a href aria-label="14"></a>          <span class="ss">f&quot;MPPI on it saves kicks up to </span><span class="sc">{</span>largest(<span class="kw">lambda</span>: Planner(<span class="st">&#39;mppi&#39;</span>, model<span class="op">=</span>learned))<span class="sc">:.2f}</span><span class="ss"> (on the true model: 0.80)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>linear model: 6 numbers, fit error 2.9e-03; MPPI on it saves kicks up to 0.80 (on the true model: 0.80)
+sin    model: 8 numbers, fit error 1.1e-16; MPPI on it saves kicks up to 0.80 (on the true model: 0.80)</code></pre>
+</div>
+</div>
+<ul>
+<li>With the right <strong>model class</strong> (a few numbers, the right features), 10 samples are enough; even the <strong>linear</strong> model, wrong by a little, plans as well as the truth here.</li>
+<li>The G1 is 35 velocities, contacts switching on and off, 29 servos: no 10-sample fit exists, and this course uses MuJoCo itself. Learning that model is the frontier (Dreamer, world models), and the source of part 2’s lesson in another form: <strong>a small fit error is not a good controller</strong>, until the controller has been run.</li>
+</ul>
 </section>
 <section id="part-2-copy-the-expert-into-a-reflex" class="slide level2 smaller">
 <h2>Part 2: copy the expert into a reflex</h2>
@@ -2243,8 +2497,8 @@ shove and after : runner-up behind the best by  2.3 (median)
 </section>
 <section id="world.inputs-what-the-copy-may-see" class="slide level2 smaller">
 <h2><code>World.inputs</code>: what the copy may see</h2>
-<div id="dd6f7a79" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.World.inputs))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="575c8339" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.World.inputs))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    def inputs(self):
         d = self.data
@@ -2313,8 +2567,8 @@ shove and after : runner-up behind the best by  2.3 (median)
 </section>
 <section id="recording-the-experts-decisions-become-data" class="slide level2 smaller">
 <h2>Recording: the expert’s decisions become data</h2>
-<div id="e2a07136" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href aria-label="1"></a><span class="bu">print</span>(between(<span class="st">&quot;X, Y = [], []&quot;</span>, <span class="st">&quot;scale = np.sqrt&quot;</span>))      <span class="co"># from lab.py&#39;s main()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0edb095b" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href aria-label="1"></a><span class="bu">print</span>(between(<span class="st">&quot;X, Y = [], []&quot;</span>, <span class="st">&quot;scale = np.sqrt&quot;</span>))      <span class="co"># from lab.py&#39;s main()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>X, Y = [], []
 for p in TRAIN_PUSHES:
@@ -2381,8 +2635,8 @@ scale = np.sqrt(np.mean(Y ** 2))</code></pre>
 (Z^\top Z + \rho I&#39;)\,\Theta = Z^\top {\color{#2a9d5c}{Y}},
 \qquad \Theta = \begin{bmatrix} W \\ b \end{bmatrix}\]</span></p>
 <p><span class="math inline">\(I&#39;\)</span> is the identity with its last (bias) entry zeroed, <span class="math inline">\(\rho = 10^{-3}\)</span>: a little ridge on the weights, none on the bias.</p>
-<div id="f568aaea" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="471887a1" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href aria-label="1"></a><span class="bu">print</span>(inspect.getsource(lab.fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>def fit(X, Y, ridge=1e-3):
     &quot;&quot;&quot;Least squares with a little ridge: W, b minimising |X W + b - Y|^2 + ridge |W|^2.&quot;&quot;&quot;
@@ -2474,10 +2728,10 @@ scale = np.sqrt(np.mean(Y ** 2))</code></pre>
 <section id="three-experts-one-interface" class="slide level2 smaller">
 <h2>Three experts, one interface</h2>
 <p>Every controller in the lab is a function <code>decide(world)</code> returning 29 servo targets. Printed from <code>lab.py</code>’s <code>main()</code>:</p>
-<div id="c23590fb" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href aria-label="1"></a><span class="cf">for</span> part <span class="kw">in</span> (between(<span class="st">&quot;hold = lambda&quot;</span>, <span class="st">&quot;hold = lambda&quot;</span>), inner(<span class="st">&quot;plan&quot;</span>), inner(<span class="st">&quot;ankle&quot;</span>),</span>
-<span id="cb26-2"><a href aria-label="2"></a>             between(<span class="st">&quot;expert = {&quot;</span>, <span class="st">&quot;expert = {&quot;</span>), inner(<span class="st">&quot;copy&quot;</span>)):</span>
-<span id="cb26-3"><a href aria-label="3"></a>    <span class="bu">print</span>(part <span class="op">+</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6bbb25ea" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href aria-label="1"></a><span class="cf">for</span> part <span class="kw">in</span> (between(<span class="st">&quot;hold = lambda&quot;</span>, <span class="st">&quot;hold = lambda&quot;</span>), inner(<span class="st">&quot;plan&quot;</span>), inner(<span class="st">&quot;ankle&quot;</span>),</span>
+<span id="cb33-2"><a href aria-label="2"></a>             between(<span class="st">&quot;expert = {&quot;</span>, <span class="st">&quot;expert = {&quot;</span>), inner(<span class="st">&quot;copy&quot;</span>)):</span>
+<span id="cb33-3"><a href aria-label="3"></a>    <span class="bu">print</span>(part <span class="op">+</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>hold = lambda w: w.ctrl0
 
@@ -2575,25 +2829,25 @@ def copy(w):
 <section id="copying-the-ankle-rule-live" class="slide level2 smaller">
 <h2>Copying the ankle rule, live</h2>
 <p>The ankle rule is cheap, so this cell records, fits and tests both input sets (the same steps as <code>lab.py</code>’s <code>main()</code>, a few seconds):</p>
-<div id="9f456fff" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href aria-label="1"></a><span class="kw">def</span> ankle(w):                                     <span class="co"># copied from lab.py&#39;s main()</span></span>
-<span id="cb28-2"><a href aria-label="2"></a>    ctrl <span class="op">=</span> w.ctrl0.copy()</span>
-<span id="cb28-3"><a href aria-label="3"></a>    ctrl[w.acts[[<span class="dv">4</span>, <span class="dv">10</span>]]] <span class="op">+=</span> <span class="fl">0.3</span> <span class="op">*</span> np.clip(<span class="fl">2.0</span> <span class="op">*</span> gravity_body(w.data)[<span class="dv">0</span>], <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb28-4"><a href aria-label="4"></a>    <span class="cf">return</span> ctrl</span>
-<span id="cb28-5"><a href aria-label="5"></a></span>
-<span id="cb28-6"><a href aria-label="6"></a>recorded <span class="op">=</span> {}</span>
-<span id="cb28-7"><a href aria-label="7"></a><span class="cf">for</span> inputs <span class="kw">in</span> ([<span class="st">&quot;tilt&quot;</span>, <span class="st">&quot;spin&quot;</span>, <span class="st">&quot;legs&quot;</span>, <span class="st">&quot;speeds&quot;</span>], [<span class="st">&quot;tilt&quot;</span>]):</span>
-<span id="cb28-8"><a href aria-label="8"></a>    lab.INPUTS <span class="op">=</span> inputs                           <span class="co"># World.inputs() reads this list</span></span>
-<span id="cb28-9"><a href aria-label="9"></a>    X, Y <span class="op">=</span> <span class="bu">zip</span>(<span class="op">*</span>[(r[<span class="st">&quot;X&quot;</span>], r[<span class="st">&quot;Y&quot;</span>]) <span class="cf">for</span> r <span class="kw">in</span> (lab.run(world, p, ankle)[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> lab.TRAIN_PUSHES)])</span>
-<span id="cb28-10"><a href aria-label="10"></a>    X, Y <span class="op">=</span> np.vstack(X), np.vstack(Y)</span>
-<span id="cb28-11"><a href aria-label="11"></a>    reflex <span class="op">=</span> lab.fit(X, Y)<span class="op">;</span> recorded[X.shape[<span class="dv">1</span>]] <span class="op">=</span> (X, Y, reflex)</span>
-<span id="cb28-12"><a href aria-label="12"></a>    err <span class="op">=</span> np.sqrt(np.mean((np.array([reflex(x) <span class="cf">for</span> x <span class="kw">in</span> X]) <span class="op">-</span> Y) <span class="op">**</span> <span class="dv">2</span>))</span>
-<span id="cb28-13"><a href aria-label="13"></a>    <span class="kw">def</span> copy(w):                                  <span class="co"># as in lab.py&#39;s main()</span></span>
-<span id="cb28-14"><a href aria-label="14"></a>        ctrl <span class="op">=</span> w.ctrl0.copy()<span class="op">;</span> ctrl[w.acts] <span class="op">+=</span> np.clip(reflex(w.inputs()), <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>)<span class="op">;</span> <span class="cf">return</span> ctrl</span>
-<span id="cb28-15"><a href aria-label="15"></a>    cells <span class="op">=</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>p<span class="sc">:3.0f}</span><span class="ss"> N </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> lab<span class="sc">.</span>run(world, p, copy)[<span class="dv">0</span>] <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>))</span>
-<span id="cb28-16"><a href aria-label="16"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">:2d}</span><span class="ss"> inputs: fit </span><span class="sc">{</span>err<span class="sc">:.4f}</span><span class="ss"> of </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean(Y <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.4f}</span><span class="ss"> rad   copy: </span><span class="sc">{</span>cells<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb28-17"><a href aria-label="17"></a>lab.INPUTS <span class="op">=</span> [<span class="st">&quot;tilt&quot;</span>, <span class="st">&quot;spin&quot;</span>, <span class="st">&quot;legs&quot;</span>, <span class="st">&quot;speeds&quot;</span>]</span>
-<span id="cb28-18"><a href aria-label="18"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;the expert itself:&#39;</span><span class="sc">:44s}</span><span class="ss">&quot;</span> <span class="op">+</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>p<span class="sc">:3.0f}</span><span class="ss"> N </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> lab<span class="sc">.</span>run(world, p, ankle)[<span class="dv">0</span>] <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="79e34378" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href aria-label="1"></a><span class="kw">def</span> ankle(w):                                     <span class="co"># copied from lab.py&#39;s main()</span></span>
+<span id="cb35-2"><a href aria-label="2"></a>    ctrl <span class="op">=</span> w.ctrl0.copy()</span>
+<span id="cb35-3"><a href aria-label="3"></a>    ctrl[w.acts[[<span class="dv">4</span>, <span class="dv">10</span>]]] <span class="op">+=</span> <span class="fl">0.3</span> <span class="op">*</span> np.clip(<span class="fl">2.0</span> <span class="op">*</span> gravity_body(w.data)[<span class="dv">0</span>], <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb35-4"><a href aria-label="4"></a>    <span class="cf">return</span> ctrl</span>
+<span id="cb35-5"><a href aria-label="5"></a></span>
+<span id="cb35-6"><a href aria-label="6"></a>recorded <span class="op">=</span> {}</span>
+<span id="cb35-7"><a href aria-label="7"></a><span class="cf">for</span> inputs <span class="kw">in</span> ([<span class="st">&quot;tilt&quot;</span>, <span class="st">&quot;spin&quot;</span>, <span class="st">&quot;legs&quot;</span>, <span class="st">&quot;speeds&quot;</span>], [<span class="st">&quot;tilt&quot;</span>]):</span>
+<span id="cb35-8"><a href aria-label="8"></a>    lab.INPUTS <span class="op">=</span> inputs                           <span class="co"># World.inputs() reads this list</span></span>
+<span id="cb35-9"><a href aria-label="9"></a>    X, Y <span class="op">=</span> <span class="bu">zip</span>(<span class="op">*</span>[(r[<span class="st">&quot;X&quot;</span>], r[<span class="st">&quot;Y&quot;</span>]) <span class="cf">for</span> r <span class="kw">in</span> (lab.run(world, p, ankle)[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> lab.TRAIN_PUSHES)])</span>
+<span id="cb35-10"><a href aria-label="10"></a>    X, Y <span class="op">=</span> np.vstack(X), np.vstack(Y)</span>
+<span id="cb35-11"><a href aria-label="11"></a>    reflex <span class="op">=</span> lab.fit(X, Y)<span class="op">;</span> recorded[X.shape[<span class="dv">1</span>]] <span class="op">=</span> (X, Y, reflex)</span>
+<span id="cb35-12"><a href aria-label="12"></a>    err <span class="op">=</span> np.sqrt(np.mean((np.array([reflex(x) <span class="cf">for</span> x <span class="kw">in</span> X]) <span class="op">-</span> Y) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb35-13"><a href aria-label="13"></a>    <span class="kw">def</span> copy(w):                                  <span class="co"># as in lab.py&#39;s main()</span></span>
+<span id="cb35-14"><a href aria-label="14"></a>        ctrl <span class="op">=</span> w.ctrl0.copy()<span class="op">;</span> ctrl[w.acts] <span class="op">+=</span> np.clip(reflex(w.inputs()), <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>)<span class="op">;</span> <span class="cf">return</span> ctrl</span>
+<span id="cb35-15"><a href aria-label="15"></a>    cells <span class="op">=</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>p<span class="sc">:3.0f}</span><span class="ss"> N </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> lab<span class="sc">.</span>run(world, p, copy)[<span class="dv">0</span>] <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>))</span>
+<span id="cb35-16"><a href aria-label="16"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">:2d}</span><span class="ss"> inputs: fit </span><span class="sc">{</span>err<span class="sc">:.4f}</span><span class="ss"> of </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean(Y <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.4f}</span><span class="ss"> rad   copy: </span><span class="sc">{</span>cells<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb35-17"><a href aria-label="17"></a>lab.INPUTS <span class="op">=</span> [<span class="st">&quot;tilt&quot;</span>, <span class="st">&quot;spin&quot;</span>, <span class="st">&quot;legs&quot;</span>, <span class="st">&quot;speeds&quot;</span>]</span>
+<span id="cb35-18"><a href aria-label="18"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;the expert itself:&#39;</span><span class="sc">:44s}</span><span class="ss">&quot;</span> <span class="op">+</span> <span class="st">&quot;  &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>p<span class="sc">:3.0f}</span><span class="ss"> N </span><span class="sc">{</span><span class="st">&#39;stood&#39;</span> <span class="cf">if</span> lab<span class="sc">.</span>run(world, p, ankle)[<span class="dv">0</span>] <span class="cf">else</span> <span class="st">&#39;FELL &#39;</span><span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>29 inputs: fit 0.0033 of 0.0816 rad   copy:  60 N FELL    75 N FELL   100 N FELL   150 N FELL 
  2 inputs: fit 0.0107 of 0.0816 rad   copy:  60 N stood   75 N stood  100 N FELL   150 N FELL 
@@ -2666,12 +2920,12 @@ the expert itself:                           60 N stood   75 N stood  100 N FELL
 </tbody>
 </table>
 <p>The experts themselves: the planner stands at all four, the ankle rule at 60 and 75 N, holding the crouch at 60 N only.</p>
-<div id="6a178d20" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href aria-label="1"></a>Xp, Yp <span class="op">=</span> planned[<span class="st">&quot;X&quot;</span>], planned[<span class="st">&quot;Y&quot;</span>]               <span class="co"># part 1&#39;s one run: 100 decisions, 29 inputs</span></span>
-<span id="cb30-2"><a href aria-label="2"></a><span class="cf">for</span> name, Z <span class="kw">in</span> ((<span class="st">&quot;29 inputs&quot;</span>, Xp), (<span class="st">&quot;tilt only&quot;</span>, Xp[:, :<span class="dv">2</span>])):</span>
-<span id="cb30-3"><a href aria-label="3"></a>    f <span class="op">=</span> lab.fit(Z, Yp)</span>
-<span id="cb30-4"><a href aria-label="4"></a>    <span class="bu">print</span>(<span class="ss">f&quot;planner, one 150 N run, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: fit </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean((np.array([f(z) <span class="cf">for</span> z <span class="kw">in</span> Z]) <span class="op">-</span> Yp) <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.3f}</span><span class="ss">&quot;</span></span>
-<span id="cb30-5"><a href aria-label="5"></a>          <span class="ss">f&quot; of spread </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean(Yp <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.3f}</span><span class="ss"> rad&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e247369b" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href aria-label="1"></a>Xp, Yp <span class="op">=</span> planned[<span class="st">&quot;X&quot;</span>], planned[<span class="st">&quot;Y&quot;</span>]               <span class="co"># part 1&#39;s one run: 100 decisions, 29 inputs</span></span>
+<span id="cb37-2"><a href aria-label="2"></a><span class="cf">for</span> name, Z <span class="kw">in</span> ((<span class="st">&quot;29 inputs&quot;</span>, Xp), (<span class="st">&quot;tilt only&quot;</span>, Xp[:, :<span class="dv">2</span>])):</span>
+<span id="cb37-3"><a href aria-label="3"></a>    f <span class="op">=</span> lab.fit(Z, Yp)</span>
+<span id="cb37-4"><a href aria-label="4"></a>    <span class="bu">print</span>(<span class="ss">f&quot;planner, one 150 N run, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: fit </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean((np.array([f(z) <span class="cf">for</span> z <span class="kw">in</span> Z]) <span class="op">-</span> Yp) <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.3f}</span><span class="ss">&quot;</span></span>
+<span id="cb37-5"><a href aria-label="5"></a>          <span class="ss">f&quot; of spread </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean(Yp <span class="op">**</span> <span class="dv">2</span>))<span class="sc">:.3f}</span><span class="ss"> rad&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>planner, one 150 N run, 29 inputs: fit 0.195 of spread 0.252 rad
 planner, one 150 N run, tilt only: fit 0.246 of spread 0.252 rad</code></pre>
@@ -2691,18 +2945,18 @@ planner, one 150 N run, tilt only: fit 0.246 of spread 0.252 rad</code></pre>
 <section id="what-the-table-teaches-2-more-inputs-worse-robot" class="slide level2 smaller">
 <h2>What the table teaches, 2: more inputs, worse robot</h2>
 <p>The ankle rule is linear in tilt. The 29-input copy fits it to <strong>0.003 rad</strong> and falls at every push. What did it learn?</p>
-<div id="25339215" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href aria-label="1"></a>X, Y, reflex <span class="op">=</span> recorded[<span class="dv">29</span>]                       <span class="co"># the ankle rule, 29 inputs</span></span>
-<span id="cb32-2"><a href aria-label="2"></a>names <span class="op">=</span> [<span class="st">&quot;tilt x&quot;</span>, <span class="st">&quot;tilt y&quot;</span>] <span class="op">+</span> [<span class="ss">f&quot;spin </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> a <span class="kw">in</span> <span class="st">&quot;xyz&quot;</span>] <span class="op">+</span> [<span class="ss">f&quot;leg </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>)] <span class="op">\</span></span>
-<span id="cb32-3"><a href aria-label="3"></a>        <span class="op">+</span> [<span class="ss">f&quot;speed </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>)]</span>
-<span id="cb32-4"><a href aria-label="4"></a>mu, sd <span class="op">=</span> X.mean(<span class="dv">0</span>), X.std(<span class="dv">0</span>)</span>
-<span id="cb32-5"><a href aria-label="5"></a>effect <span class="op">=</span> np.array([reflex(mu <span class="op">+</span> sd[j] <span class="op">*</span> np.eye(<span class="dv">29</span>)[j])[<span class="dv">4</span>] <span class="op">-</span> reflex(mu)[<span class="dv">4</span>] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">29</span>)])</span>
-<span id="cb32-6"><a href aria-label="6"></a>top <span class="op">=</span> np.argsort(<span class="op">-</span><span class="bu">abs</span>(effect))[:<span class="dv">3</span>]                <span class="co"># left ankle pitch (servo 4): what moves it most?</span></span>
-<span id="cb32-7"><a href aria-label="7"></a><span class="bu">print</span>(<span class="st">&quot;one sd of an input moves the left ankle command by: &quot;</span></span>
-<span id="cb32-8"><a href aria-label="8"></a>      <span class="op">+</span> <span class="st">&quot;, &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>names[j]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>effect[j]<span class="sc">:+.3f}</span><span class="ss">&quot;</span> <span class="cf">for</span> j <span class="kw">in</span> top) <span class="op">+</span> <span class="st">&quot; rad&quot;</span>)</span>
-<span id="cb32-9"><a href aria-label="9"></a><span class="bu">print</span>(<span class="ss">f&quot;command&#39;s correlation with tilt x </span><span class="sc">{</span>np<span class="sc">.</span>corrcoef(Y[:, <span class="dv">4</span>], X[:, <span class="dv">0</span>])[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">, &quot;</span></span>
-<span id="cb32-10"><a href aria-label="10"></a>      <span class="ss">f&quot;with the ankle&#39;s own angle </span><span class="sc">{</span>np<span class="sc">.</span>corrcoef(Y[:, <span class="dv">4</span>], X[:, <span class="dv">9</span>])[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">&quot;</span>)    <span class="co"># column 9 = leg 4</span></span>
-<span id="cb32-11"><a href aria-label="11"></a><span class="bu">print</span>(<span class="ss">f&quot;inputs that barely moved (sd &lt; 0.01): </span><span class="sc">{</span>(sd <span class="op">&lt;</span> <span class="fl">0.01</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="549b4560" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href aria-label="1"></a>X, Y, reflex <span class="op">=</span> recorded[<span class="dv">29</span>]                       <span class="co"># the ankle rule, 29 inputs</span></span>
+<span id="cb39-2"><a href aria-label="2"></a>names <span class="op">=</span> [<span class="st">&quot;tilt x&quot;</span>, <span class="st">&quot;tilt y&quot;</span>] <span class="op">+</span> [<span class="ss">f&quot;spin </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> a <span class="kw">in</span> <span class="st">&quot;xyz&quot;</span>] <span class="op">+</span> [<span class="ss">f&quot;leg </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>)] <span class="op">\</span></span>
+<span id="cb39-3"><a href aria-label="3"></a>        <span class="op">+</span> [<span class="ss">f&quot;speed </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>)]</span>
+<span id="cb39-4"><a href aria-label="4"></a>mu, sd <span class="op">=</span> X.mean(<span class="dv">0</span>), X.std(<span class="dv">0</span>)</span>
+<span id="cb39-5"><a href aria-label="5"></a>effect <span class="op">=</span> np.array([reflex(mu <span class="op">+</span> sd[j] <span class="op">*</span> np.eye(<span class="dv">29</span>)[j])[<span class="dv">4</span>] <span class="op">-</span> reflex(mu)[<span class="dv">4</span>] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">29</span>)])</span>
+<span id="cb39-6"><a href aria-label="6"></a>top <span class="op">=</span> np.argsort(<span class="op">-</span><span class="bu">abs</span>(effect))[:<span class="dv">3</span>]                <span class="co"># left ankle pitch (servo 4): what moves it most?</span></span>
+<span id="cb39-7"><a href aria-label="7"></a><span class="bu">print</span>(<span class="st">&quot;one sd of an input moves the left ankle command by: &quot;</span></span>
+<span id="cb39-8"><a href aria-label="8"></a>      <span class="op">+</span> <span class="st">&quot;, &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>names[j]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>effect[j]<span class="sc">:+.3f}</span><span class="ss">&quot;</span> <span class="cf">for</span> j <span class="kw">in</span> top) <span class="op">+</span> <span class="st">&quot; rad&quot;</span>)</span>
+<span id="cb39-9"><a href aria-label="9"></a><span class="bu">print</span>(<span class="ss">f&quot;command&#39;s correlation with tilt x </span><span class="sc">{</span>np<span class="sc">.</span>corrcoef(Y[:, <span class="dv">4</span>], X[:, <span class="dv">0</span>])[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">, &quot;</span></span>
+<span id="cb39-10"><a href aria-label="10"></a>      <span class="ss">f&quot;with the ankle&#39;s own angle </span><span class="sc">{</span>np<span class="sc">.</span>corrcoef(Y[:, <span class="dv">4</span>], X[:, <span class="dv">9</span>])[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">&quot;</span>)    <span class="co"># column 9 = leg 4</span></span>
+<span id="cb39-11"><a href aria-label="11"></a><span class="bu">print</span>(<span class="ss">f&quot;inputs that barely moved (sd &lt; 0.01): </span><span class="sc">{</span>(sd <span class="op">&lt;</span> <span class="fl">0.01</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>one sd of an input moves the left ankle command by: leg 10 +0.103, leg 4 +0.087, tilt x -0.038 rad
 command&#39;s correlation with tilt x 0.985, with the ankle&#39;s own angle 0.996
@@ -2724,6 +2978,64 @@ inputs that barely moved (sd &lt; 0.01): 2</code></pre>
 <li>DAgger does <strong>not</strong> fix <strong>dice</strong>: copying MPPI, the student fell at 60 N where doing nothing survives, and the training error <em>rose</em> each round — the more states it is shown, the less consistent the labels.</li>
 <li>Rounds fluctuate (3 → 19 → 16 for one student): quote the final round, 20 episodes.</li>
 </ul>
+</section>
+<section id="algorithm-15-behaviour-cloning-and-dagger-in-full" class="slide level2 smaller">
+<h2>Algorithm 15: behaviour cloning and DAgger, in full</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb41-1"><a href aria-label="1"></a>BEHAVIOUR CLONING                                  DAgger (Ross, Gordon &amp; Bagnell, 2011)</span>
+<span id="cb41-2"><a href aria-label="2"></a>D ← {(o, a*)} from N runs of the EXPERT            D ← the expert&#39;s demonstrations;  π_1 ← fit(D)</span>
+<span id="cb41-3"><a href aria-label="3"></a>π ← fit(D)                                         for round i = 1, 2, ..., R:</span>
+<span id="cb41-4"><a href aria-label="4"></a>done                                                   β_i ← 0.5 if i = 1, else 0      # how often the expert drives</span>
+<span id="cb41-5"><a href aria-label="5"></a>                                                       run π_mix = (expert with prob. β_i, else π_i)</span>
+<span id="cb41-6"><a href aria-label="6"></a>                                                       for every state s it visits: a* ← expert(s)   # ASK</span>
+<span id="cb41-7"><a href aria-label="7"></a>                                                       D ← D ∪ {(o(s), a*)}            # keep everything</span>
+<span id="cb41-8"><a href aria-label="8"></a>                                                       π_{i+1} ← fit(D)</span>
+<span id="cb41-9"><a href aria-label="9"></a>                                                   return the best π_i on a held-out test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="math display">\[\text{BC: } \min_\pi\ \mathbb E_{s \sim d_{\color{#2a9d5c}{\text{expert}}}}\big\lVert \pi(o(s)) - a^*(s)\big\rVert^2
+\qquad\qquad
+\text{DAgger: } \min_\pi\ \mathbb E_{s \sim d_{\color{#e8743b}{\pi}}}\big\lVert \pi(o(s)) - a^*(s)\big\rVert^2\]</span></p>
+<p>The <strong>only</strong> difference is where the states come from: <span class="math inline">\(d_{\text{expert}}\)</span>, the states the expert visits, or <span class="math inline">\(d_\pi\)</span>, the states the copy itself visits — which is where it will be tested.</p>
+</section>
+<section id="core-template-behaviour-cloning-and-dagger" class="slide level2 smaller">
+<h2>Core template: behaviour cloning and DAgger</h2>
+<p>Expert: the PD rule (deterministic, a function of the state). Demonstrations noise-free; the test adds <strong>torque noise</strong> <span class="math inline">\(\sigma = 1.5\)</span>. Student: a <strong>nearest neighbour</strong>.</p>
+<div id="644cb978" class="cell" data-class-source="small-code" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href aria-label="1"></a>expert <span class="op">=</span> <span class="kw">lambda</span> x: <span class="bu">float</span>(np.clip(<span class="op">-</span><span class="dv">30</span> <span class="op">*</span> x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">6</span> <span class="op">*</span> x[<span class="dv">1</span>], <span class="op">-</span>UMAX, UMAX))</span>
+<span id="cb42-2"><a href aria-label="2"></a><span class="kw">class</span> Copy:                                            <span class="co"># 1-nearest neighbour on (angle, speed / 5)</span></span>
+<span id="cb42-3"><a href aria-label="3"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>): <span class="va">self</span>.X, <span class="va">self</span>.A <span class="op">=</span> [], []</span>
+<span id="cb42-4"><a href aria-label="4"></a>    <span class="kw">def</span> add(<span class="va">self</span>, x, a): <span class="va">self</span>.X.append(x <span class="op">*</span> [<span class="fl">1.0</span>, <span class="fl">0.2</span>])<span class="op">;</span> <span class="va">self</span>.A.append(a)</span>
+<span id="cb42-5"><a href aria-label="5"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, x): <span class="cf">return</span> <span class="va">self</span>.A[<span class="bu">int</span>(np.argmin(((np.array(<span class="va">self</span>.X) <span class="op">-</span> x <span class="op">*</span> [<span class="fl">1.0</span>, <span class="fl">0.2</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="dv">1</span>)))]</span>
+<span id="cb42-6"><a href aria-label="6"></a><span class="kw">def</span> episode(ctrl, kick, rng, noise):                   <span class="co"># -&gt; (stood, the states visited)</span></span>
+<span id="cb42-7"><a href aria-label="7"></a>    x, xs <span class="op">=</span> np.array([<span class="fl">0.0</span>, kick]), []</span>
+<span id="cb42-8"><a href aria-label="8"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>):</span>
+<span id="cb42-9"><a href aria-label="9"></a>        xs.append(x)<span class="op">;</span> x <span class="op">=</span> pend(x, ctrl(x) <span class="op">+</span> noise <span class="op">*</span> rng.standard_normal())</span>
+<span id="cb42-10"><a href aria-label="10"></a>        <span class="cf">if</span> <span class="bu">abs</span>(x[<span class="dv">0</span>]) <span class="op">&gt;</span> <span class="fl">1.0</span>: <span class="cf">return</span> <span class="va">False</span>, xs</span>
+<span id="cb42-11"><a href aria-label="11"></a>    <span class="cf">return</span> <span class="bu">abs</span>(x[<span class="dv">0</span>]) <span class="op">&lt;</span> <span class="fl">0.1</span>, xs</span>
+<span id="cb42-12"><a href aria-label="12"></a>TEST <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>).uniform(<span class="op">-</span><span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="dv">50</span>)</span>
+<span id="cb42-13"><a href aria-label="13"></a>score <span class="op">=</span> <span class="kw">lambda</span> ctrl: <span class="bu">sum</span>(episode(ctrl, k, np.random.default_rng(<span class="dv">99</span>), <span class="fl">1.5</span>)[<span class="dv">0</span>] <span class="cf">for</span> k <span class="kw">in</span> TEST)</span>
+<span id="cb42-14"><a href aria-label="14"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)<span class="op">;</span> pi <span class="op">=</span> Copy()</span>
+<span id="cb42-15"><a href aria-label="15"></a><span class="cf">for</span> k <span class="kw">in</span> rng.uniform(<span class="op">-</span><span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="dv">5</span>):                    <span class="co"># BC: 5 noise-free demonstrations</span></span>
+<span id="cb42-16"><a href aria-label="16"></a>    <span class="cf">for</span> x <span class="kw">in</span> episode(expert, k, rng, <span class="fl">0.0</span>)[<span class="dv">1</span>]: pi.add(x, expert(x))</span>
+<span id="cb42-17"><a href aria-label="17"></a>row <span class="op">=</span> [<span class="bu">int</span>(score(pi))]</span>
+<span id="cb42-18"><a href aria-label="18"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">5</span>):                                  <span class="co"># DAgger: 4 rounds of 5 runs of the COPY</span></span>
+<span id="cb42-19"><a href aria-label="19"></a>    beta <span class="op">=</span> <span class="fl">0.5</span> <span class="cf">if</span> i <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb42-20"><a href aria-label="20"></a>    mix <span class="op">=</span> <span class="kw">lambda</span> x: expert(x) <span class="cf">if</span> rng.random() <span class="op">&lt;</span> beta <span class="cf">else</span> pi(x)</span>
+<span id="cb42-21"><a href aria-label="21"></a>    <span class="cf">for</span> k <span class="kw">in</span> rng.uniform(<span class="op">-</span><span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="dv">5</span>):</span>
+<span id="cb42-22"><a href aria-label="22"></a>        <span class="cf">for</span> x <span class="kw">in</span> episode(mix, k, rng, <span class="fl">1.5</span>)[<span class="dv">1</span>]: pi.add(x, expert(x))   <span class="co"># its states, the expert&#39;s labels</span></span>
+<span id="cb42-23"><a href aria-label="23"></a>    row.append(<span class="bu">int</span>(score(pi)))</span>
+<span id="cb42-24"><a href aria-label="24"></a>bc <span class="op">=</span> Copy()</span>
+<span id="cb42-25"><a href aria-label="25"></a><span class="cf">for</span> k <span class="kw">in</span> rng.uniform(<span class="op">-</span><span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="dv">25</span>):                   <span class="co"># the same 25 runs&#39; worth of data, all from the expert</span></span>
+<span id="cb42-26"><a href aria-label="26"></a>    <span class="cf">for</span> x <span class="kw">in</span> episode(expert, k, rng, <span class="fl">0.0</span>)[<span class="dv">1</span>]: bc.add(x, expert(x))</span>
+<span id="cb42-27"><a href aria-label="27"></a><span class="bu">print</span>(<span class="ss">f&quot;of 50 noisy tests: expert </span><span class="sc">{</span>score(expert)<span class="sc">}</span><span class="ss">, hold 0 </span><span class="sc">{</span>score(<span class="kw">lambda</span> x: <span class="fl">0.0</span>)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb42-28"><a href aria-label="28"></a><span class="bu">print</span>(<span class="ss">f&quot;BC on 5 demos </span><span class="sc">{</span>row[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">;  DAgger rounds 1-4: </span><span class="sc">{</span>row[<span class="dv">1</span>:]<span class="sc">}</span><span class="ss">;  BC on 25 demos </span><span class="sc">{</span>score(bc)<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>of 50 noisy tests: expert 50, hold 0 0
+BC on 5 demos 43;  DAgger rounds 1-4: [43, 43, 43, 50];  BC on 25 demos 48</code></pre>
+</div>
+</div>
+</section>
+<section id="bc-and-dagger-measured" class="slide level2 smaller">
+<h2>BC and DAgger, measured</h2>
+<p><strong>Three seeds</strong> (the previous cell with <code>default_rng(0, 1, 2)</code>): BC on 5 demonstrations 43 / 47 / 43 of 50; after 4 DAgger rounds 50 / 50 / 50; BC on 25 demonstrations 48 / 50 / 50. On a pendulum that forgives small mistakes, <strong>DAgger’s rounds are worth about as much as more demonstrations</strong>. It pays where the copy’s mistakes compound and its states are ones no expert run visits: on the G1, 0 → 16 of 20 (previous slide).</p>
 </section>
 <section id="the-rule" class="slide level2 smaller">
 <h2>The rule</h2>
@@ -2780,11 +3092,87 @@ inputs that barely moved (sd &lt; 0.01): 2</code></pre>
 </blockquote>
 <p>Then copying is ordinary regression: <strong>distillation</strong> — train something expensive, copy it into something cheap, with DAgger and the right inputs.</p>
 </section>
+<section id="learning-from-an-expert-sorted" class="slide level2 smaller">
+<h2>Learning from an expert, sorted</h2>
+<div style="font-size: 0.75em">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>method</th>
+<th>learns</th>
+<th>from</th>
+<th>expert <strong>asked</strong>?</th>
+<th>reward?</th>
+<th>course</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>behaviour cloning</td>
+<td><span class="math inline">\(\pi(o) \approx a^*\)</span></td>
+<td>recorded (state, action) pairs</td>
+<td>no</td>
+<td>no</td>
+<td>today, part 2</td>
+</tr>
+<tr class="even">
+<td>DAgger</td>
+<td>the same</td>
+<td>the copy’s own states, labelled</td>
+<td><strong>yes</strong>, at every state</td>
+<td>no</td>
+<td>today; old week 13</td>
+</tr>
+<tr class="odd">
+<td>teacher–student distillation</td>
+<td>a student without privileged inputs</td>
+<td>a teacher trained by RL</td>
+<td>yes (the teacher is code)</td>
+<td>the teacher’s</td>
+<td>week 9’s non-result</td>
+</tr>
+<tr class="even">
+<td>inverse RL</td>
+<td>the <strong>reward</strong> <span class="math inline">\(r\)</span> the expert seems to maximise, then RL on it</td>
+<td>recorded trajectories</td>
+<td>no</td>
+<td>learned</td>
+<td>named only</td>
+</tr>
+<tr class="odd">
+<td>GAIL (adversarial imitation)</td>
+<td><span class="math inline">\(\pi\)</span> whose states a classifier cannot tell from the expert’s</td>
+<td>recorded trajectories</td>
+<td>no</td>
+<td>the classifier’s</td>
+<td>named only</td>
+</tr>
+<tr class="even">
+<td>vision–language–action models</td>
+<td><span class="math inline">\(\pi(\text{image}, \text{words}) \to a\)</span></td>
+<td>~10⁵–10⁶ human-driven robot episodes</td>
+<td>no</td>
+<td>no</td>
+<td>week 11</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Copy the action</strong> (BC, DAgger, distillation): supervised, fast, lost off the expert’s states unless the expert can be asked. <strong>Copy the goal</strong> (inverse RL, GAIL): learn what the expert wanted, then RL on it; slower, but a copy off the expert’s states still knows what to aim for.</p>
+</section>
 <section id="lab-class-on-your-laptop" class="slide level2 smaller">
 <h2>Lab class on your laptop</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href aria-label="1"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py                 <span class="co"># plan, copy, test, replay (~4 min)</span></span>
-<span id="cb34-2"><a href aria-label="2"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py <span class="at">--push</span> 300      <span class="co"># a harder shove</span></span>
-<span id="cb34-3"><a href aria-label="3"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py <span class="at">--no-viewer</span>     <span class="co"># the tables only</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href aria-label="1"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py                 <span class="co"># plan, copy, test, replay (~4 min)</span></span>
+<span id="cb44-2"><a href aria-label="2"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py <span class="at">--push</span> 300      <span class="co"># a harder shove</span></span>
+<span id="cb44-3"><a href aria-label="3"></a><span class="ex">uv</span> run weeks/10-planning-and-imitation/lab.py <span class="at">--no-viewer</span>     <span class="co"># the tables only</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>You change</strong>, all at the top of <code>lab.py</code>: <code>cost()</code> (part 1); <code>SAMPLES</code>, <code>HORIZON</code>, <code>SIGMA</code>, <code>TEMPERATURE</code>; <code>INPUTS</code> and <code>EXPERT</code> (part 2); the test shove with <code>--push</code>. <strong>You see</strong>: the part-1 table (hold vs MPPI, feet moved, ms per decision), the part-2 fit error against the expert’s spread and the who-stands table, then the MPPI run replayed in the viewer.</p>
 <p><strong>Try</strong> — write the prediction first:</p>
 <ol type="1">
