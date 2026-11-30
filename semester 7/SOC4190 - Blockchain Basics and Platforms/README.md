@@ -69,7 +69,7 @@ Remix summaries point out the pages the project cites.
 | [SLIDE] Ethereum Introduction (ubfile 73239) | 13 pp | Deck dated 11-07; title page "Where It Came From, and What It Is". **Downloadable**: [pdf](lectures/slides/week09%20-%20Ethereum%20Introduction%20(slides).pdf) · [summary](lectures/summaries/week09%20-%20Ethereum%20Introduction%20(slides).md). Why stop at coins, Script's four limits, smart contracts, Vitalik Buterin, block 0 (30 Jul 2015), four things called Ethereum, Bitcoin vs Ethereum |
 | [SLIDE] Ethereum: Gas, Wei, Fees (ubfile 73262) | 25 pp | Deck dated 11-08; title page "Ethereum, Part 2" (Term Project I calls it Lecture 10). **Downloadable**: [pdf](lectures/slides/week09%20-%20Ethereum%20-%20Gas,%20Wei,%20Fees%20(slides).pdf) · [summary](lectures/summaries/week09%20-%20Ethereum%20-%20Gas,%20Wei,%20Fees%20(slides).md). State and accounts (120 bytes), state root and trie, EOA vs contract, the account nonce, stuck transactions, gas, wei and gwei, the 21,000 vs 204,600 puzzle (EIP-8037 on Sepolia), gas limit, base fee, tip, burnt, savings, EIP-1559, issuance |
 | [SLIDE] Demo: Remix (ubfile 73302) | 14 pp | Deck dated 11-08; title page "Ethereum, Part 2: Remix DEMO" (Term Project I's Lecture 11). **Downloadable**: [pdf](lectures/slides/week09%20-%20Demo%20-%20Remix%20(slides).pdf) · [summary](lectures/summaries/week09%20-%20Demo%20-%20Remix%20(slides).md). `Storage.sol` written, compiled, deployed, `store(42)` (a transaction, 43,718 gas) and `retrieve` (a call, free); Remix VM vs Sepolia |
-| [VIDEO] *Ethereum Introduction (PART 1)* (VOD 73240) · *Ethereum: Gas, Wei, Fees (PART 2)* (VOD 73265) · *Remix DEMO* (VOD 73303) | — | Not mirrored or transcribed yet |
+| [VIDEO] *Ethereum Introduction (PART 1)* (VOD 73240) · *Ethereum: Gas, Wei, Fees (PART 2)* (VOD 73265) · *Remix DEMO* (VOD 73303) | 31:16 · 1:16:18 · 22:03 | Part 1: [summary](lectures/summaries/vod/week09%20-%20Ethereum%20Introduction%20(Part%201).md): why stop at coins, Script's limits, smart contracts, Vitalik, Turing-complete (*"this is what you have to know"*), Bitcoin vs Ethereum. Part 2 and the demo: transcribing |
 
 ### Week 8: wallets, forks and types of blockchain
 
@@ -80,14 +80,14 @@ The last lecture of the Bitcoin half: smart contracts are weeks 9–11. There's 
 | Item | Length | Notes |
 |---|---|---|
 | [SLIDE] Wallets, Forks and Types of Blockchain v2.0 (ubfile 72984) | 28 pp | 🆕 10-31. **Downloadable**: [pdf](lectures/slides/week08%20-%20Wallets,%20Forks%20and%20Types%20of%20Blockchain%20(slides).pdf) · [summary](lectures/summaries/week08%20-%20Wallets,%20Forks%20and%20Types%20of%20Blockchain%20(slides).md). Hot/cold, custodial, multisig, soft and hard forks, Bitcoin Cash, the DAO, replay attacks and chain ID, public/private/permissioned, proof of stake, finality. Demo: [sandbox.eth.build](https://sandbox.eth.build) |
-| [VIDEO] Wallets, Forks and Types of Blockchain, Parts 1 and 2 (VOD 72985, 72990) | 1:00:05 + 36:21 | 🆕 10-31. Not transcribed yet |
+| [VIDEO] Wallets, Forks and Types of Blockchain, Parts 1 and 2 (VOD 72985, 72990) | 1:00:05 + 36:21 | Part 1: [summary](lectures/summaries/vod/week08%20-%20Wallets,%20Forks%20and%20Types%20of%20Blockchain%20(Part%201).md) · [transcript](lectures/vod/week08%20-%20Wallets,%20Forks%20and%20Types%20of%20Blockchain%20(Part%201).txt): hot vs cold, custodial vs not (FTX), multisig, soft vs hard forks, Bitcoin Cash, the DAO → ETH/ETC. Part 2: transcribing |
 
 ### Week 7: mining, plus four practice games · Homework 2 (5%)
 
 | Item | Length | Notes |
 |---|---|---|
 | [SLIDE] Mining: Who Writes the Block (ubfile 72902) | 28 pp | **Downloadable**: [pdf](lectures/slides/week07%20-%20Mining%20-%20Who%20Writes%20the%20Block%20(slides).pdf) · [summary](lectures/summaries/week07%20-%20Mining%20-%20Who%20Writes%20the%20Block%20(slides).md). Proof of work, target and bits, nonce, difficulty, hashrate, coinbase, subsidy and halving, difficulty adjustment, pools, orphans, confirmations, 51% attack |
-| [VIDEO] Mining: Who Writes the Block, Parts 1 and 2 (VOD 72903, 72908) | — | Not mirrored or transcribed yet |
+| [VIDEO] Mining: Who Writes the Block, Parts 1 and 2 (VOD 72903, 72908) | 54:53 + 52:19 | Part 1: [summary](lectures/summaries/vod/week07%20-%20Mining%20-%20Who%20Writes%20the%20Block%20(Part%201).md) (proof of work, target vs hash, nonces, difficulty) · Part 2: [summary](lectures/summaries/vod/week07%20-%20Mining%20-%20Who%20Writes%20the%20Block%20(Part%202).md) (coinbase and halving, difficulty adjustment, pools, orphans, 51% attacks). Transcripts in `lectures/vod/` |
 | [SOURCE FILES] Mining (ubfile 72937) | 1 KB | 🆕 10-25. [`resources/week07 - Mining source/`](resources/week07%20-%20Mining%20source/README.md): `pow.py` (find a nonce by brute force) and `blockhash.py` on a real header |
 | [HOMEWORK] Assignment 2 (assign 72938) | 5% | 🆕 10-25, **due Mon 11-09 23:55**. Brief: [homework/hw2](homework/hw2/README.md). Sepolia transactions, reading and hand-decoding Bitcoin transactions, mining by hand. **Task 2.6 needs screenshots at three times of one day, and 3.5 needs two looks 30 min apart**, so start those early |
 

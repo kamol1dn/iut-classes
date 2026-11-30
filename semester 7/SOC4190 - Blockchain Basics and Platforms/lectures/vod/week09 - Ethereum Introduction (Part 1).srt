@@ -1,0 +1,1967 @@
+1
+00:00:00,944 --> 00:00:01,384
+okay
+
+2
+00:00:02,585 --> 00:00:03,105
+now we'll
+
+3
+00:00:03,965 --> 00:00:07,886
+start speaking about the new topic which is on ethereum
+
+4
+00:00:08,787 --> 00:00:12,008
+actually we have seen the ethereum in the past
+
+5
+00:00:13,008 --> 00:00:13,268
+but
+
+6
+00:00:14,028 --> 00:00:16,969
+we'll study today more in detail
+
+7
+00:00:18,070 --> 00:00:19,130
+where it came from and
+
+8
+00:00:19,970 --> 00:00:21,111
+what is this okay
+
+9
+00:00:22,931 --> 00:00:25,432
+ethereum has this interesting logo
+
+10
+00:00:26,132 --> 00:00:28,493
+i like to associate it with the
+
+11
+00:00:29,987 --> 00:00:30,527
+with the pocket
+
+12
+00:00:32,349 --> 00:00:33,810
+and this is
+
+13
+00:00:34,531 --> 00:00:39,374
+also named as altcoin like an alternative coin to the bitcoin it has a lot of names
+
+14
+00:00:40,675 --> 00:00:42,697
+and this sign is the
+
+15
+00:00:44,959 --> 00:00:47,341
+is the octahedron it's called the
+
+16
+00:00:48,614 --> 00:00:53,256
+it represents the air and something about chakra I don't remember but
+
+17
+00:00:54,096 --> 00:01:00,499
+it's about love and compassion so they have this strange and it actually has a lot of deep
+
+18
+00:01:00,879 --> 00:01:02,020
+meanings behind it
+
+19
+00:01:02,880 --> 00:01:05,161
+and this is the the ethereum okay so
+
+20
+00:01:08,734 --> 00:01:09,415
+if you remember
+
+21
+00:01:11,176 --> 00:01:13,197
+bitcoin was doing only one job
+
+22
+00:01:14,937 --> 00:01:18,379
+18 years it still does that job very well which is
+
+23
+00:01:19,460 --> 00:01:22,061
+moving the coins from one person to another
+
+24
+00:01:23,322 --> 00:01:26,143
+with nobody in the middle okay so
+
+25
+00:01:27,264 --> 00:01:29,005
+they still works and
+
+26
+00:01:29,725 --> 00:01:31,066
+nothing nothing wrong with it
+
+27
+00:01:32,407 --> 00:01:32,587
+but
+
+28
+00:01:33,801 --> 00:01:40,466
+What if thousands of computers that don't trust each other can agree on who owns which coin?
+
+29
+00:01:41,206 --> 00:01:44,229
+And this was proposed by Bitcoin.
+
+30
+00:01:44,269 --> 00:01:47,211
+But why we have to stop agreeing on coins?
+
+31
+00:01:47,971 --> 00:01:51,133
+Why we stop on coins? Why can we do something else?
+
+32
+00:01:52,114 --> 00:01:54,456
+Can we agree on some kind of bet?
+
+33
+00:01:54,776 --> 00:01:57,058
+We can do some bet or on loans.
+
+34
+00:01:58,098 --> 00:02:04,802
+or can we bet, can we agree on a vote, for instance, like voting for the governor of the city,
+
+35
+00:02:04,822 --> 00:02:07,444
+for instance. Can we use Bitcoin for that?
+
+36
+00:02:07,524 --> 00:02:09,985
+No. Bitcoin is only for sending money.
+
+37
+00:02:11,966 --> 00:02:18,090
+Can we agree on running any program so that no company can switch it off and nobody can quietly
+
+38
+00:02:18,150 --> 00:02:19,991
+change it? Can we do it? No.
+
+39
+00:02:20,371 --> 00:02:22,773
+And then here comes the question.
+
+40
+00:02:25,593 --> 00:02:31,916
+why to stop at coins. One guy, 19 years old guy,
+
+41
+00:02:33,617 --> 00:02:36,118
+programmer, he asked exactly this question
+
+42
+00:02:36,938 --> 00:02:37,899
+and he wrote his
+
+43
+00:02:38,639 --> 00:02:40,980
+answer in a paper. He published the paper.
+
+44
+00:02:41,581 --> 00:02:43,802
+Less than two years later, he was running.
+
+45
+00:02:44,422 --> 00:02:49,024
+He published the paper, the team started working and the first block was
+
+46
+00:02:50,105 --> 00:02:50,885
+available on 2015.
+
+47
+00:02:55,648 --> 00:02:55,748
+uh
+
+48
+00:02:56,728 --> 00:02:59,070
+we will start in the part two what they actually
+
+49
+00:02:59,771 --> 00:03:01,172
+how it actually works okay so
+
+50
+00:03:01,912 --> 00:03:02,052
+uh
+
+51
+00:03:03,113 --> 00:03:03,694
+this guy uh
+
+52
+00:03:05,135 --> 00:03:05,895
+what is his name
+
+53
+00:03:06,956 --> 00:03:13,801
+i don't have it okay vitalik buterin he wrote his white paper he was 19 years old back then
+
+54
+00:03:14,942 --> 00:03:18,264
+he's a russian guy he moved to canada he worked
+
+55
+00:03:19,305 --> 00:03:19,345
+in
+
+56
+00:03:21,367 --> 00:03:27,155
+He studied in the water law, but then he stopped his studies because he was very
+
+57
+00:03:29,699 --> 00:03:31,501
+into the crypto world.
+
+58
+00:03:32,502 --> 00:03:34,625
+He was actually working on a Bitcoin magazine.
+
+59
+00:03:35,669 --> 00:03:41,953
+but then he started asking these questions and he he invented the ethereum okay
+
+60
+00:03:42,573 --> 00:03:43,313
+invented
+
+61
+00:03:44,714 --> 00:03:49,777
+it's quite a very big word but this is the guy who initiated the things because he didn't invite
+
+62
+00:03:49,897 --> 00:03:51,818
+invent anything we'll see in the next slides
+
+63
+00:03:52,539 --> 00:03:53,820
+uh he actually just
+
+64
+00:03:54,600 --> 00:03:59,042
+put all the things together just like with Bitcoin the Satoshi Nakamoto did okay
+
+65
+00:04:00,002 --> 00:04:06,405
+and this is very very interesting field I really I'm into the Ethereum quite a lot actually
+
+66
+00:04:06,465 --> 00:04:08,006
+I have invested a lot on this
+
+67
+00:04:09,166 --> 00:04:09,687
+field but
+
+68
+00:04:11,387 --> 00:04:16,610
+the idea behind it is really nice because we are programmers I really like the idea proposed
+
+69
+00:04:16,670 --> 00:04:21,292
+by the Ethereum and we'll do a lot of work on this okay so you're already doing the
+
+70
+00:04:22,227 --> 00:04:28,851
+homeworks i didn't share the the project yet because i decided to first deliver the continuum
+
+71
+00:04:28,891 --> 00:04:34,754
+and then after this give you the project the term project one okay we still have to decide
+
+72
+00:04:34,774 --> 00:04:38,976
+the term project two then we have to build the teams etc we'll do it but
+
+73
+00:04:39,797 --> 00:04:42,538
+uh for now for now let's let's work on this okay
+
+74
+00:04:43,759 --> 00:04:46,040
+what he helped what he built so
+
+75
+00:04:46,861 --> 00:04:47,781
+piece by piece
+
+76
+00:04:48,682 --> 00:04:48,742
+uh
+
+77
+00:04:50,712 --> 00:04:57,078
+We built the machine, we studied earlier what the block is, what the hash, what the keys, what
+
+78
+00:04:57,118 --> 00:05:02,282
+the wallets, payments, miners and rules for changing the rules and thousands of strangers keep
+
+79
+00:05:02,322 --> 00:05:04,845
+the same record and nobody is in charge.
+
+80
+00:05:05,045 --> 00:05:11,130
+That's what we did. To do only one job, to move the coin from A to B with nobody in the middle.
+
+81
+00:05:11,170 --> 00:05:12,992
+That's the very important thing.
+
+82
+00:05:15,444 --> 00:05:19,508
+It would be waste if we were only using it for the coins.
+
+83
+00:05:19,908 --> 00:05:20,609
+Why can't we
+
+84
+00:05:22,070 --> 00:05:27,635
+include it for the bets? For instance, if X happens, pay for A.
+
+85
+00:05:27,995 --> 00:05:31,959
+If Trump wins, if the Republicans win, do something.
+
+86
+00:05:32,199 --> 00:05:34,281
+If the Democrats win, do something else.
+
+87
+00:05:34,961 --> 00:05:36,962
+Can we have some kind of program like this
+
+88
+00:05:37,782 --> 00:05:39,582
+where the no one in the middle can
+
+89
+00:05:41,223 --> 00:05:43,303
+be involved? Can we have hashes?
+
+90
+00:05:43,343 --> 00:05:44,583
+Can we have blocks again?
+
+91
+00:05:45,123 --> 00:05:47,004
+And that's where the Ethereum comes.
+
+92
+00:05:47,584 --> 00:05:50,225
+What about the loan? Payback or lose the deposit?
+
+93
+00:05:50,245 --> 00:05:55,926
+So you get some loan from a company and if you don't pay back there is a program in the middle,
+
+94
+00:05:56,506 --> 00:05:58,827
+some computer, decides without the
+
+95
+00:05:59,627 --> 00:06:03,888
+intervention of the other guy, decides that you lose your deposit, for instance.
+
+96
+00:06:04,720 --> 00:06:07,981
+What about the vote? Count every member once.
+
+97
+00:06:08,861 --> 00:06:11,822
+How can we hold a voting system?
+
+98
+00:06:12,342 --> 00:06:14,683
+Some countries actually implemented this.
+
+99
+00:06:15,123 --> 00:06:17,224
+You can have the voting system
+
+100
+00:06:18,224 --> 00:06:21,685
+using Ethereum. Bitcoin cannot do this.
+
+101
+00:06:21,825 --> 00:06:24,606
+What about the game rules that nobody can change?
+
+102
+00:06:25,186 --> 00:06:26,186
+Can you create a game?
+
+103
+00:06:27,166 --> 00:06:31,008
+No. But if you put the ideas from the Bitcoin,
+
+104
+00:06:33,213 --> 00:06:38,939
+he cannot do some of them, he has the nice philosophy but he has no tools,
+
+105
+00:06:40,440 --> 00:06:46,506
+he has no technology for this and if you put the white panda and the black panda together you
+
+106
+00:06:46,526 --> 00:06:46,706
+get
+
+107
+00:06:47,447 --> 00:06:50,650
+the beard together you get the panda which is the ethereum.
+
+108
+00:06:50,990 --> 00:06:52,872
+So ethereum borrows the
+
+109
+00:06:54,987 --> 00:07:01,253
+philosophy from the Bitcoin and it comes with the technology and
+
+110
+00:07:01,273 --> 00:07:02,014
+Ethereum
+
+111
+00:07:03,155 --> 00:07:05,117
+is the conjunction of these two.
+
+112
+00:07:05,618 --> 00:07:06,478
+How it works?
+
+113
+00:07:07,339 --> 00:07:09,181
+What do I mean by contracts?
+
+114
+00:07:09,381 --> 00:07:14,046
+We'll study, but just start to get to know what Ethereum is.
+
+115
+00:07:14,066 --> 00:07:15,487
+You've been already using it, but
+
+116
+00:07:17,269 --> 00:07:18,450
+we'll see some more details.
+
+117
+00:07:21,126 --> 00:07:26,288
+Why do we have to build a new blockchain for every idea?
+
+118
+00:07:28,609 --> 00:07:30,030
+If you think of
+
+119
+00:07:30,730 --> 00:07:32,191
+one device for a job,
+
+120
+00:07:34,392 --> 00:07:36,913
+why can't we have one device for everything?
+
+121
+00:07:37,754 --> 00:07:42,576
+In 2005 your pocket held the phone, camera, music player and the map.
+
+122
+00:07:43,376 --> 00:07:50,139
+like steve jobs came with this presentation and and then he said there is a calculator
+
+123
+00:07:50,419 --> 00:07:56,922
+which is our bitcoin there is a camera i will tell you what his name coin is music player colored
+
+124
+00:07:56,942 --> 00:08:00,004
+coins the map the master coin and
+
+125
+00:08:01,704 --> 00:08:02,985
+until 2013
+
+126
+00:08:03,745 --> 00:08:09,468
+there were a lot of coins like bitcoin they were all doing strange stuff like separately okay
+
+127
+00:08:09,868 --> 00:08:11,669
+for instance the name coin uh
+
+128
+00:08:12,603 --> 00:08:18,148
+was used for registering names it was like bitcoin but it was separate and then they had colored
+
+129
+00:08:18,189 --> 00:08:24,615
+coins for bitcoins marked for stand for something else for instance the red bitcoin is for
+
+130
+00:08:24,655 --> 00:08:25,135
+shares
+
+131
+00:08:25,856 --> 00:08:26,757
+or master coin
+
+132
+00:08:27,758 --> 00:08:32,102
+some features built on top of the bitcoin but always there were like separate
+
+133
+00:08:32,863 --> 00:08:35,564
+coins for everything and then the idea
+
+134
+00:08:36,325 --> 00:08:42,246
+came just like Steve Jobs said why not to have one thing inside it contains the music player
+
+135
+00:08:42,286 --> 00:08:48,969
+camera map and calculator all at once okay one machine anyone that can add programs really
+
+136
+00:08:49,029 --> 00:08:52,870
+this is the idea you can add more programs on the phone
+
+137
+00:08:53,670 --> 00:08:57,452
+Nobody asks permission and no new coin is needed.
+
+138
+00:08:57,472 --> 00:09:00,033
+This is analogy guys, we are not building a phone.
+
+139
+00:09:00,053 --> 00:09:01,594
+It's just the idea that
+
+140
+00:09:03,174 --> 00:09:06,396
+before Bitcoin, after the Bitcoin people started to implement
+
+141
+00:09:07,236 --> 00:09:10,198
+other types of coins, alternative coins.
+
+142
+00:09:10,778 --> 00:09:12,959
+They were doing separate things and then
+
+143
+00:09:13,679 --> 00:09:15,960
+Ethereum said let's put all that together
+
+144
+00:09:17,161 --> 00:09:21,183
+also for these four guys, for ideas, but also for the future
+
+145
+00:09:22,523 --> 00:09:28,545
+In the future, if you have some new idea, don't implement a new coin for this, a new blockchain
+
+146
+00:09:28,605 --> 00:09:29,465
+for every idea,
+
+147
+00:09:30,245 --> 00:09:33,646
+but put it on top of the Ethereum.
+
+148
+00:09:33,686 --> 00:09:35,407
+That was the brilliance of
+
+149
+00:09:37,247 --> 00:09:39,888
+the Ethereum. Bitcoin was a very good calculator,
+
+150
+00:09:41,469 --> 00:09:41,929
+but
+
+151
+00:09:42,649 --> 00:09:45,190
+we wanted to have a smartphone.
+
+152
+00:09:45,290 --> 00:09:46,670
+Can we have a smartphone
+
+153
+00:09:47,531 --> 00:09:51,812
+on a blockchain? Yes, because Bitcoin cannot do this.
+
+154
+00:09:52,795 --> 00:09:55,918
+If you remember the Bitcoin, we studied the scripts.
+
+155
+00:09:56,158 --> 00:09:58,560
+Actually, it has some idea of a script.
+
+156
+00:09:58,580 --> 00:09:58,921
+It can
+
+157
+00:10:00,602 --> 00:10:04,886
+have a stack, it can lock the stack, but it was just a
+
+158
+00:10:05,647 --> 00:10:07,728
+script. It was small on purpose.
+
+159
+00:10:08,329 --> 00:10:11,912
+It asks only one question, may this coin be spent or not?
+
+160
+00:10:13,013 --> 00:10:15,874
+Its
+
+161
+00:10:17,194 --> 00:10:20,855
+makers wanted it to be very safe and simple, not to
+
+162
+00:10:21,815 --> 00:10:24,776
+overload the system. Nothing more than this.
+
+163
+00:10:24,816 --> 00:10:26,716
+Very simple programming it can do.
+
+164
+00:10:28,497 --> 00:10:33,798
+Instead, Ethereum's paper doesn't say script is bad, it's fine.
+
+165
+00:10:34,398 --> 00:10:39,860
+It says the script is very weak to carry very bigger agreements, to having bigger logic.
+
+166
+00:10:42,475 --> 00:10:44,336
+It names it exactly for four reasons.
+
+167
+00:10:45,016 --> 00:10:48,598
+One, there are no loops in the script of the Bitcoin.
+
+168
+00:10:49,118 --> 00:10:50,179
+It was on purpose like this.
+
+169
+00:10:50,359 --> 00:10:51,760
+If you introduce a loop, guys,
+
+170
+00:10:53,380 --> 00:10:59,323
+you have long jobs and there might be, when you have a loop, your program can
+
+171
+00:11:00,884 --> 00:11:02,985
+cause problems because you can have an infinite loop.
+
+172
+00:11:03,005 --> 00:11:06,867
+You remember from programming classes, infinite loop is bad and there is a deadlock.
+
+173
+00:11:06,887 --> 00:11:09,368
+So that was on purpose on Bitcoin.
+
+174
+00:11:09,388 --> 00:11:10,169
+They didn't want that.
+
+175
+00:11:12,392 --> 00:11:15,614
+in ethereum they wanted to have blind amounts so
+
+176
+00:11:17,596 --> 00:11:18,356
+in this case
+
+177
+00:11:20,197 --> 00:11:22,218
+the output was spent as whole but
+
+178
+00:11:23,359 --> 00:11:27,422
+now with ethereum you can spend only some percentage of it okay
+
+179
+00:11:29,483 --> 00:11:32,645
+and they wanted to have no memory
+
+180
+00:11:33,365 --> 00:11:35,587
+behind this and
+
+181
+00:11:36,587 --> 00:11:38,608
+bitcoin had no memory so
+
+182
+00:11:39,709 --> 00:11:40,710
+spend or unspend
+
+183
+00:11:42,156 --> 00:11:47,460
+spend or unspend that's all you can remember nothing else okay you cannot see the history etc
+
+184
+00:11:48,200 --> 00:11:50,102
+and there was no idea of a state
+
+185
+00:11:51,002 --> 00:11:52,944
+and ethereum proposes a state
+
+186
+00:11:53,664 --> 00:12:00,268
+and blind to the chain it means that it cannot read the block it lives in so no time no
+
+187
+00:12:00,309 --> 00:12:07,053
+nonce so it's blind it doesn't see the blockchain actually it just does transaction that's
+
+188
+00:12:07,153 --> 00:12:08,394
+it okay and then
+
+189
+00:12:11,476 --> 00:12:17,778
+program needs more so ethereum proposes something very interesting this is thing called the
+
+190
+00:12:17,838 --> 00:12:24,419
+smart contract smart contract is a very heavy idea but today in this video
+
+191
+00:12:24,980 --> 00:12:25,940
+let me explain
+
+192
+00:12:27,160 --> 00:12:34,102
+in a simple words and then we'll see the actual smart contract so smart contract is a program
+
+193
+00:12:34,622 --> 00:12:37,643
+we'll be coding a lot in this course from now on
+
+194
+00:12:39,244 --> 00:12:40,465
+that lives on a blockchain,
+
+195
+00:12:41,806 --> 00:12:44,408
+that holds money and follows its rules.
+
+196
+00:12:45,369 --> 00:12:47,370
+Nobody has to approve each step.
+
+197
+00:12:48,191 --> 00:12:53,755
+We met the name in lecture 2, I briefly mentioned it, now we'll see some more meaning.
+
+198
+00:12:56,359 --> 00:12:56,820
+Actually, the
+
+199
+00:12:58,461 --> 00:12:59,601
+naming is unfortunate.
+
+200
+00:13:00,562 --> 00:13:02,583
+It's not that smart.
+
+201
+00:13:03,484 --> 00:13:05,005
+It does only what it's written.
+
+202
+00:13:05,065 --> 00:13:08,547
+It's not like AI now. It's not that smart.
+
+203
+00:13:10,668 --> 00:13:13,150
+And we'll study the DAO in Lecture 80.
+
+204
+00:13:13,190 --> 00:13:16,392
+We'll see. And it's not actually the legal contract.
+
+205
+00:13:16,572 --> 00:13:18,393
+No court is involved in this case.
+
+206
+00:13:18,413 --> 00:13:20,975
+When you say contract, you think of...
+
+207
+00:13:22,916 --> 00:13:23,657
+You think of...
+
+208
+00:13:24,772 --> 00:13:29,896
+code cage, but in this case, no, it's just a name came like this and then smart contract is
+
+209
+00:13:30,056 --> 00:13:33,458
+here and the name stayed anyway, so we're using the smart contract.
+
+210
+00:13:33,478 --> 00:13:35,339
+Smart contract is really nice idea
+
+211
+00:13:36,280 --> 00:13:36,940
+and where
+
+212
+00:13:37,921 --> 00:13:38,902
+you can use it
+
+213
+00:13:39,982 --> 00:13:40,103
+in
+
+214
+00:13:41,103 --> 00:13:41,904
+many places.
+
+215
+00:13:44,116 --> 00:13:45,037
+And in this slide,
+
+216
+00:13:45,857 --> 00:13:51,561
+I can easily show you the difference between what we already have.
+
+217
+00:13:51,621 --> 00:13:53,222
+For instance, about the shop.
+
+218
+00:13:53,362 --> 00:13:58,004
+So if you go to the shop, the person will take your money and then they can cheat.
+
+219
+00:13:58,405 --> 00:14:00,226
+They can close for the lunch.
+
+220
+00:14:00,286 --> 00:14:02,507
+They will not give you the items.
+
+221
+00:14:03,548 --> 00:14:05,069
+They can cheat. In this case,
+
+222
+00:14:05,849 --> 00:14:06,770
+you will lose your money.
+
+223
+00:14:07,170 --> 00:14:09,171
+When you go to the vending machine to get a Coke,
+
+224
+00:14:11,253 --> 00:14:12,313
+and if you want to change
+
+225
+00:14:13,174 --> 00:14:15,016
+if you want your change back
+
+226
+00:14:16,417 --> 00:14:21,981
+the rules are inside the vending machine okay someone wrote the rules inside the vending machine
+
+227
+00:14:22,101 --> 00:14:27,066
+and they can actually cheat also in the vending machine vending machine can give you a different
+
+228
+00:14:27,126 --> 00:14:32,550
+amount you can you are not control of the vending machine or the owner can just turn it off
+
+229
+00:14:32,730 --> 00:14:38,514
+when you pass the money and the vending machine will never release you any coke if you want.
+
+230
+00:14:38,954 --> 00:14:45,178
+That's the disadvantage of the systems but what the smart contract is proposing the rules
+
+231
+00:14:46,118 --> 00:14:46,278
+that
+
+232
+00:14:47,379 --> 00:14:49,460
+program some kind of software
+
+233
+00:14:50,681 --> 00:14:52,361
+that is on a blockchain,
+
+234
+00:14:53,342 --> 00:14:56,924
+similar program of a vending machine but on a blockchain.
+
+235
+00:14:58,305 --> 00:15:01,829
+thousands of nodes can run it just like Bitcoin okay
+
+236
+00:15:02,529 --> 00:15:08,374
+no single person can switch them off that's the idea the program that never goes off like a
+
+237
+00:15:08,394 --> 00:15:14,019
+vending machine okay and everyone can see the problem that's the beauty of it so everyone can
+
+238
+00:15:14,059 --> 00:15:17,903
+see it so the problem is very simple think it like
+
+239
+00:15:19,124 --> 00:15:19,925
+this very simple
+
+240
+00:15:21,526 --> 00:15:25,887
+program this is already the smart contract okay we can start from this one it's very simple
+
+241
+00:15:25,987 --> 00:15:27,788
+idea so what it says
+
+242
+00:15:28,768 --> 00:15:32,829
+the smart contract the ethereum has program inside so problem says
+
+243
+00:15:33,529 --> 00:15:34,729
+if coin
+
+244
+00:15:35,590 --> 00:15:37,210
+bigger than the price or equal
+
+245
+00:15:38,490 --> 00:15:42,431
+then we will write this program very soon give the drink
+
+246
+00:15:43,171 --> 00:15:43,792
+and the change
+
+247
+00:15:45,032 --> 00:15:45,312
+that's it
+
+248
+00:15:47,423 --> 00:15:49,324
+Script is visible. You can read it.
+
+249
+00:15:50,045 --> 00:15:51,546
+If you are a programmer, you can read it.
+
+250
+00:15:53,568 --> 00:15:53,728
+And
+
+251
+00:15:54,789 --> 00:15:55,509
+it always works.
+
+252
+00:15:56,370 --> 00:15:57,731
+It always works. So
+
+253
+00:15:59,452 --> 00:15:59,572
+if
+
+254
+00:16:00,393 --> 00:16:00,773
+price,
+
+255
+00:16:01,894 --> 00:16:06,497
+if it's not enough for the price of a Coke, it will give the coins back.
+
+256
+00:16:06,857 --> 00:16:08,519
+That's the idea. That's the whole idea.
+
+257
+00:16:08,579 --> 00:16:11,121
+That's a program. That's a smart contract.
+
+258
+00:16:11,881 --> 00:16:13,883
+This one lives now on a blockchain.
+
+259
+00:16:14,807 --> 00:16:19,648
+And blockchain, if you remember, it consists of nodes and all nodes will have this program
+
+260
+00:16:19,688 --> 00:16:21,589
+now. Everyone will execute it.
+
+261
+00:16:22,569 --> 00:16:23,649
+And you're sure that
+
+262
+00:16:25,790 --> 00:16:27,150
+your transaction is successful.
+
+263
+00:16:27,450 --> 00:16:31,151
+And that's the whole idea behind the Ethereum.
+
+264
+00:16:31,691 --> 00:16:35,452
+We'll study this. We'll have very interesting exercises, but for now,
+
+265
+00:16:36,753 --> 00:16:37,053
+let's
+
+266
+00:16:37,773 --> 00:16:40,414
+have an idea and then we'll practice.
+
+267
+00:16:40,434 --> 00:16:41,854
+So that's a vending machine.
+
+268
+00:16:44,241 --> 00:16:45,082
+already has an
+
+269
+00:16:46,264 --> 00:16:52,353
+old smart contract but without any owner.
+
+270
+00:16:52,594 --> 00:16:53,174
+It works like a
+
+271
+00:16:54,156 --> 00:16:55,899
+vending machine without the owner.
+
+272
+00:16:58,146 --> 00:17:02,331
+Who wrote this? It's not that Vitalik Buterin invented everything.
+
+273
+00:17:02,592 --> 00:17:07,077
+Vitalik Buterin, just like we studied in lecture 3, like Satoshi Nakamoto,
+
+274
+00:17:10,101 --> 00:17:12,524
+is not someone who is invisible.
+
+275
+00:17:12,625 --> 00:17:14,387
+We know him. We can follow him.
+
+276
+00:17:14,787 --> 00:17:17,269
+He's actually very famous, famous for his
+
+277
+00:17:17,970 --> 00:17:20,512
+looks, famous with his memes,
+
+278
+00:17:21,353 --> 00:17:21,994
+but also
+
+279
+00:17:22,995 --> 00:17:26,278
+he is still involved in Ethereum.
+
+280
+00:17:26,778 --> 00:17:28,780
+Even if he's a billionaire now,
+
+281
+00:17:29,721 --> 00:17:33,945
+he still codes, he's still in the team, and he still contributes to the system.
+
+282
+00:17:34,045 --> 00:17:34,986
+You can follow his
+
+283
+00:17:36,006 --> 00:17:36,867
+tweets if you want.
+
+284
+00:17:37,995 --> 00:17:39,716
+Tyrion's order is a programmer.
+
+285
+00:17:40,997 --> 00:17:41,678
+You can watch
+
+286
+00:17:42,519 --> 00:17:43,099
+on a video.
+
+287
+00:17:44,841 --> 00:17:48,364
+In 19 years old, he wrote a paper.
+
+288
+00:17:49,244 --> 00:17:49,945
+19 years old.
+
+289
+00:17:50,886 --> 00:17:51,846
+And the game
+
+290
+00:17:52,867 --> 00:17:57,411
+taught him one lesson. He was a player of Warcraft.
+
+291
+00:17:58,112 --> 00:18:01,634
+I couldn't find enough memes for that.
+
+292
+00:18:01,815 --> 00:18:04,277
+That was the online game run by one company.
+
+293
+00:18:05,197 --> 00:18:05,858
+Maybe the...
+
+294
+00:18:06,790 --> 00:18:11,684
+Millennials and Gen Z don't know about that, but that's the game in the past.
+
+295
+00:18:14,957 --> 00:18:18,918
+and one day company changed his favorite spell for everybody.
+
+296
+00:18:21,419 --> 00:18:22,739
+The game he was playing and
+
+297
+00:18:23,980 --> 00:18:26,440
+he was playing a game and then they changed the
+
+298
+00:18:28,561 --> 00:18:29,641
+favorite spell for him
+
+299
+00:18:30,441 --> 00:18:32,742
+and he cried himself to sleep
+
+300
+00:18:33,522 --> 00:18:36,003
+and he understood during his
+
+301
+00:18:37,383 --> 00:18:38,804
+sorrow that he understood that
+
+302
+00:18:39,724 --> 00:18:45,607
+centralized systems can bring something like this to the world and then he decided to work
+
+303
+00:18:45,687 --> 00:18:52,353
+on Ethereum. He was born in Russia and then he moved to
+
+304
+00:18:52,494 --> 00:18:53,114
+Canada.
+
+305
+00:18:54,195 --> 00:18:56,397
+He heard about Bitcoin from his father.
+
+306
+00:18:56,418 --> 00:18:56,458
+He
+
+307
+00:18:57,699 --> 00:19:02,183
+started working on the Bitcoin magazine in the beginning and then he left the university for
+
+308
+00:19:02,243 --> 00:19:03,284
+the Ethereum.
+
+309
+00:19:05,923 --> 00:19:06,343
+We
+
+310
+00:19:07,544 --> 00:19:09,647
+don't know the owner of the Bitcoin, but
+
+311
+00:19:10,528 --> 00:19:11,910
+the Ethereum's owner is there.
+
+312
+00:19:11,950 --> 00:19:13,251
+We can see him on the news.
+
+313
+00:19:13,291 --> 00:19:18,317
+He's always in the news. And what he proposed is the Ethereum.
+
+314
+00:19:18,357 --> 00:19:19,759
+Ethereum is just
+
+315
+00:19:21,841 --> 00:19:23,023
+the blockchain based on
+
+316
+00:19:25,165 --> 00:19:25,926
+Turing complete.
+
+317
+00:19:26,717 --> 00:19:29,699
+programming language. Turing complete is the machine.
+
+318
+00:19:29,799 --> 00:19:31,440
+It's a machine is the Turing complete.
+
+319
+00:19:31,520 --> 00:19:35,363
+If it can run any program on a computer, it can run loops included.
+
+320
+00:19:35,383 --> 00:19:38,565
+So if your program has loops inside, you can run it on a computer.
+
+321
+00:19:39,185 --> 00:19:41,246
+This is called Turing complete and
+
+322
+00:19:42,127 --> 00:19:45,249
+many programs are categorized with this idea and
+
+323
+00:19:46,229 --> 00:19:47,270
+this is what you have to know.
+
+324
+00:19:47,290 --> 00:19:51,152
+He's named after the Alan Turing who described the machine in 1936.
+
+325
+00:19:51,172 --> 00:19:51,452
+So whatever
+
+326
+00:19:54,315 --> 00:19:57,299
+can run this kind of programs is called the computer.
+
+327
+00:19:57,439 --> 00:19:57,660
+So
+
+328
+00:19:58,701 --> 00:20:00,564
+Bitcoin script is not Turing complete.
+
+329
+00:20:01,085 --> 00:20:03,749
+Okay, Ethereum was built to be one.
+
+330
+00:20:04,110 --> 00:20:06,433
+Okay, so it's the Turing complete machine
+
+331
+00:20:08,176 --> 00:20:08,336
+and
+
+332
+00:20:10,599 --> 00:20:13,020
+Ethereum actually follows it.
+
+333
+00:20:13,040 --> 00:20:18,243
+So Bitcoin paper said this, here is the cash without the bank, but Ethereum said, here is the
+
+334
+00:20:18,283 --> 00:20:20,704
+computer without the owner, okay?
+
+335
+00:20:21,064 --> 00:20:27,848
+That's what the proposal of the Bitcoin and the Ethereum actually gives you a computer.
+
+336
+00:20:28,068 --> 00:20:32,010
+Computer that can run actual code.
+
+337
+00:20:32,050 --> 00:20:36,512
+Still something can be blurry for you for now, but eventually you will, you will get the idea
+
+338
+00:20:36,532 --> 00:20:42,335
+okay let's wait for the end of the video also the next video is very important for this
+
+339
+00:20:43,195 --> 00:20:48,557
+so this is the guy there are a lot of memes about him he's a very young guy
+
+340
+00:20:49,037 --> 00:20:54,379
+he's known for his looks but
+
+341
+00:20:56,180 --> 00:21:01,082
+he holds this system he invented this system and ethereum is the second biggest
+
+342
+00:21:03,043 --> 00:21:03,923
+coin in the world
+
+343
+00:21:05,314 --> 00:21:09,556
+After the Bitcoin and the market cap, also the price
+
+344
+00:21:10,536 --> 00:21:15,078
+is very nice in terms of the size.
+
+345
+00:21:15,598 --> 00:21:17,759
+Again, he didn't invent anything.
+
+346
+00:21:19,560 --> 00:21:24,422
+As we said, the Bitcoin was just the white paper was new and same is here.
+
+347
+00:21:25,122 --> 00:21:27,603
+He just took something from Alan Turing.
+
+348
+00:21:28,064 --> 00:21:32,625
+One machine should run any program, so his Ethereum can run any program.
+
+349
+00:21:35,168 --> 00:21:40,514
+He took some idea from Nick Szabo, it's the rules enforced by machine, not the court, so machine
+
+350
+00:21:40,534 --> 00:21:46,240
+decides the rule, because you write the program, if A is bigger than C,
+
+351
+00:21:46,981 --> 00:21:47,501
+do something.
+
+352
+00:21:48,402 --> 00:21:54,069
+He got something from Satoshi Nakamoto, strangers can agree with nobody in the middle, he got
+
+353
+00:21:54,089 --> 00:21:54,569
+the idea.
+
+354
+00:21:55,379 --> 00:22:00,564
+He got the idea of a Bitcoin script, he took the idea from this actual script, small programs
+
+355
+00:22:00,624 --> 00:22:04,008
+inside the transaction, we studied this, so you can have
+
+356
+00:22:04,949 --> 00:22:07,952
+small programs inside the transaction, so he got this idea.
+
+357
+00:22:10,389 --> 00:22:14,011
+Namecoin, he saw what the namecoin is, what the master coin is.
+
+358
+00:22:14,051 --> 00:22:18,833
+People are wanting to have chain to do something more than the payment.
+
+359
+00:22:19,233 --> 00:22:20,794
+All this idea was there. He just
+
+360
+00:22:21,874 --> 00:22:27,837
+built the blockchain whose shared record belongs to one shared computer in 2013 by bringing
+
+361
+00:22:28,297 --> 00:22:31,278
+all this idea. He put them all together.
+
+362
+00:22:31,578 --> 00:22:37,541
+Blockchain with one machine built in so that the record doesn't only say who owns what, it
+
+363
+00:22:37,601 --> 00:22:43,967
+also holds the programs and all nodes run them in the same way okay so now instead of having
+
+364
+00:22:44,608 --> 00:22:51,174
+only nodes doing transactions nodes will run the programs like a computer the team dream
+
+365
+00:22:51,514 --> 00:22:53,216
+of the world computer there is a
+
+366
+00:22:54,478 --> 00:22:59,279
+idea called world computer and this ethereum is the world computer where the programs run it's
+
+367
+00:22:59,399 --> 00:23:03,600
+very interesting idea it's not yet enough information for you to
+
+368
+00:23:04,780 --> 00:23:06,801
+understand this but let's wait so
+
+369
+00:23:07,621 --> 00:23:13,342
+bitcoin combined the old ideas to make money ethereum combined all the ideas to make a computer
+
+370
+00:23:13,762 --> 00:23:17,803
+okay money computer think ethereum like a computer so
+
+371
+00:23:20,366 --> 00:23:22,008
+2015, July 30th, the
+
+372
+00:23:22,908 --> 00:23:29,595
+first block was released and Ether, we call it Ether, so we use capital letters for the coin
+
+373
+00:23:29,635 --> 00:23:33,959
+of Ethereum. The people pay with it to send transactions and to run programs.
+
+374
+00:23:33,979 --> 00:23:39,383
+You can still use Ethereum to send money, but not only that, now you can run programs.
+
+375
+00:23:40,104 --> 00:23:46,246
+ether is to ethereum what the bitcoin is to the bitcoin and you've been spending it already
+
+376
+00:23:46,306 --> 00:23:51,928
+in sepolia you sent me some money on sepolia already you know what is it but you already saw
+
+377
+00:23:52,448 --> 00:23:58,990
+what the what the coin part of it okay you already saw very big similarity with the bitcoin
+
+378
+00:23:59,010 --> 00:24:04,132
+so you spend the money just like like a bitcoin but we'll see something more now we can do
+
+379
+00:24:04,192 --> 00:24:09,474
+even more than this you will be spending more money saying sending me more money in the future
+
+380
+00:24:09,514 --> 00:24:09,634
+so
+
+381
+00:24:11,828 --> 00:24:15,390
+they had this first block and inside that block they
+
+382
+00:24:16,531 --> 00:24:18,352
+introduced this number just like
+
+383
+00:24:19,932 --> 00:24:25,935
+Bitcoin's block, Bitcoin's block zero had this newspaper headline if you remember the reason
+
+384
+00:24:26,196 --> 00:24:26,956
+why he put this
+
+385
+00:24:28,837 --> 00:24:30,077
+headline inside the
+
+386
+00:24:30,798 --> 00:24:35,240
+genesis block I told you in that class there are some conspiracy theories
+
+387
+00:24:36,421 --> 00:24:37,141
+he wanted to
+
+388
+00:24:39,442 --> 00:24:41,062
+Basically, he wanted to show that
+
+389
+00:24:41,963 --> 00:24:42,763
+this idea
+
+390
+00:24:45,283 --> 00:24:50,325
+was new. He put the newspaper to show the date when he invented this.
+
+391
+00:24:51,285 --> 00:24:52,785
+The same thing happened with Ethereum.
+
+392
+00:24:53,205 --> 00:24:55,826
+Ethereum included this message, this number, which is a
+
+393
+00:24:57,987 --> 00:25:03,128
+very big number, a prime number that reads both directions.
+
+394
+00:25:03,488 --> 00:25:05,028
+The team just chose it for fun
+
+395
+00:25:05,808 --> 00:25:07,389
+and it's written there.
+
+396
+00:25:09,188 --> 00:25:13,090
+I like that, we like fun, we like the humor, we like sarcasm sometimes,
+
+397
+00:25:13,951 --> 00:25:17,073
+and that's the idea. So that's what he proposed.
+
+398
+00:25:17,093 --> 00:25:18,534
+So you can see the
+
+399
+00:25:19,334 --> 00:25:19,995
+block zero.
+
+400
+00:25:22,875 --> 00:25:24,096
+and we'll be studying
+
+401
+00:25:24,917 --> 00:25:27,619
+what are the extra data, etc.
+
+402
+00:25:27,639 --> 00:25:27,779
+But
+
+403
+00:25:28,720 --> 00:25:31,382
+it has a lot of similarities with the Bitcoin.
+
+404
+00:25:31,402 --> 00:25:36,126
+So Bitcoin's first block quotes newspaper, Ethereum's first block quotes a
+
+405
+00:25:36,967 --> 00:25:39,129
+hash of this prime number.
+
+406
+00:25:39,169 --> 00:25:44,293
+So what is Ethereum? People say Ethereum means four different things
+
+407
+00:25:45,514 --> 00:25:46,435
+and all are correct.
+
+408
+00:25:50,937 --> 00:25:53,279
+The only difference is that Bitcoin has
+
+409
+00:25:54,159 --> 00:26:00,903
+one main program, Ethereum has a lot of programs written by different guys on the world and
+
+410
+00:26:01,103 --> 00:26:01,264
+one
+
+411
+00:26:02,044 --> 00:26:04,005
+bug does not stop everybody.
+
+412
+00:26:05,206 --> 00:26:12,050
+We'll study AIP, the numbered public proposal from lecture 8 and short for the Ethereum improvement
+
+413
+00:26:12,090 --> 00:26:17,172
+proposal. There are many things yet to come in this course.
+
+414
+00:26:18,073 --> 00:26:21,674
+It's a network, it's a rule, it's a software, it's a coin.
+
+415
+00:26:21,854 --> 00:26:24,975
+All these are true about Ethereum and it's actually the
+
+416
+00:26:26,195 --> 00:26:27,856
+combination of all these.
+
+417
+00:26:28,776 --> 00:26:30,917
+Thousands of computers, just like Bitcoin,
+
+418
+00:26:31,757 --> 00:26:34,058
+nodes, called nodes, all over the world.
+
+419
+00:26:34,298 --> 00:26:36,198
+They're all connected, distributed,
+
+420
+00:26:38,119 --> 00:26:41,120
+decentralized. Two things, same thing as a blockchain.
+
+421
+00:26:42,696 --> 00:26:44,218
+It has a coin, like a Bitcoin.
+
+422
+00:26:44,738 --> 00:26:47,540
+Ether is a coin. ETH, we use
+
+423
+00:26:48,281 --> 00:26:53,305
+capital letters. What you pay with it, you can actually spend this money.
+
+424
+00:26:53,565 --> 00:26:57,968
+What the validators will look up, we'll study what are the validators.
+
+425
+00:26:58,088 --> 00:27:00,931
+It's a software in addition to the Bitcoin.
+
+426
+00:27:01,751 --> 00:27:03,913
+There are some free programs anyone can run.
+
+427
+00:27:04,473 --> 00:27:06,735
+There is a Get, there is a Nevermind.
+
+428
+00:27:07,596 --> 00:27:08,937
+Others will study all of this.
+
+429
+00:27:09,597 --> 00:27:11,479
+It can run software. It's very interesting.
+
+430
+00:27:12,585 --> 00:27:13,186
+And the rules,
+
+431
+00:27:13,886 --> 00:27:18,070
+it's just the protocol, what counts as valid, okay?
+
+432
+00:27:18,470 --> 00:27:21,613
+Written in the YOLO paper or in the EAPs
+
+433
+00:27:22,814 --> 00:27:24,436
+that's coming, okay? We'll study all of this.
+
+434
+00:27:24,456 --> 00:27:29,100
+So it's a network, it's a rule, it's a software and the coin, it's all blockchain ever is,
+
+435
+00:27:29,981 --> 00:27:30,261
+okay?
+
+436
+00:27:32,403 --> 00:27:33,845
+And who does what? So
+
+437
+00:27:34,705 --> 00:27:35,866
+who keeps the Ethereum running?
+
+438
+00:27:36,759 --> 00:27:38,880
+mostly same as Bitcoin,
+
+439
+00:27:40,481 --> 00:27:43,062
+there are users, there are nodes, there are miners still.
+
+440
+00:27:43,743 --> 00:27:47,885
+Ethereum keeps users and nodes, replaces miners since 2022.
+
+441
+00:27:48,565 --> 00:27:50,486
+Now it doesn't have the miners,
+
+442
+00:27:51,487 --> 00:27:52,147
+I will teach you
+
+443
+00:27:53,228 --> 00:27:59,253
+some new algorithm. We've already seen the proof-of-work and proof-of-stake algorithms.
+
+444
+00:27:59,353 --> 00:28:02,255
+Two algorithms. Now they move to the proof-of-stake algorithm.
+
+445
+00:28:02,275 --> 00:28:04,818
+We'll study this. It's a new role.
+
+446
+00:28:05,538 --> 00:28:08,181
+People who write programs for every chain.
+
+447
+00:28:09,021 --> 00:28:12,784
+There are users who hold the keys in a wallet just like Bitcoin.
+
+448
+00:28:13,185 --> 00:28:16,728
+They can send transactions and pay fees.
+
+449
+00:28:16,988 --> 00:28:20,131
+Same idea. But on top of that now we have developers
+
+450
+00:28:21,338 --> 00:28:26,382
+Developers, they write smart contracts in addition to the payment that we already have, put
+
+451
+00:28:26,422 --> 00:28:30,245
+them on the chain and others can use it.
+
+452
+00:28:31,746 --> 00:28:33,268
+And in a few weeks we'll be doing it.
+
+453
+00:28:33,348 --> 00:28:34,269
+And then there are nodes.
+
+454
+00:28:35,069 --> 00:28:40,754
+They keep the full copy of the blockchain, like a blockchain of Bitcoin.
+
+455
+00:28:42,659 --> 00:28:46,941
+They will check every block and refuse if some rule is
+
+456
+00:28:47,802 --> 00:28:50,623
+not respected. There are some validators.
+
+457
+00:28:50,723 --> 00:28:53,404
+Validators lock the Ethereum as a guarantee.
+
+458
+00:28:53,965 --> 00:28:58,407
+They propose and vote on every block they earn rewards.
+
+459
+00:28:58,807 --> 00:29:00,468
+We'll be studying
+
+460
+00:29:01,228 --> 00:29:01,949
+all these.
+
+461
+00:29:02,869 --> 00:29:04,870
+On Bitcoin, you just send money.
+
+462
+00:29:04,990 --> 00:29:06,811
+On Ethereum, you can also send programs.
+
+463
+00:29:09,390 --> 00:29:11,111
+And these are the differences.
+
+464
+00:29:11,691 --> 00:29:14,132
+Most of what you learn still will work.
+
+465
+00:29:14,313 --> 00:29:19,495
+The hash key signature block and forks we studied, everything stays the same, but we'll still
+
+466
+00:29:19,655 --> 00:29:24,238
+study something more. Same foundations, just different ambitions.
+
+467
+00:29:24,838 --> 00:29:27,379
+First block released here after
+
+468
+00:29:28,680 --> 00:29:33,342
+six years, we have Ethereum, Satoshi Nakamoto, we have Vitalik
+
+469
+00:29:34,043 --> 00:29:37,685
+and built just for cash, but for the programs and money.
+
+470
+00:29:38,725 --> 00:29:43,289
+Programs are very small, there are no loops, but here we have the full programming machine,
+
+471
+00:29:43,329 --> 00:29:47,272
+Turing complete machine that can run any program.
+
+472
+00:29:47,332 --> 00:29:48,753
+The idea was to
+
+473
+00:29:49,874 --> 00:29:56,199
+let other developers in the future, instead of creating a blockchain for every use case,
+
+474
+00:29:57,359 --> 00:30:04,044
+just use the skeleton of the Ethereum and build on top of the Ethereum very interesting ideas.
+
+475
+00:30:06,089 --> 00:30:10,832
+A block for the Bitcoin comes every 10 minutes, but here is amazing.
+
+476
+00:30:10,932 --> 00:30:14,355
+Every 12 seconds, you can see the block because there are a lot of transactions in Ethereum.
+
+477
+00:30:14,715 --> 00:30:16,696
+And Ethereum is very
+
+478
+00:30:17,997 --> 00:30:20,219
+promising in terms of energy.
+
+479
+00:30:20,919 --> 00:30:22,981
+Bitcoin is not scalable.
+
+480
+00:30:24,582 --> 00:30:28,825
+If we keep working on Ethereum, we'll eat up all the energy of the Earth.
+
+481
+00:30:29,785 --> 00:30:30,406
+The Earth will
+
+482
+00:30:31,126 --> 00:30:31,707
+increase the
+
+483
+00:30:32,447 --> 00:30:33,028
+temperature,
+
+484
+00:30:34,060 --> 00:30:36,763
+for certain degrees, that's why it's not really nice.
+
+485
+00:30:37,484 --> 00:30:43,890
+People have doubts about Bitcoin, but Ethereum does not spend energy, it will study, it will
+
+486
+00:30:43,990 --> 00:30:44,271
+only
+
+487
+00:30:45,962 --> 00:30:49,925
+if this is spending 99.9%
+
+488
+00:30:51,086 --> 00:30:58,071
+of energy it will just spend like 0.01% of it okay the ratio is just like this
+
+489
+00:30:58,131 --> 00:31:02,515
+but it will study okay this is very promising idea that's why it's the second biggest
+
+490
+00:31:04,076 --> 00:31:10,360
+coin in the in the world so here i will stop the video maybe and in the next part we'll study
+
+491
+00:31:11,001 --> 00:31:11,641
+something more
+
+492
+00:31:13,349 --> 00:31:15,813
+complete and the details of the Ethereum

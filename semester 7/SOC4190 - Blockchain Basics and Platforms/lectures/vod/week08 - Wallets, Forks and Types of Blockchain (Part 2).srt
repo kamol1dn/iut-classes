@@ -1,0 +1,2139 @@
+1
+00:00:00,553 --> 00:00:04,674
+okay so we'll start with i will continue from where we left off last time
+
+2
+00:00:05,394 --> 00:00:07,975
+so we were discussing this the replay attack
+
+3
+00:00:08,775 --> 00:00:10,175
+so in the replay attack
+
+4
+00:00:11,135 --> 00:00:16,577
+uh as again if you have the two forks they both share the same uh
+
+5
+00:00:17,657 --> 00:00:21,018
+other same coins hence someone can
+
+6
+00:00:22,078 --> 00:00:24,159
+uh do the replay attack based on
+
+7
+00:00:24,859 --> 00:00:29,400
+uh the two chains what does it mean the uh replay attack replay attack is copying the payment
+
+8
+00:00:29,460 --> 00:00:29,840
+signed
+
+9
+00:00:30,800 --> 00:00:36,022
+For one chain you can actually take it because they all have the same history
+
+10
+00:00:37,002 --> 00:00:41,764
+And sending it to the other chain where the same signature is valid because they all
+
+11
+00:00:43,604 --> 00:00:50,027
+Have the common base again, but they have slight upgrades like change in the in the code so
+
+12
+00:00:50,147 --> 00:00:55,708
+after this 2016 split people actually lost some coins because of these replay attacks and then
+
+13
+00:00:56,209 --> 00:00:56,369
+the
+
+14
+00:00:58,590 --> 00:01:04,373
+Ethereum introduced the idea of the chain ID
+
+15
+00:01:05,153 --> 00:01:06,955
+and now thanks to the chain ID
+
+16
+00:01:07,855 --> 00:01:09,976
+depending on the numbers 1 or
+
+17
+00:01:11,137 --> 00:01:11,617
+61
+
+18
+00:01:12,478 --> 00:01:16,820
+that is on Ethereum classic now it's no more
+
+19
+00:01:17,681 --> 00:01:19,842
+possible because after the 2016 Ethereum block
+
+20
+00:01:21,883 --> 00:01:26,424
+every signature now includes the chain id depending on the chain id we know which in which
+
+21
+00:01:26,444 --> 00:01:27,504
+chain we are working in
+
+22
+00:01:28,265 --> 00:01:28,425
+and
+
+23
+00:01:29,645 --> 00:01:32,926
+one payment in one chain is no more
+
+24
+00:01:34,146 --> 00:01:39,507
+valid on the other chain so the chain id inside every signature stops the payment from crossing
+
+25
+00:01:40,307 --> 00:01:41,708
+the other chain so
+
+26
+00:01:42,548 --> 00:01:43,228
+with this stuff
+
+27
+00:01:44,009 --> 00:01:48,572
+we answered many questions now the keys rules explained too many questions now
+
+28
+00:01:49,813 --> 00:01:51,494
+left who may read
+
+29
+00:01:52,294 --> 00:01:58,558
+write or join we'll discuss some different versions different types of the blockchains and
+
+30
+00:01:58,578 --> 00:02:04,341
+about agreement i decided not to include the agreement here it's a quite big topic i will
+
+31
+00:02:05,022 --> 00:02:08,984
+i prepared the version two of the slides i will upload it
+
+32
+00:02:10,858 --> 00:02:13,299
+in the class so you can use the version 2
+
+33
+00:02:14,140 --> 00:02:14,360
+and we
+
+34
+00:02:15,220 --> 00:02:20,263
+will leave it for the for the future instead i will teach you today something something else
+
+35
+00:02:20,283 --> 00:02:20,483
+so
+
+36
+00:02:21,703 --> 00:02:23,324
+four questions gone now
+
+37
+00:02:24,144 --> 00:02:25,205
+different types of
+
+38
+00:02:26,626 --> 00:02:27,286
+blockchain
+
+39
+00:02:28,066 --> 00:02:33,309
+and we'll start looking at two different types of the blockchain one is the public
+
+40
+00:02:34,149 --> 00:02:37,611
+blockchain and the other is private blockchain it's very strange idea but
+
+41
+00:02:38,491 --> 00:02:40,912
+The public one we're already studying.
+
+42
+00:02:40,972 --> 00:02:43,613
+Public is the one where anyone may read the
+
+43
+00:02:44,853 --> 00:02:47,414
+transactions. They can send the transaction.
+
+44
+00:02:47,434 --> 00:02:52,836
+They can run a node on public and then they take a part in writing those blocks.
+
+45
+00:02:53,637 --> 00:02:54,777
+No permission is needed.
+
+46
+00:02:55,197 --> 00:02:56,718
+Anyone can join. You can join.
+
+47
+00:02:56,938 --> 00:02:58,979
+We joined last time. We created our
+
+48
+00:02:59,979 --> 00:03:02,200
+wallet and everyone can join.
+
+49
+00:03:04,094 --> 00:03:09,043
+Bitcoin, Ethereum, Ethereum Classic, all are the examples of this public blockchain, but what
+
+50
+00:03:09,083 --> 00:03:11,888
+about the private one? What does it mean private blockchain?
+
+51
+00:03:11,909 --> 00:03:15,075
+Private blockchain is where one organization decide
+
+52
+00:03:16,760 --> 00:03:17,900
+who may read
+
+53
+00:03:19,941 --> 00:03:21,581
+and write in the blockchain, okay?
+
+54
+00:03:21,601 --> 00:03:22,221
+For example,
+
+55
+00:03:23,101 --> 00:03:28,922
+bank has its own internal ledger shared between its own branches, not shared with the public,
+
+56
+00:03:29,002 --> 00:03:32,103
+okay? So this kind of blockchain actually exists
+
+57
+00:03:32,863 --> 00:03:35,463
+and here the idea is that
+
+58
+00:03:36,783 --> 00:03:41,204
+only computers the owners approve can write, okay?
+
+59
+00:03:41,244 --> 00:03:43,665
+Not anyone. So only your
+
+60
+00:03:44,885 --> 00:03:45,325
+members
+
+61
+00:03:46,125 --> 00:03:49,209
+For instance, you have a company like an ACFA, for instance, ACFA
+
+62
+00:03:50,051 --> 00:03:56,740
+allows only to its workers, for instance, the Karzinke, only the delivery staff can
+
+63
+00:03:57,842 --> 00:04:00,566
+do the transactions, for instance, only the members.
+
+64
+00:04:01,447 --> 00:04:04,310
+so it's private who may read of course whoever
+
+65
+00:04:05,071 --> 00:04:10,977
+the owner allows it so there is one owner in this case still there is intermediary as you can
+
+66
+00:04:11,017 --> 00:04:11,277
+see
+
+67
+00:04:12,158 --> 00:04:16,783
+and the only the owner can change the rules okay so only the owner
+
+68
+00:04:18,445 --> 00:04:19,686
+can change the rules and
+
+69
+00:04:20,787 --> 00:04:27,556
+trust we trust on the rules and the work instead in the private we trust we have to trust
+
+70
+00:04:27,736 --> 00:04:31,881
+on the on the big guy the intermediary okay so that's the idea
+
+71
+00:04:32,762 --> 00:04:37,308
+in the very soon i will be showing you this kind of uh
+
+72
+00:04:38,289 --> 00:04:39,611
+how it's called i don't remember
+
+73
+00:04:43,850 --> 00:04:44,370
+this kind of
+
+74
+00:04:45,970 --> 00:04:50,532
+metrics or something like this so I will show you metrics where we'll see that
+
+75
+00:04:51,632 --> 00:04:52,653
+the version of the
+
+76
+00:04:54,774 --> 00:04:57,735
+public and private blockchains with some examples so
+
+77
+00:04:58,775 --> 00:05:03,697
+if you don't invest in crypto of course doesn't know if you don't know the
+
+78
+00:05:04,777 --> 00:05:08,478
+crypto is what happens if you know what the crypto is but you don't
+
+79
+00:05:10,679 --> 00:05:11,779
+invest so
+
+80
+00:05:12,819 --> 00:05:15,620
+we'll be discovering all this together so
+
+81
+00:05:17,841 --> 00:05:19,801
+this is from very very
+
+82
+00:05:20,621 --> 00:05:26,643
+famous tv show it's very nice the office i guess if i'm not wrong you can watch it's really
+
+83
+00:05:26,683 --> 00:05:29,804
+nice it's a fun fun tv show so the public
+
+84
+00:05:31,047 --> 00:05:36,575
+is open to all the private is the where the owner decides but this is not the only one so
+
+85
+00:05:37,436 --> 00:05:38,898
+we have other types of the
+
+86
+00:05:41,962 --> 00:05:43,565
+blockchain based on the
+
+87
+00:05:45,674 --> 00:05:47,395
+based on the permission.
+
+88
+00:05:47,856 --> 00:05:48,056
+So
+
+89
+00:05:48,837 --> 00:05:49,157
+here
+
+90
+00:05:50,918 --> 00:05:56,223
+we have a new type of the blockchain is called permission blockchain.
+
+91
+00:05:56,263 --> 00:06:03,068
+It's again strange the blockchain run by known group of organizations, several banks, the group
+
+92
+00:06:03,128 --> 00:06:09,654
+of shipping firms and members are admitted each run nodes and no single one is in charge here.
+
+93
+00:06:09,694 --> 00:06:10,474
+It's very nice.
+
+94
+00:06:11,455 --> 00:06:15,237
+This is called permission and it sits between the other two.
+
+95
+00:06:16,097 --> 00:06:20,159
+As you can see here, this is the metrics I was going to tell you.
+
+96
+00:06:21,079 --> 00:06:23,940
+This is where the members know each other by name.
+
+97
+00:06:24,541 --> 00:06:28,182
+They do not need mining to keep each other honest.
+
+98
+00:06:28,602 --> 00:06:31,864
+Instead, there are other algorithms that I will briefly show today.
+
+99
+00:06:31,924 --> 00:06:33,064
+There are other algorithms.
+
+100
+00:06:33,584 --> 00:06:36,365
+Instead of mining, you can actually use for voting.
+
+101
+00:06:38,026 --> 00:06:38,327
+who
+
+102
+00:06:39,067 --> 00:06:44,391
+if someone has to do the transaction or not you can use the voting for this so there are many
+
+103
+00:06:44,431 --> 00:06:44,971
+types of
+
+104
+00:06:47,426 --> 00:06:53,908
+blockchain so there is a permissioned blockchain there is a permissionless the permissionless
+
+105
+00:06:53,968 --> 00:07:00,170
+and the public blockchain the one that we already seen by now he has a lower scalability
+
+106
+00:07:00,790 --> 00:07:07,192
+but ethereum and the bitcoin is actually public anyone can see and you don't need a permission
+
+107
+00:07:07,452 --> 00:07:10,373
+and The permissioned and
+
+108
+00:07:11,233 --> 00:07:12,413
+public ones are
+
+109
+00:07:13,253 --> 00:07:19,195
+the other types of Ethereum, it can be also used for the permissioned blockchain, that's where
+
+110
+00:07:20,535 --> 00:07:26,556
+you are allowed to see the transactions but you are not allowed to attend, so you need a permission
+
+111
+00:07:26,596 --> 00:07:28,037
+to attend, so it's public.
+
+112
+00:07:29,057 --> 00:07:34,641
+but then there is a very strange one it's called private and permission so it is private no
+
+113
+00:07:34,721 --> 00:07:40,745
+one can see and only the members can join and there are very interesting use cases for this
+
+114
+00:07:40,825 --> 00:07:47,310
+i will study this by the almost end of the course but i just want to now tell you the
+
+115
+00:07:47,610 --> 00:07:52,253
+different types because i'm going to refer to these names permission permissions throughout
+
+116
+00:07:52,293 --> 00:07:55,835
+the course you have to at least have an idea what what does it mean okay so
+
+117
+00:07:57,676 --> 00:08:03,217
+when does this make sense when several organizations that do not fully trust each other
+
+118
+00:08:04,457 --> 00:08:09,938
+they must keep one shared record and the public must not see it so mostly in those cases we
+
+119
+00:08:09,978 --> 00:08:15,059
+have the permissioned and private one okay so I'll be asking some questions on this so you
+
+120
+00:08:15,079 --> 00:08:20,880
+have to understand the difference what is permissioned what is permissionless and if you forget
+
+121
+00:08:21,960 --> 00:08:25,841
+you can always remember my memes I drop memes just because
+
+122
+00:08:27,683 --> 00:08:34,251
+It's the best way to remember the many immense number of slides.
+
+123
+00:08:34,872 --> 00:08:37,275
+At least it helps you to memorize something.
+
+124
+00:08:38,216 --> 00:08:41,881
+That's why I like to use humor in my slides.
+
+125
+00:08:41,921 --> 00:08:43,182
+Humor is the best thing to
+
+126
+00:08:44,124 --> 00:08:44,804
+memorize stuff.
+
+127
+00:08:46,352 --> 00:08:48,333
+And many such projects,
+
+128
+00:08:50,234 --> 00:08:54,577
+they claim they're the best, they do so many things, but in reality,
+
+129
+00:08:55,517 --> 00:08:58,079
+not most of them survive, okay?
+
+130
+00:08:58,099 --> 00:08:58,639
+So because
+
+131
+00:08:59,760 --> 00:09:00,220
+today
+
+132
+00:09:00,960 --> 00:09:01,641
+their best
+
+133
+00:09:02,681 --> 00:09:04,122
+alternative is just a database.
+
+134
+00:09:04,502 --> 00:09:05,603
+People just keep database.
+
+135
+00:09:05,763 --> 00:09:09,505
+If it is private, if it is permissioned, why not use private database?
+
+136
+00:09:09,525 --> 00:09:12,387
+But there are some nice examples, at least even if,
+
+137
+00:09:13,328 --> 00:09:19,095
+some of them already dead it's nice to study them not to repeat the proper errors okay because
+
+138
+00:09:19,115 --> 00:09:19,876
+I'm planning
+
+139
+00:09:21,498 --> 00:09:22,139
+to have a
+
+140
+00:09:23,180 --> 00:09:29,968
+term project with you guys where you will have to work on a
+
+141
+00:09:30,028 --> 00:09:31,090
+project where
+
+142
+00:09:31,840 --> 00:09:32,281
+you will
+
+143
+00:09:33,181 --> 00:09:34,242
+propose some
+
+144
+00:09:35,923 --> 00:09:36,403
+use case
+
+145
+00:09:37,144 --> 00:09:38,845
+for the blockchain and that's
+
+146
+00:09:39,666 --> 00:09:46,170
+here there you will also need this idea so permission the known group admitted by name and
+
+147
+00:09:46,230 --> 00:09:48,172
+shares on the on the ledger so
+
+148
+00:09:50,013 --> 00:09:50,113
+uh
+
+149
+00:09:52,515 --> 00:09:57,458
+and i i speak a lot about this permission and the ethereum but
+
+150
+00:09:58,459 --> 00:10:00,681
+it's good time now i tell you at least
+
+151
+00:10:01,616 --> 00:10:05,499
+uh introduction to the to the ethereum and the to the other types of
+
+152
+00:10:08,601 --> 00:10:09,162
+agreements
+
+153
+00:10:12,984 --> 00:10:13,185
+so
+
+154
+00:10:14,165 --> 00:10:20,870
+and i will do it by introducing you to the proof of stake and the algorithm
+
+155
+00:10:21,351 --> 00:10:22,191
+that is the
+
+156
+00:10:23,012 --> 00:10:29,196
+complete opposite of the proof of work that we studied for the bitcoin where the proof of stake
+
+157
+00:10:29,276 --> 00:10:36,121
+is the way to choose who writes the next block without the mining okay people lock
+
+158
+00:10:36,181 --> 00:10:42,986
+their coins as a deposit and then their stake we call it stake they are picked at random more
+
+159
+00:10:43,086 --> 00:10:49,310
+often the more they lock so cheating destroys the part of the deposit so instead
+
+160
+00:10:51,878 --> 00:10:56,041
+Stake is not the stake that you see in the matrix, the stake is
+
+161
+00:10:57,703 --> 00:10:59,324
+your contribution to the system.
+
+162
+00:10:59,544 --> 00:11:04,187
+In Ethereum, we'll study, not now, you have to contribute some money in
+
+163
+00:11:04,748 --> 00:11:07,370
+some
+
+164
+00:11:09,371 --> 00:11:11,653
+crypto blockchains, you have to
+
+165
+00:11:12,854 --> 00:11:14,795
+choose two different algorithms.
+
+166
+00:11:14,895 --> 00:11:15,276
+Every
+
+167
+00:11:17,197 --> 00:11:21,120
+cryptocurrency is based on most of the time based on these two algorithms.
+
+168
+00:11:21,574 --> 00:11:26,135
+different types. One is proof of work that we studied already, it's the mining.
+
+169
+00:11:26,655 --> 00:11:30,016
+And then there is the other one, it's called proof of stake, which is the
+
+170
+00:11:31,136 --> 00:11:33,417
+Ethereum kind of,
+
+171
+00:11:34,517 --> 00:11:35,277
+Ethereum like
+
+172
+00:11:36,317 --> 00:11:38,818
+crypto blockchains are based on.
+
+173
+00:11:39,238 --> 00:11:40,438
+So they use the
+
+174
+00:11:41,459 --> 00:11:43,659
+proof of stake. Proof of stake, what is the proof of stake?
+
+175
+00:11:43,719 --> 00:11:45,920
+You come with your stake, you put your money,
+
+176
+00:11:46,840 --> 00:11:51,081
+I don't remember, it's 32 Ethereums if you want to join as a miner, you put your money,
+
+177
+00:11:52,642 --> 00:11:55,583
+lock your money there in the safe of the blockchain
+
+178
+00:11:56,403 --> 00:11:57,544
+and you will be the member.
+
+179
+00:11:57,944 --> 00:12:01,305
+You don't have to spend like kilowatts of power for mining.
+
+180
+00:12:01,325 --> 00:12:03,927
+So mining here is not on
+
+181
+00:12:07,028 --> 00:12:08,649
+solving the nonce with your
+
+182
+00:12:09,869 --> 00:12:12,551
+random generator that you are doing also for your homework.
+
+183
+00:12:12,911 --> 00:12:14,351
+Here you don't have to do it, okay?
+
+184
+00:12:14,391 --> 00:12:14,812
+Here
+
+185
+00:12:15,752 --> 00:12:16,752
+you just need to
+
+186
+00:12:19,399 --> 00:12:21,562
+stake some money and you will be the member.
+
+187
+00:12:21,802 --> 00:12:26,827
+It's a very, very interesting idea, the interesting algorithm and Ethereum is based on this.
+
+188
+00:12:26,947 --> 00:12:27,207
+And
+
+189
+00:12:27,928 --> 00:12:31,712
+the validators, the computer with its locked coin, so you lock your money.
+
+190
+00:12:32,012 --> 00:12:34,014
+If you make any small
+
+191
+00:12:35,896 --> 00:12:36,797
+fraud, if you want to
+
+192
+00:12:37,538 --> 00:12:38,680
+cheat in the system
+
+193
+00:12:42,866 --> 00:12:43,187
+your
+
+194
+00:12:46,171 --> 00:12:50,117
+your data your your money it's quite a lot of money will be blocked
+
+195
+00:12:51,130 --> 00:12:54,312
+and not many attackers will risk their money
+
+196
+00:12:55,352 --> 00:13:02,175
+to lose. So in this case, not your computer, but your
+
+197
+00:13:02,375 --> 00:13:03,776
+stake will decide, okay?
+
+198
+00:13:03,796 --> 00:13:09,338
+We'll study this. I'm just giving you the brief idea, the comparison between them, because
+
+199
+00:13:09,798 --> 00:13:12,159
+we already saw what is the proof of work.
+
+200
+00:13:12,219 --> 00:13:13,940
+In proof of work, cost of writing
+
+201
+00:13:14,660 --> 00:13:20,083
+depends on your electricity, spent guessing hashes on your machines, but in the proof of stake,
+
+202
+00:13:20,864 --> 00:13:22,546
+the coins will be locked as a deposit.
+
+203
+00:13:22,566 --> 00:13:26,533
+That's it. You don't have to spend a lot of energy and find the nonce that you spend a lot
+
+204
+00:13:26,573 --> 00:13:28,857
+of time. So who writes next?
+
+205
+00:13:28,917 --> 00:13:31,381
+Whoever guesses first will write next.
+
+206
+00:13:32,578 --> 00:13:36,441
+But in the proof of stake, validator picked at random time,
+
+207
+00:13:37,222 --> 00:13:40,064
+weighed by the stake. If you have two stakes, if you
+
+208
+00:13:40,904 --> 00:13:44,667
+inserted more money into the system, you have more chances to be selected.
+
+209
+00:13:44,707 --> 00:13:49,511
+There is a random algorithm that decides, again we will study this, and this algorithm will
+
+210
+00:13:49,571 --> 00:13:51,652
+choose you to write the next block
+
+211
+00:13:52,413 --> 00:13:53,954
+in contrast to the Bitcoin.
+
+212
+00:13:56,536 --> 00:14:02,300
+punishment for cheating of course you will lose your energy that you spent today is energy
+
+213
+00:14:02,360 --> 00:14:08,785
+quite expensive instead for the proof of stake you lose the part of the deposit is is being
+
+214
+00:14:08,825 --> 00:14:14,289
+destroyed so proof of stake replaces the spent electricity with the with the with the locked
+
+215
+00:14:14,829 --> 00:14:14,969
+uh
+
+216
+00:14:15,930 --> 00:14:16,790
+uh coin so
+
+217
+00:14:17,735 --> 00:14:19,216
+where Ethereum
+
+218
+00:14:21,256 --> 00:14:25,098
+was actually, initially was based on proof of work.
+
+219
+00:14:25,518 --> 00:14:26,058
+But
+
+220
+00:14:26,999 --> 00:14:31,321
+in block 50 million, they stopped mining.
+
+221
+00:14:31,401 --> 00:14:34,162
+So they moved from the proof of work
+
+222
+00:14:35,042 --> 00:14:41,328
+okay again we'll study this into the proof of stake that i showed you now they just switch
+
+223
+00:14:41,428 --> 00:14:42,289
+to this now
+
+224
+00:14:43,030 --> 00:14:47,734
+it's not written by the last miner but by the first validator that i explained to you before
+
+225
+00:14:47,914 --> 00:14:53,299
+and the nonce now always is zero there so Blockchain is to survive with all the fields that
+
+226
+00:14:53,339 --> 00:14:56,441
+we are studying and these fields will be simply zero.
+
+227
+00:14:56,481 --> 00:15:00,984
+If you see here difficulty and the non-zero, don't worry because here we are not doing the
+
+228
+00:15:01,024 --> 00:15:04,447
+mining anymore. We are doing the proof of stake that we have seen before.
+
+229
+00:15:04,487 --> 00:15:10,391
+So 17 seconds apart, the same chain switched from the proof of work to the proof of stake.
+
+230
+00:15:10,671 --> 00:15:16,155
+So they just switched the algorithm, okay, without the split because everyone updated, everyone
+
+231
+00:15:16,195 --> 00:15:18,537
+agreed. That's what we studied today.
+
+232
+00:15:19,457 --> 00:15:21,299
+The hard fork that everyone followed.
+
+233
+00:15:21,319 --> 00:15:25,663
+They liked it because the energy saving was 99%.
+
+234
+00:15:25,763 --> 00:15:28,166
+It's the biggest update.
+
+235
+00:15:28,226 --> 00:15:29,327
+But let's wait
+
+236
+00:15:30,308 --> 00:15:30,708
+to the
+
+237
+00:15:31,529 --> 00:15:34,472
+Ethereum classes. We will see it there.
+
+238
+00:15:36,668 --> 00:15:39,191
+The Ethereum introduced the word of finality.
+
+239
+00:15:39,231 --> 00:15:44,299
+Finality is the point after which the block can no longer be undone under the rules.
+
+240
+00:15:45,060 --> 00:15:45,160
+If
+
+241
+00:15:45,901 --> 00:15:51,389
+the block is final after finality, no one can change the transactions inside.
+
+242
+00:15:52,448 --> 00:15:56,551
+blockchain is a temper resistant now changing the past cost so much does
+
+243
+00:15:57,552 --> 00:16:03,697
+not pay as in the lecture two and finality is the rule that says when a block is passed undoing
+
+244
+00:16:04,217 --> 00:16:10,883
+the different change says differently so you cannot actually actually change it so in September
+
+245
+00:16:11,283 --> 00:16:16,467
+15 the ethereum's difficulty fell to zero because of this for the good because now
+
+246
+00:16:18,428 --> 00:16:19,208
+In Bitcoin,
+
+247
+00:16:21,330 --> 00:16:27,013
+it's never complete because every block on top makes undoing harder, so you can never
+
+248
+00:16:27,953 --> 00:16:33,196
+change the history. But in Ethereum, after two thirds of the waters validators on checkpoints,
+
+249
+00:16:33,656 --> 00:16:36,798
+about 14 minutes behind the news block when it's measured,
+
+250
+00:16:37,598 --> 00:16:38,819
+the block would be final.
+
+251
+00:16:38,879 --> 00:16:43,341
+But again, I really didn't want to introduce this in these slides.
+
+252
+00:16:45,851 --> 00:16:52,136
+this part of on wallets we have it so we have to cover but in the separate ethereum slides
+
+253
+00:16:52,176 --> 00:16:58,101
+i will explain so undoing the transaction what it does so more work than the rest of the world
+
+254
+00:16:58,561 --> 00:17:04,145
+block after the block this is the the cost for the bitcoin undoing it would need to do this
+
+255
+00:17:04,706 --> 00:17:05,446
+but undoing the
+
+256
+00:17:06,746 --> 00:17:11,910
+Transaction in Ethereum requires you to break the two-thirds of the votes because people voted
+
+257
+00:17:11,950 --> 00:17:16,034
+for this block to be included, which destroys their deposits.
+
+258
+00:17:16,094 --> 00:17:17,935
+So you cannot do it. So
+
+259
+00:17:18,876 --> 00:17:25,121
+if you want to undo, you have to pay them their money back, but it's very expensive job it
+
+260
+00:17:25,161 --> 00:17:27,983
+would be. So the finality is when the block is
+
+261
+00:17:28,844 --> 00:17:32,807
+passed down doing, they slowly earned on Bitcoin and voted on Ethereum.
+
+262
+00:17:32,827 --> 00:17:33,528
+So this is the...
+
+263
+00:17:34,629 --> 00:17:37,815
+this is the difference and it's the only thing I want to include
+
+264
+00:17:38,756 --> 00:17:45,067
+for today's topic instead I want to complete the discussion on the wallet so
+
+265
+00:17:46,342 --> 00:17:52,964
+uh i wanted to summarize that we have a lot of uh you can open wallets in many different uh
+
+266
+00:17:53,004 --> 00:17:53,624
+platforms
+
+267
+00:17:54,364 --> 00:17:57,145
+uh you can use the zango it's not best
+
+268
+00:17:57,945 --> 00:18:04,367
+number one today it's a bit old now things are changing there is a the crypto.com is very famous
+
+269
+00:18:04,747 --> 00:18:09,429
+there is a treasure that i showed you last time tracer actually if you remember is a hardware
+
+270
+00:18:09,469 --> 00:18:13,390
+wallet okay most of the time is the hardware wallet is a cold wallet
+
+271
+00:18:14,350 --> 00:18:19,912
+and the price is varies i will show you in the in the next slides uh tracer has
+
+272
+00:18:21,053 --> 00:18:26,594
+uh different price plans this one i got for hundred dollars i guess but there are more expensive
+
+273
+00:18:26,634 --> 00:18:27,255
+versions like
+
+274
+00:18:28,015 --> 00:18:28,115
+uh
+
+275
+00:18:29,296 --> 00:18:33,599
+With the sensor panel, with Wi-Fi included, but the basic one is enough, guys.
+
+276
+00:18:33,639 --> 00:18:36,521
+Here you store only the private and public keys.
+
+277
+00:18:36,561 --> 00:18:41,064
+You don't have to spend too much time for the hardware wallet, but you have to spend money
+
+278
+00:18:41,285 --> 00:18:42,826
+on trusted companies, okay?
+
+279
+00:18:43,246 --> 00:18:44,647
+If the hardware can be easily
+
+280
+00:18:46,388 --> 00:18:48,790
+hacked, it's not the best idea.
+
+281
+00:18:49,545 --> 00:18:49,785
+Then
+
+282
+00:18:50,667 --> 00:18:52,089
+Trezor is not the only one.
+
+283
+00:18:54,913 --> 00:18:59,400
+When I was looking for the hardware wallets, I came across with
+
+284
+00:19:00,141 --> 00:19:01,043
+actually two companies.
+
+285
+00:19:01,483 --> 00:19:02,004
+Even now,
+
+286
+00:19:03,106 --> 00:19:04,508
+the competition is not quite high.
+
+287
+00:19:05,068 --> 00:19:06,369
+the other is a Ledger Nano
+
+288
+00:19:07,090 --> 00:19:13,035
+and the Ledger Nano was a bit expensive back then and it's still the same as this Trezor but
+
+289
+00:19:13,696 --> 00:19:15,577
+this one has some a lot of
+
+290
+00:19:16,838 --> 00:19:22,203
+issues now because very recently like one week ago I saw in the news Ledger was hacked it was
+
+291
+00:19:22,243 --> 00:19:23,964
+amazing so Ledger
+
+292
+00:19:31,969 --> 00:19:33,712
+Yeah, here, two weeks ago.
+
+293
+00:19:35,454 --> 00:19:36,897
+My news feed is crazy.
+
+294
+00:19:39,255 --> 00:19:44,258
+I have very tailored news in my news feed and always I see this news.
+
+295
+00:19:44,678 --> 00:19:51,602
+Like two weeks ago, I saw that $9 million of crypto by hiding password readers
+
+296
+00:19:51,862 --> 00:19:53,403
+in USB devices like
+
+297
+00:19:55,384 --> 00:19:55,785
+Ledger.
+
+298
+00:19:58,586 --> 00:20:00,547
+They stole this money. It's amazing.
+
+299
+00:20:01,148 --> 00:20:02,328
+$90 million is
+
+300
+00:20:03,449 --> 00:20:04,570
+amazing. It's amazing.
+
+301
+00:20:06,491 --> 00:20:09,594
+Ledger is no more, it should be in our list, but
+
+302
+00:20:10,495 --> 00:20:12,177
+this company is still there.
+
+303
+00:20:12,217 --> 00:20:14,739
+So I'm not advocating only for one company.
+
+304
+00:20:14,779 --> 00:20:17,042
+There are many, many other players in the network.
+
+305
+00:20:23,728 --> 00:20:25,610
+There is the Binance. Now I have to
+
+306
+00:20:27,612 --> 00:20:29,013
+make it smaller because of the...
+
+307
+00:20:30,038 --> 00:20:32,780
+because of this week's hack on the Binance.
+
+308
+00:20:32,820 --> 00:20:34,682
+In Binance you can also open a wallet.
+
+309
+00:20:35,962 --> 00:20:37,143
+It's one of the solutions.
+
+310
+00:20:37,163 --> 00:20:38,945
+There is a Payonex. But
+
+311
+00:20:40,346 --> 00:20:43,768
+I always advocate for the hardware wallets.
+
+312
+00:20:44,169 --> 00:20:46,230
+There is a Ledger Nano that I told you.
+
+313
+00:20:46,310 --> 00:20:49,793
+Ledger Nano is a very advanced cold wallet by the Ledger company.
+
+314
+00:20:49,833 --> 00:20:52,595
+They have many options. They are very expensive these ones.
+
+315
+00:20:53,175 --> 00:20:55,417
+You can buy the cheapest one today.
+
+316
+00:20:56,358 --> 00:20:59,981
+It supports over 100 plus crypto apps and coins.
+
+317
+00:21:00,081 --> 00:21:05,625
+This is very good news. It bundles with the features like Bluetooth, USB cable.
+
+318
+00:21:06,226 --> 00:21:09,729
+Some of them even supports the NFTs, but NFTs are history now.
+
+319
+00:21:09,769 --> 00:21:10,990
+We'll study this also.
+
+320
+00:21:12,270 --> 00:21:17,812
+it tracks a good balance with the security and accessibility it's packed with many convenient
+
+321
+00:21:18,232 --> 00:21:23,994
+form factors it has a screen just like mine so for the setup you just need to start with
+
+322
+00:21:24,874 --> 00:21:25,775
+some kind of pin
+
+323
+00:21:27,088 --> 00:21:33,894
+and 24 word seed phrase okay here is 24 word phrase also in mine i don't remember is
+
+324
+00:21:34,555 --> 00:21:40,481
+is different so you will use it as a private key it works best when paired with the ledger
+
+325
+00:21:40,541 --> 00:21:41,461
+live smartphone app
+
+326
+00:21:42,622 --> 00:21:46,345
+But again, it doesn't have to be the smartphone.
+
+327
+00:21:46,365 --> 00:21:47,266
+But in Traser,
+
+328
+00:21:48,767 --> 00:21:53,291
+the most important fact about Traser is its commitment to transparency.
+
+329
+00:21:53,411 --> 00:21:56,833
+Both hardware design and software are fully open source.
+
+330
+00:21:56,853 --> 00:21:58,234
+This is the difference from the Ledger.
+
+331
+00:21:58,274 --> 00:21:59,455
+Ledger doesn't
+
+332
+00:22:00,776 --> 00:22:03,318
+publish its own code and hardware
+
+333
+00:22:04,599 --> 00:22:06,781
+into the public. Maybe that's why they got hacked.
+
+334
+00:22:07,301 --> 00:22:12,288
+but Trezor makes it public so the philosophy for them
+
+335
+00:22:15,062 --> 00:22:16,662
+Don't trust, but verify, okay?
+
+336
+00:22:16,682 --> 00:22:19,143
+Don't trust the company, but look at their code.
+
+337
+00:22:19,583 --> 00:22:20,703
+Check their code, okay?
+
+338
+00:22:21,423 --> 00:22:22,223
+If you see bug,
+
+339
+00:22:22,944 --> 00:22:24,844
+you have to not trust them.
+
+340
+00:22:24,864 --> 00:22:28,225
+So Trezor is created by the Satoshi Labs.
+
+341
+00:22:28,285 --> 00:22:29,445
+It's not the same Latoshi.
+
+342
+00:22:29,505 --> 00:22:33,486
+It was the world's first cryptocurrency hardware wallet launched in
+
+343
+00:22:34,386 --> 00:22:39,687
+2014. Just like a ledger, it's a cold wallet that keeps your private key completely offline.
+
+344
+00:22:39,727 --> 00:22:42,207
+That's what we studied. It was 2014, but I got it when?
+
+345
+00:22:46,689 --> 00:22:48,251
+here at 2019
+
+346
+00:22:50,012 --> 00:22:50,192
+no
+
+347
+00:22:52,134 --> 00:22:54,115
+I don't know here the date doesn't show
+
+348
+00:22:55,184 --> 00:22:59,346
+but I got it like 2015 or 16 mine and
+
+349
+00:23:00,346 --> 00:23:07,270
+yeah why I have this photo I wanted to show you this you see it comes with a very secure seal
+
+350
+00:23:07,310 --> 00:23:07,890
+that
+
+351
+00:23:08,670 --> 00:23:13,613
+also shows that it was not tampered while being also transported okay this is also another
+
+352
+00:23:13,673 --> 00:23:16,514
+big factor if the intruders installed some
+
+353
+00:23:18,155 --> 00:23:24,446
+bad software here like whenever you connect send money to the other person again is a big risk
+
+354
+00:23:24,566 --> 00:23:31,151
+okay so you have to really trust on a company on their delivery door-to-door delivery and
+
+355
+00:23:31,211 --> 00:23:37,976
+this was one of the factors for me for me to choose so in this course I don't give you any
+
+356
+00:23:40,998 --> 00:23:42,299
+advices on the
+
+357
+00:23:43,360 --> 00:23:47,583
+economical advice and sorry not economic how it's called all the Instagram
+
+358
+00:23:49,765 --> 00:23:50,946
+guys say this like
+
+359
+00:23:55,018 --> 00:23:58,881
+I will not give you many advices in this course, it's just
+
+360
+00:23:59,822 --> 00:24:04,086
+my own experience. Since we are studying the wallet, I wanted to show you about this.
+
+361
+00:24:04,146 --> 00:24:05,667
+But in Uzbekistan,
+
+362
+00:24:07,328 --> 00:24:08,189
+very good news,
+
+363
+00:24:08,930 --> 00:24:09,610
+last year in
+
+364
+00:24:11,172 --> 00:24:11,892
+November 4th,
+
+365
+00:24:15,536 --> 00:24:19,677
+I got an access, I mean, I was involved in this course of blockchain.
+
+366
+00:24:19,737 --> 00:24:19,937
+So
+
+367
+00:24:22,439 --> 00:24:23,039
+the professor
+
+368
+00:24:25,980 --> 00:24:32,663
+Nasser passed away. I've never met this person, but then students
+
+369
+00:24:32,723 --> 00:24:33,023
+left
+
+370
+00:24:34,644 --> 00:24:35,964
+with their course started,
+
+371
+00:24:36,745 --> 00:24:39,346
+and they wanted someone to teach the blockchain.
+
+372
+00:24:39,386 --> 00:24:39,566
+And I
+
+373
+00:24:40,747 --> 00:24:43,088
+am in this field for quite a long time.
+
+374
+00:24:44,669 --> 00:24:46,730
+I taught this class to my
+
+375
+00:24:47,611 --> 00:24:50,153
+PhD students but never in a
+
+376
+00:24:51,835 --> 00:24:57,399
+bachelor degree, but then I agreed to get this class and as soon as I got the class,
+
+377
+00:24:58,200 --> 00:24:59,681
+when I started the class,
+
+378
+00:25:00,762 --> 00:25:02,584
+I think it's September or October.
+
+379
+00:25:03,664 --> 00:25:04,565
+I started with
+
+380
+00:25:05,845 --> 00:25:07,326
+a message I told the students.
+
+381
+00:25:07,886 --> 00:25:12,788
+Unfortunately, since I'm teaching you the blockchain, you will not be able to use this blockchain
+
+382
+00:25:12,808 --> 00:25:15,709
+in Uzbekistan because it is prohibited in Uzbekistan.
+
+383
+00:25:15,729 --> 00:25:17,970
+So I started with this opening speech and
+
+384
+00:25:19,671 --> 00:25:22,792
+amazingly enough, I closed my speech with the
+
+385
+00:25:23,652 --> 00:25:24,893
+introduction saying that
+
+386
+00:25:26,577 --> 00:25:30,938
+Now in this course, you can use the blockchain in Uzbekistan
+
+387
+00:25:33,018 --> 00:25:36,739
+licensed way. So Asterium was one of the first companies,
+
+388
+00:25:37,639 --> 00:25:40,380
+before that there was the other one, but it was quite a
+
+389
+00:25:41,220 --> 00:25:44,901
+fishy website. I didn't like it, but the Asterium is behind Asterium.
+
+390
+00:25:44,921 --> 00:25:50,082
+There are very big guys now and they introduced the Humo crypto card.
+
+391
+00:25:50,622 --> 00:25:54,383
+It's a mutual card for the Visa Platinum.
+
+392
+00:25:54,403 --> 00:25:55,723
+And also they introduced
+
+393
+00:25:58,225 --> 00:25:58,525
+first
+
+394
+00:25:59,226 --> 00:26:03,290
+crypto exchange in Uzbekistan it was the licensed as you can see
+
+395
+00:26:04,231 --> 00:26:10,458
+platform where you can just register you can try now of course you have to pay for the for
+
+396
+00:26:10,518 --> 00:26:16,684
+the card but here you can now do the licensed operations it's amazing really
+
+397
+00:26:17,845 --> 00:26:20,026
+For me, this was quite the big news.
+
+398
+00:26:21,306 --> 00:26:22,886
+Also, while teaching, I
+
+399
+00:26:23,826 --> 00:26:29,408
+was able to show to the students that now in Uzbekistan, we have an access for this.
+
+400
+00:26:29,508 --> 00:26:30,388
+Not only that,
+
+401
+00:26:31,368 --> 00:26:33,388
+if you also saw the news
+
+402
+00:26:34,089 --> 00:26:37,349
+on CNUS maybe, let me find the CNUS.
+
+403
+00:26:39,750 --> 00:26:44,511
+It was again last year, right after the stadium, Telegram was
+
+404
+00:26:46,993 --> 00:26:47,654
+introduced to
+
+405
+00:26:51,277 --> 00:26:54,939
+Wallet. Now you can go to this account, now they call it Vault, but go to here.
+
+406
+00:27:09,610 --> 00:27:15,994
+again i'm not giving you any advice on what to use okay telegram is already has a bad experience
+
+407
+00:27:16,395 --> 00:27:19,637
+when it comes to the wallet and this is already a
+
+408
+00:27:21,158 --> 00:27:25,460
+custodian wallet okay so you keep your everything by telegram it's kept by telegram and i don't
+
+409
+00:27:25,560 --> 00:27:31,544
+advise you this but for doing like small transaction is really nice you just have your telegram
+
+410
+00:27:31,584 --> 00:27:32,605
+already you can
+
+411
+00:27:33,631 --> 00:27:36,552
+open up the product and you can already trade okay
+
+412
+00:27:38,012 --> 00:27:39,272
+trading in your
+
+413
+00:27:39,973 --> 00:27:46,594
+days is not a good idea you have to know a lot of stuff here but for just testing out is really
+
+414
+00:27:46,654 --> 00:27:48,494
+nice and it's
+
+415
+00:27:49,195 --> 00:27:52,956
+now reachable in uzbekistan so it's licensed so your cards
+
+416
+00:27:53,676 --> 00:27:55,976
+the humo cars are also can be attached
+
+417
+00:27:56,816 --> 00:27:56,976
+and
+
+418
+00:27:57,857 --> 00:28:03,218
+is approved by the by the the initial bank of uzbekistan so it's very very nice
+
+419
+00:28:04,559 --> 00:28:07,382
+That's it. That's what I wanted to show you here.
+
+420
+00:28:07,542 --> 00:28:13,208
+My last topic will be about the demo and in this demo I want to introduce you to the
+
+421
+00:28:13,949 --> 00:28:18,333
+very nice website. It actually is designed for the Ethereum, but
+
+422
+00:28:19,054 --> 00:28:21,776
+why not to have it now so that you will
+
+423
+00:28:23,238 --> 00:28:27,500
+start working on it and then eventually in the Ethereum also will start.
+
+424
+00:28:27,520 --> 00:28:29,001
+It's an educational sandbox.
+
+425
+00:28:29,021 --> 00:28:33,183
+Sandbox means a small lab where you can test many interesting
+
+426
+00:28:34,044 --> 00:28:37,426
+properties. It's a drag and drop programming website.
+
+427
+00:28:37,506 --> 00:28:40,788
+It's open source building blocks and this is the link.
+
+428
+00:28:40,848 --> 00:28:42,489
+When you go to this link,
+
+429
+00:28:44,550 --> 00:28:47,692
+it will be doing interesting stuff.
+
+430
+00:28:47,812 --> 00:28:48,512
+Okay, so
+
+431
+00:28:49,293 --> 00:28:49,893
+one second.
+
+432
+00:28:55,427 --> 00:29:00,292
+this is the website it has very nice tutorials if you want to watch i will be showing some
+
+433
+00:29:00,332 --> 00:29:03,975
+of them already by myself so you just click on this
+
+434
+00:29:05,777 --> 00:29:06,637
+and you will be
+
+435
+00:29:07,758 --> 00:29:11,542
+in this website so i should already have some examples
+
+436
+00:29:15,625 --> 00:29:16,106
+birthday
+
+437
+00:29:19,205 --> 00:29:23,950
+So in this website, you can actually test out what we are already studying in this course.
+
+438
+00:29:23,970 --> 00:29:29,876
+So you can have all the building blocks, like from here you can get the
+
+439
+00:29:29,916 --> 00:29:31,318
+text.
+
+440
+00:29:35,982 --> 00:29:36,703
+Put it here,
+
+441
+00:29:38,045 --> 00:29:39,166
+get the hash function.
+
+442
+00:29:40,870 --> 00:29:45,235
+That's amazing. You see, it's always practicing, helps you to learn.
+
+443
+00:29:45,795 --> 00:29:48,839
+You just attach the input to the output
+
+444
+00:29:49,539 --> 00:29:51,221
+and get the string to display.
+
+445
+00:29:51,361 --> 00:29:52,102
+Where is string?
+
+446
+00:29:54,164 --> 00:29:55,866
+It was text area, I guess, yes.
+
+447
+00:29:57,668 --> 00:29:57,988
+I know.
+
+448
+00:29:58,829 --> 00:30:00,231
+It can be also, this is fine.
+
+449
+00:30:01,193 --> 00:30:01,793
+and like this
+
+450
+00:30:02,874 --> 00:30:03,054
+and
+
+451
+00:30:04,595 --> 00:30:08,158
+now i'm showing you a very simple example it is the
+
+452
+00:30:09,298 --> 00:30:15,042
+hash and what kind of hash i don't remember it should be ethereum's hash but i'm just showing
+
+453
+00:30:15,082 --> 00:30:19,826
+you how the hash works so when you insert something like one your hash is this
+
+454
+00:30:20,762 --> 00:30:21,262
+two has
+
+455
+00:30:22,003 --> 00:30:23,944
+this hash, three has this hash.
+
+456
+00:30:24,324 --> 00:30:26,486
+Hello blockchain has this hash.
+
+457
+00:30:26,986 --> 00:30:31,089
+Hello with lowercase letter, you see, has a totally different hash.
+
+458
+00:30:31,949 --> 00:30:32,149
+And
+
+459
+00:30:33,930 --> 00:30:39,154
+even if your text is quite long, just like this with the lens, you get the same hash.
+
+460
+00:30:39,194 --> 00:30:42,616
+You see, this covers the basic topic we had.
+
+461
+00:30:42,676 --> 00:30:44,297
+But not only this, I have
+
+462
+00:30:45,197 --> 00:30:48,940
+even the best example rather than this, let me show you now.
+
+463
+00:30:50,198 --> 00:30:53,262
+now look at this one this one is quite huge
+
+464
+00:30:54,503 --> 00:30:58,067
+i divide it into the two sections
+
+465
+00:30:59,309 --> 00:31:00,290
+okay move it
+
+466
+00:31:15,947 --> 00:31:20,411
+okay we'll see this a bit later so let's start from this one so this one is
+
+467
+00:31:21,211 --> 00:31:21,892
+quite nice
+
+468
+00:31:22,633 --> 00:31:23,093
+here
+
+469
+00:31:24,794 --> 00:31:30,099
+what i did is i just created the block data okay so you have some data inside the block
+
+470
+00:31:31,019 --> 00:31:31,980
+and this
+
+471
+00:31:32,701 --> 00:31:35,563
+data and nodes will be fed as an input to the
+
+472
+00:31:36,664 --> 00:31:39,426
+block so i'm doing the mining here okay
+
+473
+00:31:40,287 --> 00:31:40,427
+and
+
+474
+00:31:42,048 --> 00:31:48,730
+the nonce will go to the hash and i'm searching for the nonce okay so i'm looking for a
+
+475
+00:31:48,790 --> 00:31:54,011
+nonce i have a timer in the loop that will keep repeating the things
+
+476
+00:31:55,171 --> 00:32:02,093
+and i have a difficulty so difficulty we studied so difficulty for instance starting with
+
+477
+00:32:02,153 --> 00:32:05,314
+two zeros you can use this actually for your homework so
+
+478
+00:32:06,174 --> 00:32:06,314
+and
+
+479
+00:32:07,902 --> 00:32:13,845
+uh if you mind or not it's also i know here you cannot use because this website is designed
+
+480
+00:32:14,005 --> 00:32:19,128
+for the ethereum so the the hash is not the
+
+481
+00:32:19,168 --> 00:32:22,890
+SHA-256 for bitcoin it is KKAK okay
+
+482
+00:32:23,850 --> 00:32:29,933
+so this one you can use it so this is just for the explanation purposes so you get to know
+
+483
+00:32:29,973 --> 00:32:35,856
+the website for now and then later on in some in the next homeworks maybe you will be you will
+
+484
+00:32:35,896 --> 00:32:36,777
+be using this so
+
+485
+00:32:38,178 --> 00:32:40,721
+what I wanted to show you here is when
+
+486
+00:32:41,682 --> 00:32:47,289
+you have a transaction like saying Alice pay Bob one look nonces are
+
+487
+00:32:48,070 --> 00:32:52,395
+looking we are looking for a nonce so you should find it in one minute
+
+488
+00:32:53,396 --> 00:32:55,657
+the correct nodes, if it doesn't find, it will
+
+489
+00:32:57,217 --> 00:33:01,738
+test the other number, test the other number, test the other number, so it's using the actual
+
+490
+00:33:01,778 --> 00:33:08,039
+hash this time, okay, not like in the Andrews website, there it was not the actual hash, but
+
+491
+00:33:08,100 --> 00:33:13,801
+here it's using the actual hash to find the nodes, so it should find it, but it's strange,
+
+492
+00:33:13,861 --> 00:33:15,141
+it's taking a bit longer,
+
+493
+00:33:15,861 --> 00:33:21,503
+and eventually if it finds, it says that the block is mined true, okay, it will say that block
+
+494
+00:33:21,563 --> 00:33:22,443
+is mined after this,
+
+495
+00:33:23,843 --> 00:33:25,304
+and we should see it
+
+496
+00:33:35,028 --> 00:33:38,050
+very strange it should stop in some minutes
+
+497
+00:33:39,240 --> 00:33:39,960
+We will
+
+498
+00:33:41,101 --> 00:33:43,742
+let it go and let it keep counting.
+
+499
+00:33:43,782 --> 00:33:48,004
+In the meantime, I will show you another example I prepared for this.
+
+500
+00:33:48,464 --> 00:33:54,047
+Here I have a block data. Alice is getting 51 Bitcoin from the
+
+501
+00:33:58,829 --> 00:33:59,509
+from someone
+
+502
+00:34:00,310 --> 00:34:04,671
+and this data is being hashed and this is the hash of the first block, okay?
+
+503
+00:34:05,232 --> 00:34:06,332
+And then there is the other
+
+504
+00:34:07,092 --> 00:34:08,613
+transaction. Okay, it found it.
+
+505
+00:34:08,893 --> 00:34:11,234
+See, it stopped and it says it's true.
+
+506
+00:34:11,694 --> 00:34:13,535
+So it's very nice tool. You can
+
+507
+00:34:14,575 --> 00:34:17,516
+come up with very interesting use cases.
+
+508
+00:34:17,576 --> 00:34:18,837
+So keep building it, okay?
+
+509
+00:34:18,857 --> 00:34:23,859
+So open the website. Website is a sandbox Ethereum build and you can go crazy here.
+
+510
+00:34:23,879 --> 00:34:24,819
+You can build
+
+511
+00:34:25,619 --> 00:34:26,780
+very interesting use cases.
+
+512
+00:34:27,200 --> 00:34:32,224
+you can share if you do some interesting that can be useful for this course we will share it
+
+513
+00:34:32,244 --> 00:34:37,468
+with the users but this course we will be using it very extensively when we go to the ethereum
+
+514
+00:34:38,148 --> 00:34:38,789
+topic so
+
+515
+00:34:39,550 --> 00:34:46,335
+here what i wanted to show you that every block hash is built based on the
+
+516
+00:34:46,395 --> 00:34:47,356
+previous blocks
+
+517
+00:34:48,156 --> 00:34:54,581
+and whatever you change here like instead of saying Alice gets 50 but you say if 52 look at
+
+518
+00:34:54,621 --> 00:34:55,322
+the hashes below
+
+519
+00:34:56,442 --> 00:34:58,423
+everything changes you see so
+
+520
+00:34:59,544 --> 00:35:05,367
+that's the the idea of the avalanche effect so if someone changes the previous transaction
+
+521
+00:35:05,467 --> 00:35:10,650
+it changes the the hashes and no longer they are valid this is the same thing that we did back
+
+522
+00:35:10,670 --> 00:35:13,652
+then okay but i just getting you introduced to the
+
+523
+00:35:14,917 --> 00:35:16,779
+to the website it has a lot of nice
+
+524
+00:35:18,120 --> 00:35:19,302
+tools we'll be using
+
+525
+00:35:21,604 --> 00:35:28,010
+image there was some image here if we will try to do some nfts in the future like qr
+
+526
+00:35:28,050 --> 00:35:28,611
+code
+
+527
+00:35:29,912 --> 00:35:35,476
+very interesting interesting blocks we have here instead of coding because in detail we will
+
+528
+00:35:35,516 --> 00:35:40,917
+also have to code but this is very nice so I stop here I
+
+529
+00:35:42,077 --> 00:35:48,619
+give you a small glimpse on the homework so we have some deadline let's check how many people
+
+530
+00:35:48,699 --> 00:35:49,579
+are working on it
+
+531
+00:35:52,159 --> 00:35:56,740
+I don't see any questions and answers other than the videos here and
+
+532
+00:36:03,658 --> 00:36:09,570
+okay i have still one one student but you have nine days of your time i will upload the version
+
+533
+00:36:09,590 --> 00:36:13,398
+two of the slides now because i changed slightly
+
+534
+00:36:14,400 --> 00:36:19,210
+some of the slides i just removed some of the topics for the future so that's it i stop here
+
+535
+00:36:19,250 --> 00:36:21,494
+good luck and see you at some point
