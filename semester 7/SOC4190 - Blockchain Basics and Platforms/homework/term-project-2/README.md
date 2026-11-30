@@ -21,6 +21,21 @@ and Lecture 14 *Security* for anything that pays ETH out (check → write → pa
 > **Never** show a Secret Recovery Phrase or private key — not in the sheet, not on the shared screen, not to a
 > teammate, not to an AI tool. Each member presses their own buttons in their own MetaMask.
 
+## What the lecture adds
+
+The week-12 video *dApps and DeFi (Part 2)* ([summary](../../lectures/summaries/vod/week12%20-%20dApps%20and%20DeFi%20(Part%202).md))
+was recorded before this handout, so it says nothing about teams, the ZIP or grading. It does:
+
+- **Works the six questions for all three starters** (ClassVote, ClassFund, ClassTicket): model answers. "The last row is the most
+  important one" (Q6, what the chain can't prove), and "what I will check… these questions".
+- **Names each starter's weak spot**: one student with three addresses votes three times; the organiser can collect and vanish;
+  ClassTicket has no `collect`, so the money is stuck forever. Refunds: check, write zero, then pay.
+- **A refused transaction still costs gas** (useful for "show me one transaction").
+- **If your website dies, the contract still works from Remix or Etherscan.** That's his answer to "who can switch it off?".
+- **A quiz on this material** is announced, including questions about the three contracts. That isn't in the handout.
+- ⚠️ He mentions "maybe the exam on this day"; the handout says the project replaces the final. Trust the handout.
+- ⚠️ His Remix gas numbers (ClassVote deploy 471,527, a vote 66,448) are far below the handout's Sepolia estimates. Budget test ETH by the handout.
+
 ## Team first: the poll closes Sun 12-06
 
 Teams are formed in the [Term Project II team poll](https://eclass.inha.ac.kr/mod/choice/view.php?id=73942)
