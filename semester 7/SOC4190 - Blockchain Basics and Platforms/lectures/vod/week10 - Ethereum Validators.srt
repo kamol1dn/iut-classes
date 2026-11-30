@@ -1,0 +1,3803 @@
+1
+00:00:01,060 --> 00:00:02,321
+So today we'll be
+
+2
+00:00:03,162 --> 00:00:04,182
+speaking about, I
+
+3
+00:00:05,964 --> 00:00:07,825
+don't know even what is it about.
+
+4
+00:00:08,546 --> 00:00:13,830
+Okay, it's about transactions and three big questions we're going to answer today.
+
+5
+00:00:15,617 --> 00:00:16,678
+And about this
+
+6
+00:00:18,359 --> 00:00:19,580
+image today,
+
+7
+00:00:20,861 --> 00:00:22,722
+I had five pairs
+
+8
+00:00:23,863 --> 00:00:24,523
+of lectures
+
+9
+00:00:25,304 --> 00:00:26,265
+and then I just left
+
+10
+00:00:27,325 --> 00:00:28,426
+the lectures. I see that
+
+11
+00:00:29,387 --> 00:00:30,948
+we have a very big dip in the
+
+12
+00:00:32,149 --> 00:00:35,731
+market today. Ethereum and Bitcoin is going crazy.
+
+13
+00:00:38,053 --> 00:00:41,255
+Price dropped quite drastically very recently.
+
+14
+00:00:42,919 --> 00:00:45,381
+just five pairs I see the big big change
+
+15
+00:00:47,342 --> 00:00:50,904
+stock market is doing great strangely enough Dow Jones
+
+16
+00:00:52,285 --> 00:00:58,129
+S&P are doing great instead there is something wrong with the blockchain but this area is volatile
+
+17
+00:00:58,149 --> 00:01:02,652
+so the only thing that you have to learn from this course is that these things are volatile
+
+18
+00:01:02,712 --> 00:01:03,692
+okay volatile means
+
+19
+00:01:05,454 --> 00:01:07,095
+it changes quite drastically.
+
+20
+00:01:07,295 --> 00:01:09,416
+Just because of one news, it can go crazy.
+
+21
+00:01:09,456 --> 00:01:11,077
+I haven't checked what happened with them
+
+22
+00:01:11,877 --> 00:01:14,939
+and there should be some reason behind this, but we'll check after this.
+
+23
+00:01:14,979 --> 00:01:15,179
+So
+
+24
+00:01:16,660 --> 00:01:19,402
+one transaction, three questions.
+
+25
+00:01:19,442 --> 00:01:19,642
+So
+
+26
+00:01:21,483 --> 00:01:23,804
+in the demo, we had some questions.
+
+27
+00:01:27,606 --> 00:01:29,367
+In the Remix demo,
+
+28
+00:01:30,168 --> 00:01:31,569
+when we pressed the
+
+29
+00:01:32,409 --> 00:01:33,370
+transact button,
+
+30
+00:01:35,492 --> 00:01:37,913
+it was stored just once you saw this
+
+31
+00:01:38,974 --> 00:01:43,076
+and the 42 number was stored
+
+32
+00:01:43,817 --> 00:01:44,217
+somewhere
+
+33
+00:01:44,957 --> 00:01:48,099
+so on our browser we run the code and wrote the block
+
+34
+00:01:48,900 --> 00:01:55,584
+and nobody else was asked when we did it on the remix but on the real ethereum nothing is
+
+35
+00:01:56,584 --> 00:01:57,765
+that is private
+
+36
+00:01:58,871 --> 00:02:04,439
+So your transaction goes to the thousands of computers owned by some strangers in the network.
+
+37
+00:02:06,141 --> 00:02:10,127
+Somebody must run your code, somebody must write it into the block
+
+38
+00:02:11,309 --> 00:02:11,849
+and somebody
+
+39
+00:02:13,153 --> 00:02:18,075
+long ago wrote the rules, all of them to follow.
+
+40
+00:02:18,155 --> 00:02:22,657
+Who are these people? We'll be answering these three questions today in this lecture.
+
+41
+00:02:23,658 --> 00:02:26,759
+We'll see what is the store when you send
+
+42
+00:02:28,080 --> 00:02:29,180
+to the real Ethereum,
+
+43
+00:02:30,181 --> 00:02:34,763
+what happens with your store function that you are already doing in your projects.
+
+44
+00:02:35,663 --> 00:02:37,704
+Let's look at the projects.
+
+45
+00:02:40,109 --> 00:02:42,910
+okay oh my god yeah 15 of you already
+
+46
+00:02:43,610 --> 00:02:48,132
+submitted that's really nice um
+
+47
+00:02:49,672 --> 00:02:50,112
+and
+
+48
+00:02:54,133 --> 00:02:55,054
+let me check the
+
+49
+00:02:56,034 --> 00:02:57,434
+forum if you have any questions
+
+50
+00:03:02,136 --> 00:03:02,956
+okay there are some
+
+51
+00:03:03,996 --> 00:03:05,577
+some questions that are private
+
+52
+00:03:13,292 --> 00:03:13,572
+okay
+
+53
+00:03:15,353 --> 00:03:18,375
+there isn't much so someone sent me an email
+
+54
+00:03:20,216 --> 00:03:24,579
+email is by the name is quite slow stuff so
+
+55
+00:03:25,719 --> 00:03:30,362
+try to write me on questions and answers section or send me a message on e-classes is much
+
+56
+00:03:30,742 --> 00:03:35,205
+faster okay to respond email is not easy to reply fast so
+
+57
+00:03:36,898 --> 00:03:39,060
+We'll be answering three questions today.
+
+58
+00:03:39,180 --> 00:03:42,484
+We will answer the question, who runs the code?
+
+59
+00:03:43,064 --> 00:03:46,068
+We know that it runs somewhere, but we have to go into details now.
+
+60
+00:03:46,588 --> 00:03:48,310
+The machine inside every node.
+
+61
+00:03:49,011 --> 00:03:53,135
+Who writes the block? Who decides the block compared to the Bitcoin?
+
+62
+00:03:53,155 --> 00:03:54,557
+This is different here.
+
+63
+00:03:55,257 --> 00:03:56,799
+And why should we trust them?
+
+64
+00:03:58,773 --> 00:04:00,073
+And who changed the rules?
+
+65
+00:04:00,693 --> 00:04:04,314
+So in the network where they don't have a boss, who changed the rules?
+
+66
+00:04:04,354 --> 00:04:06,674
+Because we saw that there are some rules changing in Ethereum.
+
+67
+00:04:08,175 --> 00:04:13,336
+And we follow one transaction from the moment it leaves your wallet until it can never be undone
+
+68
+00:04:13,996 --> 00:04:16,696
+because of course in the blockchain you cannot undo things.
+
+69
+00:04:18,197 --> 00:04:19,657
+One transaction, three questions.
+
+70
+00:04:19,737 --> 00:04:22,377
+Now we'll see what happens after you press the button
+
+71
+00:04:23,317 --> 00:04:25,138
+to store the 42. What happens?
+
+72
+00:04:29,509 --> 00:04:36,072
+We used four words in the previous lectures, but it was not time to get them introduced because
+
+73
+00:04:36,932 --> 00:04:39,113
+I didn't want to bore you with
+
+74
+00:04:41,054 --> 00:04:44,576
+actual theoretical stuff and actually start doing something.
+
+75
+00:04:45,096 --> 00:04:45,476
+Sometimes
+
+76
+00:04:46,516 --> 00:04:48,757
+learning by doing is also very nice.
+
+77
+00:04:49,438 --> 00:04:51,198
+We mentioned something about validator.
+
+78
+00:04:51,959 --> 00:04:57,962
+When we started the gas lecture, I told you that The tip we pay, it goes to the validator.
+
+79
+00:04:58,022 --> 00:04:59,063
+And then we saw the
+
+80
+00:05:00,845 --> 00:05:01,325
+Ethereum,
+
+81
+00:05:02,366 --> 00:05:05,569
+where it went to whoever holds the stake.
+
+82
+00:05:06,590 --> 00:05:09,132
+And the fee rules, that was called
+
+83
+00:05:11,254 --> 00:05:12,055
+EEIP 1559.
+
+84
+00:05:14,056 --> 00:05:20,502
+Today, I will try to explain all the words and give more details about them.
+
+85
+00:05:25,410 --> 00:05:25,610
+so
+
+86
+00:05:26,451 --> 00:05:27,432
+what's a
+
+87
+00:05:28,432 --> 00:05:29,053
+validator?
+
+88
+00:05:30,094 --> 00:05:31,995
+the tip goes to the validator which is
+
+89
+00:05:32,736 --> 00:05:32,976
+just
+
+90
+00:05:33,777 --> 00:05:37,660
+the one who writes the block we call the validator but we'll study this in the
+
+91
+00:05:38,424 --> 00:05:40,825
+Upcoming slides, we'll see what is a stake.
+
+92
+00:05:40,845 --> 00:05:45,788
+Stake is just the money that you lock in as a deposit as a miner in the Ethereum.
+
+93
+00:05:46,008 --> 00:05:47,249
+EIAP is the
+
+94
+00:05:48,189 --> 00:05:50,490
+numbered proposal to change the rules.
+
+95
+00:05:50,610 --> 00:05:55,813
+We have a lot of proposals like this and then all these proposals together become an upgrade.
+
+96
+00:05:56,333 --> 00:05:57,654
+We'll be looking at this today.
+
+97
+00:05:58,655 --> 00:06:00,696
+Four words each with the home today.
+
+98
+00:06:01,678 --> 00:06:06,842
+And now we'll see transactions reaching the thousands of computers and who runs it?
+
+99
+00:06:07,503 --> 00:06:08,403
+Who runs your code?
+
+100
+00:06:09,404 --> 00:06:10,605
+Answer is everybody.
+
+101
+00:06:11,446 --> 00:06:13,347
+Everybody runs your code when you send it.
+
+102
+00:06:15,809 --> 00:06:16,010
+So
+
+103
+00:06:17,070 --> 00:06:18,772
+every full node, because
+
+104
+00:06:19,933 --> 00:06:23,696
+the nodes can also be not full, but for now this is enough.
+
+105
+00:06:24,697 --> 00:06:28,760
+Every full node receives your transaction and run it itself.
+
+106
+00:06:30,100 --> 00:06:32,904
+Nobody trusts anybody. Okay.
+
+107
+00:06:34,165 --> 00:06:37,009
+Else's answer. So everyone has to test themselves.
+
+108
+00:06:37,349 --> 00:06:42,415
+If your neighbor, if your friend says, I trust that this was a valid transaction, you never
+
+109
+00:06:42,495 --> 00:06:43,817
+trust them. You just
+
+110
+00:06:44,698 --> 00:06:45,859
+validate it by yourself.
+
+111
+00:06:45,960 --> 00:06:46,220
+Okay.
+
+112
+00:06:47,314 --> 00:06:48,576
+run the code on your computer
+
+113
+00:06:49,297 --> 00:06:51,280
+each node computes the result like
+
+114
+00:06:52,061 --> 00:06:56,667
+a plus b 1 plus 1 is equal to everyone tries this code
+
+115
+00:06:57,408 --> 00:06:59,531
+and checks that it matches or not
+
+116
+00:07:00,312 --> 00:07:03,216
+so when you say store 42 in one transaction
+
+117
+00:07:04,017 --> 00:07:06,699
+This node in Tashkent will run it.
+
+118
+00:07:07,039 --> 00:07:08,780
+This node in Berlin will run it.
+
+119
+00:07:08,920 --> 00:07:14,104
+This node in Sao Paulo and Seoul and Toronto, they all will run it and they will get of course
+
+120
+00:07:14,484 --> 00:07:16,125
+42 because the code is the same.
+
+121
+00:07:17,666 --> 00:07:19,727
+And then they all compare.
+
+122
+00:07:19,928 --> 00:07:23,650
+So all these things, guys, they don't happen like manually today.
+
+123
+00:07:23,670 --> 00:07:24,711
+They have a software,
+
+124
+00:07:25,731 --> 00:07:27,953
+they run it in background and it works, okay?
+
+125
+00:07:28,593 --> 00:07:34,374
+These programs try to run it at the same time and they compare it and they all agree
+
+126
+00:07:35,495 --> 00:07:37,615
+and then the new state will be stored.
+
+127
+00:07:37,655 --> 00:07:38,815
+When you do this function
+
+128
+00:07:39,976 --> 00:07:40,616
+in the previous
+
+129
+00:07:43,316 --> 00:07:47,617
+example, when we actually did this, this went to the main net.
+
+130
+00:07:47,657 --> 00:07:48,497
+Main net actually,
+
+131
+00:07:50,258 --> 00:07:51,158
+was it a test net?
+
+132
+00:07:52,448 --> 00:07:57,511
+It was a test net, but still the real nodes actually verified this.
+
+133
+00:07:58,551 --> 00:08:05,094
+This is where it runs. Every node runs every transaction and then they all match the same answer.
+
+134
+00:08:05,154 --> 00:08:07,996
+We'll see now their computers are different, but
+
+135
+00:08:08,996 --> 00:08:10,677
+these guys have a different computer.
+
+136
+00:08:10,697 --> 00:08:13,298
+Some of them has a Mac, some of them has a Windows.
+
+137
+00:08:13,659 --> 00:08:15,099
+How is possible to
+
+138
+00:08:18,361 --> 00:08:20,142
+get the same result on each computer?
+
+139
+00:08:20,890 --> 00:08:25,051
+Of course, you could say there is a compiler that will provide the same result, but not only
+
+140
+00:08:25,091 --> 00:08:28,491
+compiler, we have also virtual machine and we call it EVM.
+
+141
+00:08:29,912 --> 00:08:31,892
+It's some kind of imaginary computer.
+
+142
+00:08:31,932 --> 00:08:33,612
+You can think of the imaginary computer
+
+143
+00:08:35,873 --> 00:08:37,673
+that is described exactly on the paper.
+
+144
+00:08:39,193 --> 00:08:39,973
+Every node,
+
+145
+00:08:40,913 --> 00:08:45,174
+sorry, exactly on paper, on the paper of Ethereum.
+
+146
+00:08:45,314 --> 00:08:47,374
+Every node builds the same
+
+147
+00:08:48,375 --> 00:08:48,515
+one
+
+148
+00:08:49,355 --> 00:08:50,375
+in software
+
+149
+00:08:51,690 --> 00:08:58,233
+A virtual machine is a computer made of software that runs inside the real one.
+
+150
+00:08:58,293 --> 00:09:04,676
+So I hope you know what is GVM, the Java Virtual Machine, where you write the program in Java
+
+151
+00:09:04,716 --> 00:09:10,299
+language. And this code works everywhere, everywhere in every computer, even in the Mac, even
+
+152
+00:09:10,339 --> 00:09:11,860
+in the Linux, even in Windows.
+
+153
+00:09:12,300 --> 00:09:17,124
+because what do we do we install the virtual machine on our computers okay in the linux in
+
+154
+00:09:17,144 --> 00:09:21,767
+the mac you have to install the virtual machine if you already installed the java virtual machine
+
+155
+00:09:22,187 --> 00:09:28,011
+every code goes into this machine and then this machine can run this code the same idea in
+
+156
+00:09:28,071 --> 00:09:31,694
+the ethereum even if you don't know what is java virtual machine just
+
+157
+00:09:33,295 --> 00:09:34,296
+remember there is a
+
+158
+00:09:35,136 --> 00:09:36,017
+some software
+
+159
+00:09:37,078 --> 00:09:42,925
+that uses virtualization of your computer there it runs a virtual machine and there is a software
+
+160
+00:09:42,965 --> 00:09:48,712
+inside since this virtual machine is installed in every machine they function as the same as
+
+161
+00:09:48,812 --> 00:09:50,354
+in all the others so
+
+162
+00:09:51,290 --> 00:09:56,952
+The players in Tashkent and the Seoul use different boards, but they run the same rules.
+
+163
+00:09:57,032 --> 00:09:59,453
+It's like a chessboard. In the chessboard,
+
+164
+00:10:01,493 --> 00:10:05,334
+there is a chessboard made in Italy, chessboard made in China.
+
+165
+00:10:05,735 --> 00:10:08,015
+All they are built in different countries, but they
+
+166
+00:10:08,976 --> 00:10:13,657
+use the same rules. The virtual machine with the software installed in it, when you have it
+
+167
+00:10:13,837 --> 00:10:14,277
+EVM,
+
+168
+00:10:15,157 --> 00:10:21,008
+it always runs the same. So give them the same position and same move, they reach the same
+
+169
+00:10:21,048 --> 00:10:22,669
+position, same new position.
+
+170
+00:10:22,709 --> 00:10:24,590
+So exactly like a chessboard.
+
+171
+00:10:24,610 --> 00:10:24,810
+So
+
+172
+00:10:25,811 --> 00:10:32,674
+if you have the EVM, the EVM can run on a laptop, on a server, on a cloud, on a small
+
+173
+00:10:32,714 --> 00:10:32,914
+box.
+
+174
+00:10:35,218 --> 00:10:39,440
+On top, we install EVM. Once you are inside EVM, inside virtual machine,
+
+175
+00:10:40,160 --> 00:10:43,662
+everything is same inside because the same software in this EVM.
+
+176
+00:10:44,082 --> 00:10:44,422
+EVM
+
+177
+00:10:46,243 --> 00:10:47,663
+environment doesn't change, okay?
+
+178
+00:10:47,743 --> 00:10:51,025
+It has the same stuff, but it runs on cloud differently.
+
+179
+00:10:51,065 --> 00:10:53,766
+It runs on small box. I mean, not differently.
+
+180
+00:10:54,286 --> 00:10:56,286
+The software you install is different, but
+
+181
+00:10:57,527 --> 00:11:02,208
+what is happening inside like the Ethereum machine is the same.
+
+182
+00:11:02,248 --> 00:11:06,669
+Because even if hardware differs, the imaginary computer inside is identical.
+
+183
+00:11:07,189 --> 00:11:08,449
+Why is it called imaginary computer?
+
+184
+00:11:08,469 --> 00:11:10,029
+Because it's a real computer inside.
+
+185
+00:11:10,089 --> 00:11:14,210
+I mean, virtual computer inside because it runs on top of the operating system.
+
+186
+00:11:14,470 --> 00:11:17,371
+If you studied operating system course, you should very well know this.
+
+187
+00:11:19,632 --> 00:11:21,472
+So it's identical byte by byte.
+
+188
+00:11:23,185 --> 00:11:24,826
+Different machine, one rule
+
+189
+00:11:25,567 --> 00:11:26,567
+because of the EVM.
+
+190
+00:11:27,748 --> 00:11:31,070
+Now we'll see what does the EVM actually do step by step.
+
+191
+00:11:31,110 --> 00:11:31,311
+So
+
+192
+00:11:33,052 --> 00:11:36,474
+we saw the opcodes in the Bitcoin class.
+
+193
+00:11:36,974 --> 00:11:40,297
+The opcode is the tiny instruction of the EVM again.
+
+194
+00:11:40,757 --> 00:11:44,580
+Operation code, it can be operation code of any machine.
+
+195
+00:11:44,620 --> 00:11:46,201
+It can be Linux. It can be of
+
+196
+00:11:47,161 --> 00:11:48,542
+EVM also. So
+
+197
+00:11:49,323 --> 00:11:50,564
+written as one byte.
+
+198
+00:11:51,284 --> 00:11:53,486
+Adding something is only one byte.
+
+199
+00:11:54,027 --> 00:11:56,289
+Multiplying something is only one byte.
+
+200
+00:11:56,669 --> 00:12:00,713
+Stopping something using this command is only one byte.
+
+201
+00:12:01,054 --> 00:12:03,596
+There are more than 100 of these commands
+
+202
+00:12:04,497 --> 00:12:05,758
+because whatever you
+
+203
+00:12:07,239 --> 00:12:07,880
+write in
+
+204
+00:12:08,581 --> 00:12:09,201
+Solidity,
+
+205
+00:12:09,902 --> 00:12:13,125
+it will be transferred to these commands, bytecode.
+
+206
+00:12:15,419 --> 00:12:19,563
+That is the contract bytecode is just a long list operation code.
+
+207
+00:12:19,583 --> 00:12:25,549
+So if you studied system programming course that I'm teaching from the previous year, there
+
+208
+00:12:25,729 --> 00:12:29,513
+you should know that there is a bytecode generated from your
+
+209
+00:12:30,755 --> 00:12:33,497
+actual human readable program.
+
+210
+00:12:34,367 --> 00:12:38,611
+There inside the bytecode, you have list of operation codes.
+
+211
+00:12:38,991 --> 00:12:42,094
+So add, multiply, stop, that are more closer
+
+212
+00:12:43,235 --> 00:12:44,516
+for the machine language.
+
+213
+00:12:44,756 --> 00:12:48,059
+Okay. So this is written and they look like this.
+
+214
+00:12:48,619 --> 00:12:54,304
+So when you say push two, that is actually, this is the operation code is being translated
+
+215
+00:12:54,424 --> 00:12:55,625
+into hexadecimal
+
+216
+00:12:56,446 --> 00:12:56,546
+and
+
+217
+00:12:57,266 --> 00:13:00,647
+Here, we are trying to add the value two to three.
+
+218
+00:13:00,707 --> 00:13:04,409
+Put the number on the pile, put the three number on the pile.
+
+219
+00:13:04,489 --> 00:13:08,710
+You burn a guest for doing that because it's a mathematical operation.
+
+220
+00:13:09,030 --> 00:13:12,611
+It's the CPU operations.
+
+221
+00:13:12,671 --> 00:13:17,773
+If you have to use CPU cycles to do this, so your computer has to work.
+
+222
+00:13:18,674 --> 00:13:23,797
+And when you add them, you take two numbers, put their sum back to the five.
+
+223
+00:13:23,857 --> 00:13:26,679
+So you get, again, you spend some gas, but
+
+224
+00:13:27,760 --> 00:13:31,102
+using the stack, like popping a value is not that expensive.
+
+225
+00:13:31,643 --> 00:13:34,985
+And that's why you use only two gas.
+
+226
+00:13:35,045 --> 00:13:36,186
+But stopping the program
+
+227
+00:13:36,926 --> 00:13:40,489
+doesn't ask your computer to do much of it.
+
+228
+00:13:40,509 --> 00:13:42,770
+So it just burns zero gas.
+
+229
+00:13:42,810 --> 00:13:43,471
+So everything,
+
+230
+00:13:44,828 --> 00:13:47,569
+uses some gas okay some gasoline or maybe some
+
+231
+00:13:51,611 --> 00:13:58,274
+gas in liters in in your car for instance so you burn some gas and which is equal to 11 so
+
+232
+00:13:58,294 --> 00:14:01,536
+this is a real seven byte program and in this program
+
+233
+00:14:03,396 --> 00:14:04,737
+We are burning
+
+234
+00:14:07,198 --> 00:14:07,298
+11
+
+235
+00:14:08,819 --> 00:14:11,460
+gas points for the Ethereum.
+
+236
+00:14:11,560 --> 00:14:13,561
+Every operation costs
+
+237
+00:14:14,562 --> 00:14:17,303
+gas. The contract is just a list of tiny steps.
+
+238
+00:14:18,403 --> 00:14:21,024
+Every step has a price in gas.
+
+239
+00:14:21,044 --> 00:14:25,625
+Whatever you write in Solidity will be translated into this which is closer to the machine
+
+240
+00:14:25,645 --> 00:14:29,405
+language. We don't see it but that's what's behind it.
+
+241
+00:14:29,465 --> 00:14:31,026
+That's where the numbers are coming from.
+
+242
+00:14:32,406 --> 00:14:38,367
+These gas points are coming from the actual operation bytes of operation codes that you
+
+243
+00:14:39,328 --> 00:14:41,108
+get translated after your program.
+
+244
+00:14:42,319 --> 00:14:44,520
+So what if you write this kind of program
+
+245
+00:14:45,240 --> 00:14:50,422
+and if the program is fine it will conclude and it will work, but since we said in the past
+
+246
+00:14:51,402 --> 00:14:53,543
+this language of solidity is Turing
+
+247
+00:14:54,723 --> 00:14:56,104
+Complete, Turing Complete
+
+248
+00:14:57,164 --> 00:14:58,544
+programs can include some
+
+249
+00:14:59,605 --> 00:15:01,645
+loops, so when you have loop what happens?
+
+250
+00:15:02,045 --> 00:15:08,207
+When you have loop some crazy guy can come in and then say let's have some fun and make it
+
+251
+00:15:08,287 --> 00:15:08,688
+infinite.
+
+252
+00:15:10,148 --> 00:15:15,249
+on purpose or sometimes by chance you have an infinite loop so when you have infinite loop
+
+253
+00:15:15,289 --> 00:15:16,349
+what what do you see here
+
+254
+00:15:17,109 --> 00:15:21,590
+something will keep using the three gas points
+
+255
+00:15:22,890 --> 00:15:26,371
+two times it will be six three times will be
+
+256
+00:15:27,731 --> 00:15:27,971
+nine
+
+257
+00:15:28,671 --> 00:15:33,912
+four times will be twelve infinite times you are burning infinite times of gas and we don't
+
+258
+00:15:33,932 --> 00:15:37,213
+want that since this code runs on somebody else's computer
+
+259
+00:15:38,462 --> 00:15:38,963
+somebody
+
+260
+00:15:39,804 --> 00:15:41,306
+else's meaning that on
+
+261
+00:15:42,387 --> 00:15:47,454
+thousands of computers we don't want to freeze thousands of computers okay if there is a loop
+
+262
+00:15:48,335 --> 00:15:50,097
+what happens if program doesn't stop
+
+263
+00:15:51,295 --> 00:15:51,435
+The
+
+264
+00:15:52,575 --> 00:15:58,557
+Ethereum virtual machine undoes every change when your program never stops
+
+265
+00:15:59,197 --> 00:16:00,277
+transactions made
+
+266
+00:16:01,217 --> 00:16:07,559
+as if it never ran. So first of all, what we have to do, we have to recover from the issue
+
+267
+00:16:07,579 --> 00:16:09,119
+because it's never stopping.
+
+268
+00:16:09,479 --> 00:16:14,460
+We have to stop somehow and undo what they did because the program should not complete because
+
+269
+00:16:14,480 --> 00:16:15,861
+there is a problem with the program.
+
+270
+00:16:16,961 --> 00:16:21,302
+only the fee stays paid this is really nice because if someone
+
+271
+00:16:22,742 --> 00:16:23,422
+tried to
+
+272
+00:16:24,703 --> 00:16:25,343
+try to
+
+273
+00:16:28,123 --> 00:16:28,883
+break the system
+
+274
+00:16:29,824 --> 00:16:36,725
+since the nodes all the nodes are running your code for you in the blockchain all the nodes
+
+275
+00:16:36,785 --> 00:16:37,605
+all the miners
+
+276
+00:16:38,385 --> 00:16:39,886
+validators running your code
+
+277
+00:16:40,846 --> 00:16:45,927
+they did some work we have to pay them so the fee stays but your transaction will be reverted
+
+278
+00:16:46,979 --> 00:16:49,202
+There is a meter, like an alarm clock.
+
+279
+00:16:50,363 --> 00:16:52,325
+You met the gas price of your work.
+
+280
+00:16:53,226 --> 00:16:55,589
+Inside the EVM, it has a second job.
+
+281
+00:16:56,250 --> 00:16:56,831
+It's a clock
+
+282
+00:16:57,611 --> 00:17:00,154
+that stops a program that would never end.
+
+283
+00:17:00,715 --> 00:17:01,796
+So after,
+
+284
+00:17:02,938 --> 00:17:04,019
+not only he has a
+
+285
+00:17:06,967 --> 00:17:07,787
+gas meter but
+
+286
+00:17:08,588 --> 00:17:12,409
+in the gas meter it checks for the each step spending a gas
+
+287
+00:17:13,150 --> 00:17:19,112
+and when the gas limit runs out the evm stops and undoes everything okay if you don't have
+
+288
+00:17:19,172 --> 00:17:25,915
+it your program can loop forever and every known node in the network of ethereum would run
+
+289
+00:17:25,975 --> 00:17:30,157
+it forever which is really we don't want that and the whole network would freeze and that's
+
+290
+00:17:30,197 --> 00:17:32,998
+what that's what we don't want so this actually happened
+
+291
+00:17:34,238 --> 00:17:40,980
+uh i think here yes it used in this block you can have a look it used 49 000 gas
+
+292
+00:17:41,040 --> 00:17:41,380
+points
+
+293
+00:17:42,460 --> 00:17:44,441
+and uh it was undone
+
+294
+00:17:45,281 --> 00:17:49,122
+and he had to pay this much of ethereum how much is it what
+
+295
+00:17:50,182 --> 00:17:50,722
+let's check
+
+296
+00:18:03,072 --> 00:18:05,994
+I think today's price is not that high, I guess.
+
+297
+00:18:07,555 --> 00:18:10,397
+Yeah, it was 11 cents. So
+
+298
+00:18:12,079 --> 00:18:18,343
+11 cents is lost for your fee because your code has an infinite loop inside, maybe.
+
+299
+00:18:19,424 --> 00:18:19,624
+And
+
+300
+00:18:20,365 --> 00:18:25,249
+if it is, your task will be undone and still you
+
+301
+00:18:26,189 --> 00:18:28,791
+have to pay the fee. So gas stops every problem.
+
+302
+00:18:29,992 --> 00:18:30,993
+Failure is undone.
+
+303
+00:18:32,275 --> 00:18:33,917
+but the work is paid, okay?
+
+304
+00:18:36,559 --> 00:18:40,263
+So when the code succeeds, where does the 40 leave afterwards?
+
+305
+00:18:40,303 --> 00:18:41,424
+So when we
+
+306
+00:18:42,145 --> 00:18:42,645
+do the
+
+307
+00:18:43,686 --> 00:18:50,573
+save 42, and if it doesn't cause any trouble, where this value will be saved?
+
+308
+00:18:51,413 --> 00:18:53,615
+So actually it's saved
+
+309
+00:18:54,576 --> 00:18:55,257
+in two places.
+
+310
+00:18:55,958 --> 00:18:56,178
+So,
+
+311
+00:19:01,536 --> 00:19:03,096
+when when you have a
+
+312
+00:19:03,937 --> 00:19:04,397
+contract
+
+313
+00:19:05,937 --> 00:19:11,518
+contract that you are writing also in your homeworks in your project the contract's own data
+
+314
+00:19:12,279 --> 00:19:13,379
+is called the storage
+
+315
+00:19:14,199 --> 00:19:20,380
+so it's kept state by every node forever this is very important when we know whenever in in
+
+316
+00:19:20,480 --> 00:19:23,521
+our demo when we store the the value 42
+
+317
+00:19:24,361 --> 00:19:26,682
+it lives forever in every computer
+
+318
+00:19:27,742 --> 00:19:27,902
+so
+
+319
+00:19:28,942 --> 00:19:30,943
+and then why is very expensive
+
+320
+00:19:34,226 --> 00:19:37,327
+storing a value compared to the simple operations.
+
+321
+00:19:37,367 --> 00:19:41,988
+For instance, if you wanna add one plus two, it is much cheaper than
+
+322
+00:19:42,748 --> 00:19:45,389
+saving the result. That's the difference.
+
+323
+00:19:45,409 --> 00:19:47,469
+So why is different? Because
+
+324
+00:19:48,690 --> 00:19:48,990
+when
+
+325
+00:19:51,751 --> 00:19:52,411
+you are using
+
+326
+00:19:53,191 --> 00:19:55,232
+the memory just to do some operation,
+
+327
+00:19:56,352 --> 00:19:58,993
+it is used while the code runs, okay?
+
+328
+00:19:59,013 --> 00:20:00,053
+It's like a scrap paper.
+
+329
+00:20:01,329 --> 00:20:03,951
+and when transaction is concluded
+
+330
+00:20:05,572 --> 00:20:05,973
+your
+
+331
+00:20:06,833 --> 00:20:13,619
+this data will be lost from the memory because you just did the temporary computation one
+
+332
+00:20:14,039 --> 00:20:18,963
+plus one okay just operation in the in the memory and this
+
+333
+00:20:19,893 --> 00:20:22,314
+is one kilobyte costs about
+
+334
+00:20:23,074 --> 00:20:26,755
+107 gas points. What about the book,
+
+335
+00:20:27,496 --> 00:20:32,297
+the storage? When you use storage, when you try to store something in the blockchain,
+
+336
+00:20:33,397 --> 00:20:36,338
+it's the contract's own page in the state.
+
+337
+00:20:36,498 --> 00:20:39,279
+So there is a state of the blockchain
+
+338
+00:20:40,060 --> 00:20:40,980
+and it
+
+339
+00:20:41,780 --> 00:20:47,182
+stores the data of your contract in this state and then it's kept forever.
+
+340
+00:20:48,514 --> 00:20:51,497
+by every node, since every node is saving your data,
+
+341
+00:20:52,758 --> 00:20:54,900
+it costs, okay? It costs
+
+342
+00:20:56,562 --> 00:20:57,623
+for one new number,
+
+343
+00:20:58,704 --> 00:21:00,585
+22,106 guess points, okay?
+
+344
+00:21:00,625 --> 00:21:02,948
+You see, look at the difference.
+
+345
+00:21:03,068 --> 00:21:07,552
+It is how many times? 2,000 times more than just adding the two numbers, okay?
+
+346
+00:21:08,272 --> 00:21:08,473
+So
+
+347
+00:21:11,796 --> 00:21:13,878
+thinking, like doing operation,
+
+348
+00:21:15,301 --> 00:21:19,304
+is much cheaper than remembering it forever, okay?
+
+349
+00:21:19,864 --> 00:21:22,346
+Which is expensive because every node must remember it
+
+350
+00:21:24,187 --> 00:21:26,408
+and they have to store it in the memory, okay?
+
+351
+00:21:28,370 --> 00:21:33,213
+So now, when we do this transaction, we are saying that, let
+
+352
+00:21:35,374 --> 00:21:36,875
+me check.
+
+353
+00:21:38,396 --> 00:21:40,278
+So when we do all this,
+
+354
+00:21:42,219 --> 00:21:43,400
+the computers have to,
+
+355
+00:21:44,610 --> 00:21:47,956
+have to put it in the block, all these transactions after they all run it.
+
+356
+00:21:47,996 --> 00:21:48,797
+So who will
+
+357
+00:21:49,579 --> 00:21:51,382
+be in charge of writing into the block?
+
+358
+00:21:52,284 --> 00:21:52,464
+So
+
+359
+00:21:53,927 --> 00:21:54,508
+every node,
+
+360
+00:21:55,919 --> 00:21:57,861
+already run your code, okay?
+
+361
+00:21:58,721 --> 00:21:59,582
+So now what?
+
+362
+00:22:00,463 --> 00:22:06,767
+Thousands of nodes hold the same result, just like 42, as we saw earlier, but the block
+
+363
+00:22:07,248 --> 00:22:10,991
+needs one author. Not everyone can write the block, okay?
+
+364
+00:22:11,391 --> 00:22:14,053
+They run it, but not everyone will create.
+
+365
+00:22:14,794 --> 00:22:18,616
+Someone must choose which waiting transaction will go in,
+
+366
+00:22:19,757 --> 00:22:20,358
+in which order.
+
+367
+00:22:21,383 --> 00:22:24,864
+If everybody wrote their own block, there would be thousands of chain.
+
+368
+00:22:24,904 --> 00:22:26,365
+We cannot do this. We cannot
+
+369
+00:22:27,145 --> 00:22:29,686
+let everyone write own blocks.
+
+370
+00:22:33,407 --> 00:22:34,007
+In Remix,
+
+371
+00:22:35,207 --> 00:22:37,428
+our browser wrote block two.
+
+372
+00:22:38,348 --> 00:22:38,969
+On Ethereum,
+
+373
+00:22:40,129 --> 00:22:43,770
+who decides? On a browser, it's a testing environment.
+
+374
+00:22:44,250 --> 00:22:45,331
+It was easy.
+
+375
+00:22:46,031 --> 00:22:48,972
+You decided, but in a real Ethereum, who decides?
+
+376
+00:22:50,115 --> 00:22:53,556
+So we will answer this by the second question.
+
+377
+00:22:54,276 --> 00:22:56,377
+Thousands of nodes, one block at a time.
+
+378
+00:22:56,737 --> 00:22:58,577
+Who decides? Who chooses the
+
+379
+00:22:59,357 --> 00:22:59,617
+author?
+
+380
+00:23:00,918 --> 00:23:01,558
+First answer
+
+381
+00:23:02,358 --> 00:23:06,079
+is a race like a Bitcoin. Actually, it was a race, okay?
+
+382
+00:23:06,519 --> 00:23:10,720
+From 2015 to 2022, Ethereum was actually mined.
+
+383
+00:23:12,301 --> 00:23:15,361
+Ethereum began the same idea like a Bitcoin.
+
+384
+00:23:16,062 --> 00:23:17,562
+So it started with the same idea.
+
+385
+00:23:18,153 --> 00:23:22,534
+Same algorithm, we are coming back to this word again, proof of work,
+
+386
+00:23:23,334 --> 00:23:29,895
+P-O-V. Miners race to find the lucky
+
+387
+00:23:29,935 --> 00:23:33,956
+hash. This was the idea. The winner
+
+388
+00:23:34,656 --> 00:23:37,637
+wrote the block. The winner wrote the block.
+
+389
+00:23:38,297 --> 00:23:42,617
+Its blocks came about every 15 seconds.
+
+390
+00:23:42,678 --> 00:23:44,718
+This was the idea in the past.
+
+391
+00:23:45,627 --> 00:23:46,127
+in the past
+
+392
+00:23:46,967 --> 00:23:48,048
+since it was the
+
+393
+00:23:49,068 --> 00:23:49,488
+mining
+
+394
+00:23:50,988 --> 00:23:54,889
+shortest one took like one second and longest
+
+395
+00:23:55,969 --> 00:24:02,591
+mining got took 175 seconds and nobody knew who will be the next
+
+396
+00:24:03,271 --> 00:24:09,192
+so this was very strange not strange i mean still is good in bitcoin but for the ethereum it
+
+397
+00:24:09,252 --> 00:24:10,552
+was really bad because
+
+398
+00:24:13,532 --> 00:24:18,780
+It was like a lottery and nobody was sure when the block will appear.
+
+399
+00:24:19,221 --> 00:24:23,527
+This was quite undeterministic for the case of Ethereum.
+
+400
+00:24:23,547 --> 00:24:24,449
+They didn't want this.
+
+401
+00:24:28,023 --> 00:24:30,005
+And what happened? So there was a race.
+
+402
+00:24:30,285 --> 00:24:33,907
+So there was a race. Whoever was fast with their machines,
+
+403
+00:24:37,350 --> 00:24:38,791
+they would win. And then
+
+404
+00:24:40,152 --> 00:24:44,635
+we'll be looking at why actually the Ethereum stopped racing.
+
+405
+00:24:44,815 --> 00:24:51,580
+So actually Ethereum stopped doing this race because in the proof of work algorithm, the cheating
+
+406
+00:24:51,640 --> 00:24:54,522
+is expensive because writing is expensive.
+
+407
+00:24:55,368 --> 00:24:57,490
+You must burn electricity to win.
+
+408
+00:24:59,032 --> 00:25:02,475
+The cost paid every day by honest miners too.
+
+409
+00:25:02,496 --> 00:25:05,999
+This is a very important sentence, by honest miners too.
+
+410
+00:25:06,380 --> 00:25:07,000
+I will explain
+
+411
+00:25:08,342 --> 00:25:11,104
+why we are making the cheating
+
+412
+00:25:11,845 --> 00:25:13,407
+expensive, which is very important.
+
+413
+00:25:13,427 --> 00:25:17,251
+We have to do it. We have to make the cheating expensive in Bitcoin.
+
+414
+00:25:19,151 --> 00:25:25,668
+but we should not make it cheaply expensive for everyone else because of a one cheater.
+
+415
+00:25:25,748 --> 00:25:28,013
+Why we have to do this? Why can't we have
+
+416
+00:25:30,593 --> 00:25:35,314
+for the cheater to pay a lot of money, but for the people who are doing good work, why they
+
+417
+00:25:35,354 --> 00:25:39,415
+have to suffer? That is the whole philosophy of the Ethereum.
+
+418
+00:25:39,475 --> 00:25:44,197
+Ethereum really didn't like this idea of the Bitcoin.
+
+419
+00:25:44,697 --> 00:25:47,537
+Vitalik Buterin, if you see some of the conference
+
+420
+00:25:48,778 --> 00:25:52,239
+presentations, you see that he was really
+
+421
+00:25:52,939 --> 00:25:56,340
+angry on the waste of electricity by the Bitcoin,
+
+422
+00:25:57,837 --> 00:26:03,144
+Ethereum didn't like the use of electricity because millions of machines
+
+423
+00:26:03,965 --> 00:26:08,511
+started to guess the hashes like you are doing in your homework and also in your project.
+
+424
+00:26:08,872 --> 00:26:11,355
+They started to guess the hashes and all day
+
+425
+00:26:12,476 --> 00:26:14,980
+all but one guess was wasted.
+
+426
+00:26:16,044 --> 00:26:16,244
+So
+
+427
+00:26:16,965 --> 00:26:23,210
+they got only one solution from all this work on your computer, and then the rest was thrown
+
+428
+00:26:23,270 --> 00:26:27,293
+away. The electricity is a waste, is a quite huge waste, okay?
+
+429
+00:26:28,334 --> 00:26:33,098
+And there was also an arms race where the faster machines win more.
+
+430
+00:26:33,698 --> 00:26:37,561
+So mining gathers in big farms, and also he didn't like that.
+
+431
+00:26:38,081 --> 00:26:41,764
+And then it was all about lottery, meaning that the block could come
+
+432
+00:26:42,745 --> 00:26:47,851
+after one second or after three minutes which is not good for the actual transactions that's
+
+433
+00:26:47,871 --> 00:26:49,653
+the that's why we have a very big
+
+434
+00:26:50,394 --> 00:26:55,800
+debate over the bitcoin and ethereum so on ethereum after the ethereum stopped mining they
+
+435
+00:26:55,860 --> 00:26:57,722
+actually stopped mining i will teach you
+
+436
+00:26:58,623 --> 00:27:02,667
+what they replaced it with its electricity use look at the numbers
+
+437
+00:27:03,368 --> 00:27:10,292
+fell by 99.9 percent okay that was the biggest upgrade
+
+438
+00:27:10,412 --> 00:27:11,833
+all on the ethereum and
+
+439
+00:27:13,033 --> 00:27:15,114
+uh that was the big hype okay
+
+440
+00:27:16,015 --> 00:27:21,598
+so the mining makes honesty expensive for everyone and we don't want that okay what if
+
+441
+00:27:22,298 --> 00:27:24,919
+only cheaters will pay what will be
+
+442
+00:27:26,140 --> 00:27:26,961
+why can't we have
+
+443
+00:27:27,781 --> 00:27:29,142
+algorithm that makes
+
+444
+00:27:30,262 --> 00:27:36,147
+only the cheaters to pay for cheating and the good workers will keep working for the cheap
+
+445
+00:27:36,207 --> 00:27:38,469
+price. So in the next slide, we'll be looking at this.
+
+446
+00:27:45,735 --> 00:27:47,177
+So we'll first
+
+447
+00:27:48,137 --> 00:27:51,080
+get to know the new word, which is called the stake.
+
+448
+00:27:52,161 --> 00:27:54,443
+That's a deposit for the good behavior.
+
+449
+00:27:56,492 --> 00:27:58,794
+uh the ethereum that you
+
+450
+00:27:59,694 --> 00:28:00,055
+lock
+
+451
+00:28:01,075 --> 00:28:03,317
+as a deposit it's very nice idea
+
+452
+00:28:04,177 --> 00:28:06,279
+it's called stake okay staking in
+
+453
+00:28:07,540 --> 00:28:07,840
+so
+
+454
+00:28:09,121 --> 00:28:10,022
+if you want to join
+
+455
+00:28:11,042 --> 00:28:11,483
+ethereum
+
+456
+00:28:13,444 --> 00:28:14,264
+and do the mining
+
+457
+00:28:17,206 --> 00:28:20,669
+in the new algorithm is called proof of state compared to the
+
+458
+00:28:22,970 --> 00:28:23,591
+proof of work
+
+459
+00:28:25,770 --> 00:28:27,371
+You have to now
+
+460
+00:28:29,532 --> 00:28:33,333
+come into the game with some stake.
+
+461
+00:28:35,274 --> 00:28:36,735
+You will bring your Ethereums
+
+462
+00:28:39,616 --> 00:28:40,317
+as a deposit.
+
+463
+00:28:41,477 --> 00:28:45,579
+You lock in the safe of the Ethereum blockchain.
+
+464
+00:28:47,520 --> 00:28:54,265
+and you earn the right to write and check okay that's the new idea it's a brilliant idea in
+
+465
+00:28:54,305 --> 00:28:55,166
+my opinion
+
+466
+00:28:56,267 --> 00:29:01,951
+over the over the proof of work so in the of course we don't have an exam but
+
+467
+00:29:04,613 --> 00:29:06,775
+okay where can i ask i can ask this in the
+
+468
+00:29:07,876 --> 00:29:12,879
+when you do present your final project In the final project, at least you have to know what
+
+469
+00:29:12,979 --> 00:29:16,460
+is the difference versus the proof of work and proof of stake.
+
+470
+00:29:16,900 --> 00:29:17,700
+In proof of stake,
+
+471
+00:29:19,341 --> 00:29:20,581
+if you don't follow the rules,
+
+472
+00:29:21,882 --> 00:29:25,643
+you are paid. You will pay your deposit, some portion of it.
+
+473
+00:29:26,683 --> 00:29:30,004
+Rules broken, part of the deposit is destroyed.
+
+474
+00:29:30,064 --> 00:29:30,945
+If you break the rules
+
+475
+00:29:32,125 --> 00:29:37,267
+in the Bitcoin, you lose the energy you spent, here you lose the money.
+
+476
+00:29:40,430 --> 00:29:46,194
+And writing by stake, putting your money is called the proof of stake algorithm, okay?
+
+477
+00:29:46,334 --> 00:29:48,836
+We briefly mentioned this in lecture eight.
+
+478
+00:29:49,396 --> 00:29:50,097
+So it's like
+
+479
+00:29:50,818 --> 00:29:55,361
+renting a flat. So when you are renting a flat, you have to put a deposit, okay?
+
+480
+00:29:57,242 --> 00:29:59,043
+In Uzbekistan, do we have this?
+
+481
+00:30:00,204 --> 00:30:01,085
+No, in Uzbekistan.
+
+482
+00:30:02,606 --> 00:30:03,126
+I've never
+
+483
+00:30:03,888 --> 00:30:09,415
+saw something like this but I used to live in France and in France it was really strange for
+
+484
+00:30:09,455 --> 00:30:12,980
+me just to rent a flat you had to pay the two months fee.
+
+485
+00:30:13,853 --> 00:30:14,273
+in a head
+
+486
+00:30:15,394 --> 00:30:15,755
+and
+
+487
+00:30:16,756 --> 00:30:19,218
+if you leave the flat clean and
+
+488
+00:30:20,859 --> 00:30:26,464
+they will give it back but if you break something like a furniture if you break the windows
+
+489
+00:30:26,884 --> 00:30:31,628
+you might you might lose the deposit okay it was really really strange so same same idea with
+
+490
+00:30:31,668 --> 00:30:33,350
+the ethereum in ethereum
+
+491
+00:30:34,587 --> 00:30:36,268
+you have to lock in
+
+492
+00:30:37,088 --> 00:30:43,770
+or stake in these verbs we use in the in the in the area in the blockchain
+
+493
+00:30:44,690 --> 00:30:47,751
+world you lock ethereums first
+
+494
+00:30:48,832 --> 00:30:51,693
+so you put your money 32 ethereums how much is it
+
+495
+00:30:52,633 --> 00:30:55,874
+32 ethereums in usd
+
+496
+00:30:56,874 --> 00:30:57,915
+is quite a lot actually
+
+497
+00:30:59,655 --> 00:31:00,015
+is uh 50
+
+498
+00:31:03,738 --> 00:31:06,460
+$8,000, almost like $60,000, okay?
+
+499
+00:31:06,481 --> 00:31:07,461
+Because Ethereum is
+
+500
+00:31:08,842 --> 00:31:12,085
+lost its sum of price, but that's the idea.
+
+501
+00:31:12,125 --> 00:31:15,628
+So you have to put $60,000.
+
+502
+00:31:17,109 --> 00:31:18,710
+You cannot use it, okay?
+
+503
+00:31:19,751 --> 00:31:21,572
+If you follow the rules,
+
+504
+00:31:22,453 --> 00:31:23,694
+you earn some Ethereum.
+
+505
+00:31:24,475 --> 00:31:25,676
+For what?
+
+506
+00:31:27,797 --> 00:31:30,259
+For doing the validation and
+
+507
+00:31:31,168 --> 00:31:32,389
+doing the actual mining.
+
+508
+00:31:32,430 --> 00:31:34,732
+You see, mining here is very different now.
+
+509
+00:31:35,153 --> 00:31:38,657
+Mining is about locking in 32 Ethereums.
+
+510
+00:31:40,039 --> 00:31:43,342
+If you cheat something, if you do something with cheating,
+
+511
+00:31:44,444 --> 00:31:45,785
+your part will be destroyed.
+
+512
+00:31:47,007 --> 00:31:47,808
+It's very dangerous.
+
+513
+00:31:50,071 --> 00:31:55,056
+honest work in this case now costs almost nothing so if you are just working
+
+514
+00:31:55,957 --> 00:32:01,642
+honestly not cheating your money will never be lost and you don't lose energy your computer
+
+515
+00:32:01,662 --> 00:32:03,124
+will just do a very basic
+
+516
+00:32:04,685 --> 00:32:11,111
+compilation and some checking which doesn't spend as much as the proof of work okay proof of
+
+517
+00:32:11,151 --> 00:32:13,334
+work is crazy it uses a lot of power
+
+518
+00:32:14,245 --> 00:32:16,246
+And here only the cheating is expensive.
+
+519
+00:32:16,266 --> 00:32:19,227
+This was a brilliant idea over the Bitcoin.
+
+520
+00:32:19,707 --> 00:32:21,068
+And today we have this.
+
+521
+00:32:21,948 --> 00:32:23,269
+And now we'll see that
+
+522
+00:32:24,069 --> 00:32:25,330
+only 32.
+
+523
+00:32:26,430 --> 00:32:29,711
+Is it enough? Or can you also stake in 64?
+
+524
+00:32:29,751 --> 00:32:35,374
+Can you stake in 100, not 100, 696 Ethereums?
+
+525
+00:32:35,414 --> 00:32:37,575
+Can you do it? And if you do it, what happens?
+
+526
+00:32:37,615 --> 00:32:38,595
+We'll study this now.
+
+527
+00:32:40,032 --> 00:32:44,394
+So deposit makes cheating expensive and only for cheaters.
+
+528
+00:32:44,914 --> 00:32:46,215
+That's the idea. Okay.
+
+529
+00:32:47,055 --> 00:32:50,377
+So when you deposit, who holds this money?
+
+530
+00:32:50,857 --> 00:32:51,658
+Where is your money
+
+531
+00:32:52,398 --> 00:32:53,999
+and what they do with this money?
+
+532
+00:32:54,339 --> 00:32:54,579
+Okay.
+
+533
+00:32:56,137 --> 00:32:59,258
+So for that, we need to understand another new word.
+
+534
+00:32:59,478 --> 00:33:02,139
+Again, in this course, you will see a lot of new words,
+
+535
+00:33:03,039 --> 00:33:04,539
+but these are the basis of
+
+536
+00:33:05,440 --> 00:33:06,360
+the blockchain.
+
+537
+00:33:07,300 --> 00:33:10,521
+And guys, maybe I haven't told you yet
+
+538
+00:33:12,062 --> 00:33:13,822
+why this course would be an important
+
+539
+00:33:14,602 --> 00:33:15,263
+case for you.
+
+540
+00:33:17,003 --> 00:33:17,963
+At the end of the
+
+541
+00:33:18,684 --> 00:33:22,825
+course, you will be doing a project where you will have to
+
+542
+00:33:24,345 --> 00:33:25,966
+uh you will have to
+
+543
+00:33:29,748 --> 00:33:34,970
+implement the idea of a blockchain not the ethereum not the bitcoin but the idea of a blockchain
+
+544
+00:33:35,270 --> 00:33:36,951
+in a different fields in uzbekistan
+
+545
+00:33:37,911 --> 00:33:41,893
+and i will ask you to apply the blockchain in the medical
+
+546
+00:33:42,633 --> 00:33:42,933
+field
+
+547
+00:33:43,714 --> 00:33:46,115
+i'll ask you to apply the it in the
+
+548
+00:33:49,409 --> 00:33:52,271
+uh sorry today i'm tired
+
+549
+00:33:53,251 --> 00:34:00,114
+in the field of delivery in the field of universities for the diploma so you will come up
+
+550
+00:34:00,194 --> 00:34:05,757
+with different ideas how to implement it in uzbekistan and these are real projects so today
+
+551
+00:34:05,817 --> 00:34:06,977
+the the it
+
+552
+00:34:07,778 --> 00:34:14,001
+field is growing so fast and actually these ideas you can implement and come up with a nice
+
+553
+00:34:14,701 --> 00:34:17,442
+startup idea some companies You can
+
+554
+00:34:18,723 --> 00:34:21,825
+do actual stuff. This area is really hot topic today
+
+555
+00:34:22,586 --> 00:34:25,087
+and you can implement them.
+
+556
+00:34:25,148 --> 00:34:28,430
+That's where we are going at the end.
+
+557
+00:34:28,990 --> 00:34:33,013
+That's why you have to understand how the blockchain works in the example of Bitcoin and Ethereum.
+
+558
+00:34:33,053 --> 00:34:34,354
+Later on, we'll see the other
+
+559
+00:34:35,294 --> 00:34:37,636
+examples. What is a validator?
+
+560
+00:34:37,656 --> 00:34:39,017
+Validator is the participant.
+
+561
+00:34:40,347 --> 00:34:43,049
+Who has locked 32 Ethereums?
+
+562
+00:34:43,549 --> 00:34:45,411
+This is fixed. It doesn't change like
+
+563
+00:34:48,553 --> 00:34:49,433
+halving of
+
+564
+00:34:50,194 --> 00:34:51,635
+the Bitcoin. You remember the halving?
+
+565
+00:34:52,596 --> 00:34:58,100
+We had the hodl there, some examples, so we have to know what is halving.
+
+566
+00:34:58,340 --> 00:35:03,323
+Who was locked at 32 Ethereums and runs the software that does the job?
+
+567
+00:35:04,684 --> 00:35:05,585
+Propose the block
+
+568
+00:35:06,686 --> 00:35:07,306
+when chosen.
+
+569
+00:35:08,307 --> 00:35:09,448
+They do the propose.
+
+570
+00:35:10,737 --> 00:35:13,679
+and vote on the block written by the others.
+
+571
+00:35:13,939 --> 00:35:17,062
+So only two things these guys will do, validators.
+
+572
+00:35:17,942 --> 00:35:22,025
+So the tip from your fee that you are paying
+
+573
+00:35:22,966 --> 00:35:28,130
+in their transactions, it goes to these guys, to the validators, as a reward.
+
+574
+00:35:28,150 --> 00:35:31,992
+So we don't call them miners, we call them validators, okay?
+
+575
+00:35:32,873 --> 00:35:35,615
+Validator is a sort of a miner of a blockchain, Bitcoin.
+
+576
+00:35:36,516 --> 00:35:36,696
+So
+
+577
+00:35:37,777 --> 00:35:38,157
+today,
+
+578
+00:35:39,972 --> 00:35:40,593
+on ethereum
+
+579
+00:35:42,374 --> 00:35:43,575
+november 7 i
+
+580
+00:35:44,435 --> 00:35:49,960
+updated this on november 7 we have 813 000 active
+
+581
+00:35:50,480 --> 00:35:52,021
+validators
+
+582
+00:35:53,282 --> 00:35:53,582
+each
+
+583
+00:35:56,144 --> 00:35:59,006
+is it correct if each will stake in
+
+584
+00:36:00,828 --> 00:36:01,768
+by 32
+
+585
+00:36:02,589 --> 00:36:03,950
+will it be the same honey
+
+586
+00:36:09,220 --> 00:36:15,982
+look
+
+587
+00:36:17,362 --> 00:36:17,802
+it means
+
+588
+00:36:19,062 --> 00:36:21,243
+why these numbers are not the same why it
+
+589
+00:36:22,163 --> 00:36:23,643
+is 43 millions
+
+590
+00:36:24,684 --> 00:36:26,424
+can you pause the video and guess why
+
+591
+00:36:27,624 --> 00:36:29,605
+because some of those guys
+
+592
+00:36:30,500 --> 00:36:33,902
+staked in more than 32, and you can do it.
+
+593
+00:36:34,683 --> 00:36:40,507
+You can stake in 64. You can stake in 128 Ethereums.
+
+594
+00:36:41,328 --> 00:36:44,030
+What's the difference? We'll study this, okay?
+
+595
+00:36:44,510 --> 00:36:45,791
+We'll study what's the difference.
+
+596
+00:36:46,451 --> 00:36:47,872
+So the one validator
+
+597
+00:36:48,753 --> 00:36:50,354
+runs the program on their computers
+
+598
+00:36:51,555 --> 00:36:52,416
+with its own key,
+
+599
+00:36:54,177 --> 00:36:54,337
+and
+
+600
+00:36:55,458 --> 00:36:58,280
+at least 32 Ethereums will be locked
+
+601
+00:37:00,382 --> 00:37:02,963
+So the first job he will propose
+
+602
+00:37:04,063 --> 00:37:07,844
+when it's chosen. So there is an algorithm that chooses who will propose the block.
+
+603
+00:37:09,204 --> 00:37:13,726
+Only one guy, okay? And he writes the next block in the chain.
+
+604
+00:37:13,766 --> 00:37:16,506
+So there is a chain and every block is written, right?
+
+605
+00:37:16,926 --> 00:37:18,907
+So it will be chosen and he can write it.
+
+606
+00:37:19,899 --> 00:37:23,482
+And another job they do, because not always they are chosen, because there
+
+607
+00:37:27,285 --> 00:37:29,226
+is a specific time when they're chosen,
+
+608
+00:37:30,047 --> 00:37:31,388
+they can be chosen, and then
+
+609
+00:37:32,889 --> 00:37:34,991
+if they are not chosen, they will do other stuff.
+
+610
+00:37:35,611 --> 00:37:39,715
+All the time, they will check the other blocks, so someone
+
+611
+00:37:40,815 --> 00:37:42,777
+proposed some block, they will
+
+612
+00:37:43,478 --> 00:37:45,919
+check it. They will check if it's correct or not.
+
+613
+00:37:46,000 --> 00:37:48,582
+If it's correct, they will sign, everything is fine, okay?
+
+614
+00:37:49,383 --> 00:37:55,807
+and today we have these guys so 43 44 million of ethereum
+
+615
+00:37:56,367 --> 00:37:56,948
+and with
+
+616
+00:37:58,929 --> 00:37:59,189
+with the
+
+617
+00:38:00,970 --> 00:38:03,892
+today's price this would be i will write it down here
+
+618
+00:38:05,513 --> 00:38:10,916
+with today's price the money that's locked in not being used this money will not be used okay
+
+619
+00:38:10,976 --> 00:38:13,218
+it's saved is this just there stays
+
+620
+00:38:14,281 --> 00:38:17,763
+and is equivalent to the $78 billion.
+
+621
+00:38:18,203 --> 00:38:24,727
+$78 billion, okay? $78 billion is not quite high compared
+
+622
+00:38:24,807 --> 00:38:27,728
+to the debt of United States,
+
+623
+00:38:28,809 --> 00:38:32,211
+but it's quite a lot of money.
+
+624
+00:38:32,331 --> 00:38:36,533
+It's not high compared to the stock market,
+
+625
+00:38:43,037 --> 00:38:43,517
+capital,
+
+626
+00:38:44,232 --> 00:38:44,832
+and it's not
+
+627
+00:38:45,533 --> 00:38:49,274
+compared to the also bond market is quite low, but in general,
+
+628
+00:38:50,255 --> 00:38:51,836
+this much money is
+
+629
+00:38:52,536 --> 00:38:54,577
+in the deposit now
+
+630
+00:38:55,898 --> 00:38:58,659
+in the system. That's how it works.
+
+631
+00:38:58,679 --> 00:39:02,100
+The validator is the guy who deposits with the job, so he does two jobs.
+
+632
+00:39:02,581 --> 00:39:04,982
+He proposed sometimes and votes sometimes,
+
+633
+00:39:06,022 --> 00:39:06,662
+votes always.
+
+634
+00:39:08,223 --> 00:39:11,505
+Now we see with so many validators who will get the term.
+
+635
+00:39:12,283 --> 00:39:12,483
+So
+
+636
+00:39:13,383 --> 00:39:20,364
+if you have 80,000 guys, and if you only have to propose one block after 12 seconds almost,
+
+637
+00:39:21,185 --> 00:39:22,705
+who will be chosen
+
+638
+00:39:23,685 --> 00:39:25,005
+and how it's chosen?
+
+639
+00:39:26,105 --> 00:39:26,265
+And
+
+640
+00:39:27,546 --> 00:39:30,426
+for that, we will learn another word is called the slot.
+
+641
+00:39:30,826 --> 00:39:31,046
+So
+
+642
+00:39:32,146 --> 00:39:34,427
+slot is a 12 second turn.
+
+643
+00:39:35,487 --> 00:39:37,787
+In each slot, one validator is picked
+
+644
+00:39:38,687 --> 00:39:39,548
+to propose the block.
+
+645
+00:39:40,308 --> 00:39:41,828
+So every 12 seconds,
+
+646
+00:39:42,877 --> 00:39:47,399
+One guy is picked, one guy is picked, one guy is picked out of
+
+647
+00:39:48,700 --> 00:39:54,482
+800,000. And that guy will propose his node, his block.
+
+648
+00:39:54,622 --> 00:39:56,883
+So 32 of those slots,
+
+649
+00:40:01,313 --> 00:40:03,754
+We call it epoch. The epoch is
+
+650
+00:40:04,555 --> 00:40:04,995
+equal to
+
+651
+00:40:06,135 --> 00:40:09,057
+6.4 minutes. We have this unit also.
+
+652
+00:40:09,097 --> 00:40:10,437
+We'll be using it with
+
+653
+00:40:11,738 --> 00:40:13,519
+some exercises, okay? So
+
+654
+00:40:15,020 --> 00:40:21,062
+now it's not a lottery. It's a lottery, but with a timetable, meaning that mining
+
+655
+00:40:21,863 --> 00:40:25,184
+in the past was a race. Nobody knew who would win.
+
+656
+00:40:25,985 --> 00:40:28,906
+But now everybody knows the schedule
+
+657
+00:40:29,626 --> 00:40:30,587
+a few minutes ahead.
+
+658
+00:40:31,826 --> 00:40:35,187
+So the pick is random, but the clock is fixed.
+
+659
+00:40:35,487 --> 00:40:38,708
+So they know at least the timing, okay, when they might be chosen.
+
+660
+00:40:39,628 --> 00:40:43,509
+Because if you stake in 32 Ethereums,
+
+661
+00:40:44,910 --> 00:40:46,950
+since it's picked randomly, but fairly,
+
+662
+00:40:48,731 --> 00:40:49,971
+your turn comes
+
+663
+00:40:50,911 --> 00:40:55,173
+once is approximately, approximately in every 192 days.
+
+664
+00:40:57,330 --> 00:41:02,433
+Okay, so if you stake in 32 Ethereums with the current values, okay, it changes.
+
+665
+00:41:02,473 --> 00:41:06,636
+This number is dynamic, but currently in every 192 days,
+
+666
+00:41:08,157 --> 00:41:09,398
+you have a chance to
+
+667
+00:41:10,819 --> 00:41:11,359
+be selected.
+
+668
+00:41:12,100 --> 00:41:12,300
+Now,
+
+669
+00:41:13,501 --> 00:41:15,042
+do the math. Okay, do the math.
+
+670
+00:41:15,422 --> 00:41:19,184
+If you stake more, of course, this value will decrease.
+
+671
+00:41:19,305 --> 00:41:23,327
+For instance, for instance, with this, you have 192 days.
+
+672
+00:41:23,447 --> 00:41:24,308
+If you stake in
+
+673
+00:41:25,793 --> 00:41:30,916
+32 more Ethereums, what this number will drop to?
+
+674
+00:41:31,456 --> 00:41:31,956
+What do you think?
+
+675
+00:41:32,776 --> 00:41:32,956
+It's
+
+676
+00:41:33,997 --> 00:41:40,920
+not the twice the less, but it will decrease because you have more chances to be selected in
+
+677
+00:41:41,060 --> 00:41:43,041
+every slot. That's the idea.
+
+678
+00:41:43,081 --> 00:41:44,322
+That's the idea of Ethereum.
+
+679
+00:41:44,402 --> 00:41:45,362
+And that's where the
+
+680
+00:41:46,323 --> 00:41:50,565
+numbers come from. So every 12 seconds, one validator gets the pen.
+
+681
+00:41:50,725 --> 00:41:50,905
+Okay.
+
+682
+00:41:53,692 --> 00:41:59,196
+So now we'll look at why should anyone believe what that one writes.
+
+683
+00:41:59,536 --> 00:42:05,379
+So if some guy is chosen after 12 seconds and he proposed the new
+
+684
+00:42:06,360 --> 00:42:08,401
+block, how can we trust him?
+
+685
+00:42:09,422 --> 00:42:12,064
+Even if he selected, maybe he had a lot of money.
+
+686
+00:42:12,784 --> 00:42:17,327
+He put too much money in the stake, in the deposit.
+
+687
+00:42:17,447 --> 00:42:20,209
+Why we have to trust him? That's what we are going to
+
+688
+00:42:21,209 --> 00:42:21,770
+speak about.
+
+689
+00:42:23,940 --> 00:42:30,402
+For that, every validator in the network, they have to vote and this is called attestation,
+
+690
+00:42:30,842 --> 00:42:32,683
+okay? Every node
+
+691
+00:42:33,403 --> 00:42:40,186
+must attest. So they must sign a message from a validator saying that I checked this block.
+
+692
+00:42:40,246 --> 00:42:42,027
+So every node on the network,
+
+693
+00:42:42,867 --> 00:42:47,128
+when the new block is proposed, every one of them, every one of them almost
+
+694
+00:42:48,229 --> 00:42:51,530
+will say, I checked this block, it follows the rules.
+
+695
+00:42:52,917 --> 00:42:55,878
+Every validator sends one vote in each epoch.
+
+696
+00:42:56,038 --> 00:42:58,419
+In each epoch, in every 32 slots, they will
+
+697
+00:42:59,560 --> 00:43:02,021
+send their votes to say that they agree on this.
+
+698
+00:43:10,910 --> 00:43:17,495
+So that's the idea. So every epoch in this epoch, for instance, 487,000, there
+
+699
+00:43:17,695 --> 00:43:20,377
+were 811,000 validators voted out of this.
+
+700
+00:43:20,397 --> 00:43:22,119
+It means that almost 99.7%
+
+701
+00:43:22,939 --> 00:43:24,440
+of them voted.
+
+702
+00:43:39,127 --> 00:43:43,208
+One writes almost everyone will check it in the system.
+
+703
+00:43:46,909 --> 00:43:53,671
+Even 10% or 1% of them says that this transaction has a problem.
+
+704
+00:43:54,131 --> 00:43:59,913
+If they don't give the attestation, your block might have a problem.
+
+705
+00:44:00,673 --> 00:44:04,194
+That's why everyone will check because nobody trusts.
+
+706
+00:44:05,194 --> 00:44:06,615
+They trust the algorithm.
+
+707
+00:44:08,203 --> 00:44:10,265
+So that's the, that's the idea.
+
+708
+00:44:10,325 --> 00:44:15,610
+Now, what, what happens if validator now cheats in this case?
+
+709
+00:44:15,890 --> 00:44:16,611
+So what happens?
+
+710
+00:44:18,273 --> 00:44:21,175
+So if they get cheated, if they will cheat,
+
+711
+00:44:22,076 --> 00:44:23,738
+this will, they will be slashed.
+
+712
+00:44:23,958 --> 00:44:25,820
+Okay. Their deposit will be cut.
+
+713
+00:44:26,600 --> 00:44:28,682
+So slashing means punishing
+
+714
+00:44:29,603 --> 00:44:32,526
+or signing two different things at the same moment.
+
+715
+00:44:34,553 --> 00:44:36,216
+You can actually do this because
+
+716
+00:44:37,518 --> 00:44:43,449
+if you do this, your stake will be destroyed and the validator also will be removed from the
+
+717
+00:44:43,489 --> 00:44:43,830
+system.
+
+718
+00:56:44,949 --> 00:56:46,870
+and the clock the lottery
+
+719
+00:56:47,851 --> 00:56:48,471
+in this case
+
+720
+00:56:49,512 --> 00:56:50,573
+in this case the clock
+
+721
+00:56:51,433 --> 00:56:52,334
+the lottery
+
+722
+00:56:55,436 --> 00:56:58,597
+the clock is the lottery because here you will have to
+
+723
+00:56:59,398 --> 00:57:04,961
+14 seconds on average you have to spend here it's like a timetable for every 12 seconds now
+
+724
+00:57:06,582 --> 00:57:07,383
+your data will be
+
+725
+00:57:11,615 --> 00:57:12,636
+transaction will be included.
+
+726
+00:57:12,696 --> 00:57:16,218
+So when the block is final, never completely because
+
+727
+00:57:17,239 --> 00:57:17,859
+in mining
+
+728
+00:57:18,940 --> 00:57:23,683
+you keep building on it, but here after 15 minutes you're sure that your data
+
+729
+00:57:24,603 --> 00:57:30,587
+can be undone. Electricity here usage is very high and here is 99.9%
+
+730
+00:57:31,147 --> 00:57:32,328
+less.
+
+731
+00:57:34,549 --> 00:57:36,230
+That's the amazing part.
+
+732
+00:57:36,250 --> 00:57:36,450
+So
+
+733
+00:57:38,151 --> 00:57:38,812
+validators.
+
+734
+00:57:39,702 --> 00:57:42,959
+will with the deposit rewrite the Ethereum today.
+
+735
+00:57:43,792 --> 00:57:48,055
+so next now we'll look at the third question who changed the rules and how
+
+736
+00:57:48,775 --> 00:57:54,198
+so we are talking about the rules somebody changing some rules introducing the rules but who
+
+737
+00:57:54,218 --> 00:58:00,242
+are these guys who are these researchers are they the bunch of gang members they do this every
+
+738
+00:58:00,262 --> 00:58:06,326
+single day no there is no company there is no ceo there is no vitalik puterin there is no vote
+
+739
+00:58:06,346 --> 00:58:11,189
+on ethereum holders so still the rule changed in 2021 who changed it
+
+740
+00:58:13,402 --> 00:58:16,063
+The block rights changed in 2022.
+
+741
+00:58:16,923 --> 00:58:19,564
+Every node switched at the same block.
+
+742
+00:58:20,085 --> 00:58:23,806
+Somebody wrote the change down and everybody agreed to run it.
+
+743
+00:58:24,166 --> 00:58:28,088
+But how? How can the network with no boss agree on these new rules?
+
+744
+00:58:28,908 --> 00:58:33,610
+We'll be discussing who changed the rules in the network with no bosses.
+
+745
+00:58:33,710 --> 00:58:37,471
+No owner, no rules, no owner, but the rules still change.
+
+746
+00:58:38,552 --> 00:58:38,972
+Where does
+
+747
+00:58:39,752 --> 00:58:40,352
+every change
+
+748
+00:58:41,453 --> 00:58:41,853
+begin?
+
+749
+00:58:42,778 --> 00:58:49,484
+everything comes to the this new word it is called EIP which is the Ethereum Improvement Proposal
+
+750
+00:58:49,584 --> 00:58:55,329
+it's a sort of a document it's a public document that describes one change to Ethereum one
+
+751
+00:58:55,369 --> 00:58:59,513
+change okay because if you have 100 change you will have 100 EIPs
+
+752
+00:59:00,354 --> 00:59:02,055
+exactly enough to program it
+
+753
+00:59:03,677 --> 00:59:05,018
+you can program you can code it
+
+754
+00:59:06,139 --> 00:59:06,960
+each gets a number
+
+755
+00:59:08,155 --> 00:59:08,776
+So every
+
+756
+00:59:10,097 --> 00:59:12,580
+update, as you can see here, have a number, okay?
+
+757
+00:59:13,361 --> 00:59:19,368
+Anyone may write it. Even you can propose it in Ethereum if the gang will like it.
+
+758
+00:59:19,428 --> 00:59:19,748
+If they
+
+759
+00:59:20,529 --> 00:59:26,496
+approve it, they will run it on their machines and then it will be included in the upgrade.
+
+760
+00:59:26,536 --> 00:59:28,538
+We'll study this in the next video.
+
+761
+00:59:29,439 --> 00:59:33,760
+It's a document, it's not a rule, but how does it reach every node then?
+
+762
+00:59:35,160 --> 00:59:39,461
+There are three EIPs we have already met.
+
+763
+00:59:39,501 --> 00:59:46,443
+The base fee is burnt. This idea is proposed in EIP 1559 since
+
+764
+00:59:47,223 --> 00:59:51,904
+5th August. We saw this in the gas lecture and then there is another
+
+765
+00:59:52,785 --> 00:59:53,825
+update which is called
+
+766
+00:59:55,145 --> 00:59:58,246
+3675, which is proof of stake replacing the mining.
+
+767
+00:59:59,590 --> 01:00:00,391
+that day of
+
+768
+01:00:01,151 --> 01:00:04,693
+15th September, they changed the mining into the proof of stake
+
+769
+01:00:05,694 --> 01:00:11,657
+with this number. So we have this proposal and then this proposal now active, we saw it today.
+
+770
+01:00:12,618 --> 01:00:15,740
+And then there is EIP, which is 1837,
+
+771
+01:00:16,640 --> 01:00:17,621
+which is a new one.
+
+772
+01:00:18,622 --> 01:00:20,643
+It is currently only on Sepolia.
+
+773
+01:00:20,883 --> 01:00:25,186
+As you can see the trend, all the updates first go to the test net to test.
+
+774
+01:00:25,886 --> 01:00:29,228
+Now we actually saw this change in the CEPOLIA.
+
+775
+01:00:29,248 --> 01:00:32,270
+CEPOLIA for every new account is
+
+776
+01:00:33,431 --> 01:00:37,054
+costing money since the 6th of October of 2026.
+
+777
+01:00:37,874 --> 01:00:40,636
+So you met this in the gas lecture.
+
+778
+01:00:40,656 --> 01:00:43,458
+So every rule change begins with some kind of document
+
+779
+01:00:44,378 --> 01:00:48,161
+and how this document now becomes a rule for the Ethereum.
+
+780
+01:00:48,841 --> 01:00:49,782
+So from document
+
+781
+01:00:51,063 --> 01:00:51,863
+from EIP
+
+782
+01:00:53,064 --> 01:00:58,773
+now clients which is a program that runs the Ethereum node on their computers.
+
+783
+01:00:59,533 --> 01:01:02,375
+There is a Gath, there is a Nethermine, there are
+
+784
+01:01:03,456 --> 01:01:04,076
+many of these.
+
+785
+01:01:05,337 --> 01:01:06,278
+Several teams
+
+786
+01:01:07,079 --> 01:01:08,640
+write different clients.
+
+787
+01:01:08,980 --> 01:01:12,502
+They implement the client for the same rule, for doing the same thing.
+
+788
+01:01:13,303 --> 01:01:18,186
+If one of them has a bug, the others will keep going using the other version.
+
+789
+01:01:20,085 --> 01:01:21,806
+No one can force the update.
+
+790
+01:01:22,046 --> 01:01:25,468
+If the update is nice, even 99%
+
+791
+01:01:26,268 --> 01:01:29,990
+agreed on it and if 1% is not using it, it doesn't mean upgrade.
+
+792
+01:01:30,010 --> 01:01:31,111
+We studied this in the
+
+793
+01:01:32,792 --> 01:01:35,633
+soft fork and hard fork slides.
+
+794
+01:01:35,833 --> 01:01:39,375
+Every node operator decides to install the new version or not.
+
+795
+01:01:40,370 --> 01:01:43,913
+install new version of the client or new client, they can decide.
+
+796
+01:01:44,493 --> 01:01:48,456
+If almost all do, the change becomes the rule, okay?
+
+797
+01:01:49,357 --> 01:01:53,140
+The hard fork that everyone will follow that we have seen.
+
+798
+01:01:54,021 --> 01:02:00,466
+So you go by writing the AIP, draft it in the public, public can read it, they must
+
+799
+01:02:00,526 --> 01:02:06,171
+discuss. So there are weekly public calls of client developers, they look, they discuss, they
+
+800
+01:02:06,231 --> 01:02:07,612
+pack them, they choose.
+
+801
+01:02:08,375 --> 01:02:13,678
+AIPs that are packed together because there are a number of AIPs can be proposed
+
+802
+01:02:14,518 --> 01:02:20,001
+and they first doesn't go to mainnet they go to the testnets like Sepolia there is also Hudi
+
+803
+01:02:20,061 --> 01:02:20,341
+there is
+
+804
+01:02:23,293 --> 01:02:29,035
+only these two for now so they will be used for the as a test net for a couple of days couple
+
+805
+01:02:29,075 --> 01:02:30,955
+of weeks couple of years sometimes
+
+806
+01:02:31,756 --> 01:02:33,456
+and when everything every node
+
+807
+01:02:34,236 --> 01:02:40,879
+agrees on that every node they update for one moment in 10 seconds you saw
+
+808
+01:02:40,939 --> 01:02:46,863
+earlier we we have the update so for the gramsterdam today on sepolia
+
+809
+01:02:46,883 --> 01:02:53,207
+uh we have this many blocks and on hoodie we uh it would be rehearsal on
+
+810
+01:02:53,647 --> 01:02:54,627
+uh 20 second
+
+811
+01:02:55,528 --> 01:03:00,351
+uh of it was there but i have to have to check what happened with that that's the really bad
+
+812
+01:03:00,991 --> 01:03:02,452
+thing about these slides on
+
+813
+01:03:04,233 --> 01:03:06,015
+uh the blockchain courses because
+
+814
+01:03:07,165 --> 01:03:11,910
+I teach Operating Systems course, Algorithm Programming, I teach Computer Science.
+
+815
+01:03:12,290 --> 01:03:17,756
+Apart all of that, Algorithm Programming course I taught in Turin University.
+
+816
+01:03:18,357 --> 01:03:19,698
+This course never changed.
+
+817
+01:03:19,858 --> 01:03:20,619
+I have slides
+
+818
+01:03:21,840 --> 01:03:25,624
+since my student days, like how many years it's been?
+
+819
+01:03:31,715 --> 01:03:33,177
+17 years okay
+
+820
+01:03:33,937 --> 01:03:34,538
+16 years
+
+821
+01:03:35,359 --> 01:03:40,544
+16 years we have the same slides can you imagine i use it every single year my slides but
+
+822
+01:03:40,845 --> 01:03:47,812
+this courses on blockchain courses on ai courses
+
+823
+01:03:47,952 --> 01:03:49,133
+on
+
+824
+01:03:50,014 --> 01:03:50,575
+other stuff
+
+825
+01:03:51,376 --> 01:03:51,636
+this
+
+826
+01:03:52,457 --> 01:03:53,898
+data changes every single
+
+827
+01:03:55,016 --> 01:03:58,499
+day almost, every month, every year.
+
+828
+01:03:58,959 --> 01:03:59,300
+And then
+
+829
+01:04:00,080 --> 01:04:05,585
+I stopped using the slides because if I open up the slide of the previous year, most of things
+
+830
+01:04:05,645 --> 01:04:07,947
+here would be wrong, okay?
+
+831
+01:04:08,067 --> 01:04:10,249
+Not wrong, but it will be outdated.
+
+832
+01:04:10,289 --> 01:04:11,370
+If you go to the website
+
+833
+01:04:12,071 --> 01:04:15,193
+of the Sepolia, if you open up and my slides will be
+
+834
+01:04:16,174 --> 01:04:17,515
+not matching with the Sepolia.
+
+835
+01:04:17,535 --> 01:04:21,459
+That's why I decided every year I do redo all the slides from scratch.
+
+836
+01:04:22,340 --> 01:04:23,900
+That's why you see the dates here.
+
+837
+01:04:25,001 --> 01:04:30,182
+Every week I'm preparing, I'm checking the news, what's going on and then I'm updating.
+
+838
+01:04:30,202 --> 01:04:30,362
+So
+
+839
+01:04:31,842 --> 01:04:32,462
+we have to stay
+
+840
+01:04:33,262 --> 01:04:37,003
+in line with the update because this field is growing so fast.
+
+841
+01:04:37,603 --> 01:04:43,325
+So the rule changes when almost every node chooses to run it.
+
+842
+01:04:43,505 --> 01:04:44,585
+Ah, one more example.
+
+843
+01:04:45,345 --> 01:04:52,011
+i was teaching if i'm not wrong the nfts when it was very hyped somewhere and then i
+
+844
+01:04:52,272 --> 01:04:54,434
+used the same size last year i guess
+
+845
+01:04:55,795 --> 01:05:02,061
+and back then the nft was already gone nft we don't have today okay but if you remember there
+
+846
+01:05:02,081 --> 01:05:05,684
+was a quite huge high people spend a lot of money on it but today
+
+847
+01:05:06,991 --> 01:05:08,973
+The idea stayed but
+
+848
+01:05:10,936 --> 01:05:11,857
+the community didn't
+
+849
+01:05:13,139 --> 01:05:14,201
+adopt it quite
+
+850
+01:05:17,085 --> 01:05:20,349
+broadly. We'll also study, we have this in lectures.
+
+851
+01:05:22,232 --> 01:05:24,193
+Many EIPs travel together.
+
+852
+01:05:25,153 --> 01:05:26,694
+What's the bundle is called?
+
+853
+01:05:26,734 --> 01:05:26,914
+So
+
+854
+01:05:27,814 --> 01:05:30,776
+since you have multiple EIPs, the
+
+855
+01:05:31,536 --> 01:05:31,976
+updates,
+
+856
+01:05:34,217 --> 01:05:36,998
+when you have a bundle of them, the
+
+857
+01:05:37,999 --> 01:05:39,839
+collection of them, it is called
+
+858
+01:05:41,220 --> 01:05:41,600
+upgrade.
+
+859
+01:05:43,910 --> 01:05:45,111
+So it's called an upgrade.
+
+860
+01:05:46,151 --> 01:05:52,414
+Every node switches on at the same block and it's called hard fork that everyone follows.
+
+861
+01:05:52,454 --> 01:05:53,835
+So each one gets a name.
+
+862
+01:05:54,675 --> 01:05:56,676
+So every of them has a name and
+
+863
+01:05:59,627 --> 01:06:00,127
+Why the
+
+864
+01:06:00,828 --> 01:06:02,389
+strange names? Where do they come from?
+
+865
+01:06:02,429 --> 01:06:06,332
+So EVM site is named after the cities of Ethereum conferences.
+
+866
+01:06:06,352 --> 01:06:07,973
+So Ethereum conferences
+
+867
+01:06:08,814 --> 01:06:15,138
+held in Berlin, there is London upgrade, there is Shanghai upgrade, Prague update, Osaka, Amsterdam,
+
+868
+01:06:15,238 --> 01:06:16,819
+and there is a validator site.
+
+869
+01:06:17,340 --> 01:06:19,841
+But the validators, instead they use,
+
+870
+01:06:20,942 --> 01:06:21,943
+these are two common
+
+871
+01:06:24,425 --> 01:06:28,607
+group of people, they use instead the names of stars.
+
+872
+01:06:29,708 --> 01:06:30,468
+uh so the
+
+873
+01:06:31,329 --> 01:06:33,269
+the two are glued together so
+
+874
+01:06:34,189 --> 01:06:40,811
+they use the star of fulu and the conference where it was held in osaka they call it futsaka
+
+875
+01:06:41,611 --> 01:06:42,632
+and then we have many
+
+876
+01:06:43,592 --> 01:06:44,112
+eips
+
+877
+01:06:44,892 --> 01:06:45,052
+and
+
+878
+01:06:45,812 --> 01:06:50,994
+all they go into the bundle and in one upgrade we call it futsaka
+
+879
+01:06:51,995 --> 01:06:56,797
+that's where the validators follow is coming from and the osaka the emm site is coming and
+
+880
+01:06:56,857 --> 01:07:00,378
+then this is switched in third of december
+
+881
+01:07:01,338 --> 01:07:06,360
+on every node that's the beauty on every node osaka was the rule set
+
+882
+01:07:07,500 --> 01:07:11,201
+for everyone and then it includes some rules for our
+
+883
+01:07:12,401 --> 01:07:14,182
+remix demo inside of it
+
+884
+01:07:15,440 --> 01:07:22,044
+so upgrade is many aips switched on together which city is name guys there are so many
+
+885
+01:07:22,604 --> 01:07:25,786
+of these i don't remember how many of it we have
+
+886
+01:07:26,887 --> 01:07:27,988
+what is it i
+
+887
+01:07:29,729 --> 01:07:30,469
+will be back
+
+888
+01:07:35,012 --> 01:07:36,713
+some of my slides i had numbers
+
+889
+01:07:41,846 --> 01:07:44,049
+17 upgrades since the first day.
+
+890
+01:07:44,610 --> 01:07:51,499
+But my plan is not to cover all of them because we
+
+891
+01:07:51,540 --> 01:07:54,464
+are not going hard on Ethereum.
+
+892
+01:07:54,504 --> 01:08:00,188
+We just want to see the surface because we have to study so many things besides ethereum if
+
+893
+01:08:00,228 --> 01:08:02,189
+you really want to go into detail
+
+894
+01:08:03,189 --> 01:08:08,170
+you are free to go you can read what happened back then the history that not much important
+
+895
+01:08:08,190 --> 01:08:11,151
+now because we stopped doing mining now
+
+896
+01:08:11,891 --> 01:08:17,675
+why to care about the what happened in the past and it's better to see what are the news.
+
+897
+01:08:18,195 --> 01:08:24,301
+So since the first day. So most fixed small things in those upgrades, and these seven changed
+
+898
+01:08:24,381 --> 01:08:26,083
+what you have learned in this course.
+
+899
+01:08:26,523 --> 01:08:30,767
+The fee you pay, who writes the blog, and what the new accounts costs.
+
+900
+01:08:32,180 --> 01:08:38,464
+So look, 2015, there was a frontier, the one of the most important where the Ethereum
+
+901
+01:08:38,504 --> 01:08:41,206
+started. Then 2016, DAO problem.
+
+902
+01:08:41,226 --> 01:08:42,567
+You remember someone
+
+903
+01:08:43,727 --> 01:08:47,610
+tried to hack and then people started to refund or not refund.
+
+904
+01:08:47,630 --> 01:08:48,891
+So this is the DAO fork.
+
+905
+01:08:49,711 --> 01:08:56,497
+And then 2021, there was a London upgrade where they decided that the base fee that is paid
+
+906
+01:08:56,537 --> 01:08:58,158
+will be burnt, burnt away.
+
+907
+01:08:58,558 --> 01:09:05,004
+It was the AP 1559. And then there is a Paris upgrade where the validators replaced the miners.
+
+908
+01:09:06,613 --> 01:09:10,739
+Then there is a Shanghai upgrade where the validators can take their stake out.
+
+909
+01:09:10,799 --> 01:09:13,362
+This we will study, I guess, in the next lectures.
+
+910
+01:09:14,043 --> 01:09:18,329
+And then there is Osaka. Osaka is where one transaction may use at most
+
+911
+01:09:19,530 --> 01:09:22,895
+this much transaction. Did we have, have we seen it?
+
+912
+01:09:23,015 --> 01:09:24,397
+One transaction may use at most
+
+913
+01:09:25,614 --> 01:09:27,375
+Yeah, we saw this, we saw this.
+
+914
+01:09:28,095 --> 01:09:29,696
+And then Glamsterdam where
+
+915
+01:09:30,617 --> 01:09:37,540
+currently it's on Sepolia and it says new accounts has to cost 200,000 and
+
+916
+01:09:37,580 --> 01:09:37,940
+because
+
+917
+01:09:38,861 --> 01:09:41,082
+they want to limit the use of new accounts.
+
+918
+01:09:42,222 --> 01:09:43,763
+And that's the idea.
+
+919
+01:09:44,564 --> 01:09:46,785
+So it's not yet in the main net.
+
+920
+01:09:46,805 --> 01:09:51,127
+So each upgrade change the rule, you can now name them, okay?
+
+921
+01:09:52,208 --> 01:09:52,888
+Now we'll see
+
+922
+01:09:54,473 --> 01:09:56,975
+Where can we find the upgrades?
+
+923
+01:09:57,015 --> 01:10:00,178
+Of course, they leave fingerprints in every block because
+
+924
+01:10:00,898 --> 01:10:02,480
+every block tells its age.
+
+925
+01:10:03,000 --> 01:10:08,485
+So each upgrade that needed new information, they are added new field because they have to
+
+926
+01:10:08,525 --> 01:10:10,026
+introduce some fields in the block.
+
+927
+01:10:10,566 --> 01:10:14,990
+And if you read the block by fields, you can already understand, is it the old one or is it
+
+928
+01:10:15,050 --> 01:10:20,895
+coming from the new one? Because for the London upgrade, there is a new field introduced.
+
+929
+01:10:21,035 --> 01:10:23,097
+It's called base fee per gas.
+
+930
+01:10:23,900 --> 01:10:27,763
+And then in Shanghai upgrade, they have a now new field, withdrawals field.
+
+931
+01:10:28,404 --> 01:10:31,747
+There is a request hash, there is a slot number.
+
+932
+01:10:31,907 --> 01:10:32,127
+So
+
+933
+01:10:33,588 --> 01:10:37,411
+these are the additional fields that you can find on a block.
+
+934
+01:10:37,471 --> 01:10:40,614
+If you open up the block and if you find something like this, you know that
+
+935
+01:10:41,435 --> 01:10:43,016
+this was after the upgrade.
+
+936
+01:10:43,056 --> 01:10:44,217
+So after the 2026, maybe.
+
+937
+01:10:46,583 --> 01:10:53,350
+so the block written before the London had no base field at all so you can just see
+
+938
+01:10:53,470 --> 01:10:59,116
+when it got introduced you will see when the the merge happened so rules change the blocks
+
+939
+01:10:59,136 --> 01:10:59,997
+remember when
+
+940
+01:11:01,799 --> 01:11:05,342
+and the whole story in one picture so we saw
+
+941
+01:11:06,083 --> 01:11:07,665
+when you press the transaction
+
+942
+01:11:09,327 --> 01:11:15,813
+every node in evm run it gas stops every every program validator with 32 ethereums
+
+943
+01:11:16,754 --> 01:11:22,199
+uh every 12th per second they have to stake in and then they will be selected and others simply
+
+944
+01:11:22,239 --> 01:11:28,925
+vote and it will be final after 15 minutes who changed the rules eips bundle them into
+
+945
+01:11:28,985 --> 01:11:32,789
+upgrades they must be tested first and then they will be run by everyone
+
+946
+01:11:33,792 --> 01:11:36,713
+And when it's final, not even a validator can
+
+947
+01:11:37,433 --> 01:11:41,294
+take your 42 value from the Ethereum.
+
+948
+01:11:41,314 --> 01:11:46,496
+So Ethereum is a shared machine written by validators, ruled by the public proposals.
+
+949
+01:11:46,596 --> 01:11:47,876
+And that's it, that's it.
+
+950
+01:11:47,896 --> 01:11:48,096
+So
+
+951
+01:11:49,577 --> 01:11:53,618
+at this moment, I will stop and we will continue from the next video.

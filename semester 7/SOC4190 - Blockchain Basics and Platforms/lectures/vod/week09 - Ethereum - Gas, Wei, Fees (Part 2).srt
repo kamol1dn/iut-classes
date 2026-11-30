@@ -1,0 +1,4447 @@
+1
+00:00:05,713 --> 00:00:12,117
+okay now you can hear me so it's the next part now so i will be speaking again about ethereum
+
+2
+00:00:13,778 --> 00:00:16,079
+but now a bit more complex ideas
+
+3
+00:00:16,959 --> 00:00:17,179
+so
+
+4
+00:00:18,640 --> 00:00:21,062
+you have the homework now so
+
+5
+00:00:22,482 --> 00:00:25,744
+most of you already completing the homework let me check
+
+6
+00:00:29,967 --> 00:00:32,028
+because i'm receiving a lot of money now
+
+7
+00:00:33,208 --> 00:00:33,929
+in my account
+
+8
+00:00:38,600 --> 00:00:39,901
+but not all of you yet
+
+9
+00:00:41,122 --> 00:00:41,862
+submitted.
+
+10
+00:00:43,483 --> 00:00:44,944
+I saw just a couple of you.
+
+11
+00:00:51,669 --> 00:00:51,809
+It
+
+12
+00:00:52,029 --> 00:01:00,435
+is
+
+13
+00:01:00,475 --> 00:01:02,857
+only 20 of you, so you have time.
+
+14
+00:01:03,892 --> 00:01:06,217
+I think everyone will start at the last minutes but
+
+15
+00:01:08,041 --> 00:01:11,468
+speed up okay even if you have partial solution is okay
+
+16
+00:01:12,169 --> 00:01:14,895
+just try to try to complete it so
+
+17
+00:01:17,045 --> 00:01:17,226
+and
+
+18
+00:01:18,166 --> 00:01:24,049
+in that homework I was always telling you to ignore every other field on the page
+
+19
+00:01:25,229 --> 00:01:25,810
+and we
+
+20
+00:01:26,550 --> 00:01:30,932
+didn't learn them yet but now we're going to
+
+21
+00:01:32,033 --> 00:01:33,553
+and today
+
+22
+00:01:34,314 --> 00:01:35,034
+we'll do this
+
+23
+00:01:35,854 --> 00:01:36,635
+explanation so
+
+24
+00:01:37,581 --> 00:01:43,564
+what does every line of your transaction page mean you know that there are five lines inside
+
+25
+00:01:43,584 --> 00:01:50,027
+so by the end of the call this lecture you will you will be able to read all of them so you
+
+26
+00:01:50,067 --> 00:01:54,430
+know what is the status what is the block what is the from and to and the value but
+
+27
+00:01:55,170 --> 00:02:00,653
+what is the transaction fee what is gas what is the gas limit is very strange stuff
+
+28
+00:02:01,754 --> 00:02:02,735
+the gas fee
+
+29
+00:02:03,616 --> 00:02:04,377
+savings
+
+30
+00:02:06,239 --> 00:02:10,684
+this one I don't even have time for this in this video but I will separate it into another
+
+31
+00:02:10,724 --> 00:02:13,887
+video but these are the ideas that we are going to
+
+32
+00:02:14,588 --> 00:02:18,192
+look at today so let's start from the story so
+
+33
+00:02:19,413 --> 00:02:25,918
+uh if you remember uh with the bitcoin we had the bank notes like to spend i mean the bank
+
+34
+00:02:25,978 --> 00:02:31,463
+notes in the sense that it's the abstract idea of a banknote but now we'll see that ethereum
+
+35
+00:02:31,523 --> 00:02:33,064
+actually use the bank book
+
+36
+00:02:33,785 --> 00:02:35,266
+in contrast to the bank notes
+
+37
+00:02:36,166 --> 00:02:42,471
+and for that i need to explain you the idea of a state that ethereum introduces the state is
+
+38
+00:02:42,551 --> 00:02:44,273
+the full list of accounts
+
+39
+00:02:45,759 --> 00:02:48,581
+And what each of them holds.
+
+40
+00:02:49,421 --> 00:02:54,584
+Okay. It's a notebook again, but now it's a real ledger where we have all the details
+
+41
+00:02:55,344 --> 00:02:55,845
+of the
+
+42
+00:02:57,045 --> 00:02:58,086
+transaction on just on
+
+43
+00:02:59,126 --> 00:03:00,927
+accounts on a simple, simple book.
+
+44
+00:03:01,007 --> 00:03:01,328
+Okay.
+
+45
+00:03:02,573 --> 00:03:08,135
+Every note keeps the copy of this book and every block changes some lines in that book.
+
+46
+00:03:08,295 --> 00:03:10,556
+If you send some money, some line changes.
+
+47
+00:03:10,676 --> 00:03:16,958
+Why it is important? Because Bitcoin keeps the list of unspent outputs like the UTXOs.
+
+48
+00:03:17,058 --> 00:03:21,039
+If you remember from our previous lectures, Ethereum instead keeps
+
+49
+00:03:22,799 --> 00:03:24,120
+the book of balances
+
+50
+00:03:25,120 --> 00:03:27,801
+This is the difference. Bitcoin, if you remember, it
+
+51
+00:03:30,042 --> 00:03:36,265
+collected the UTXOs. You have some UTXOs in your pocket, it means that you did some transaction.
+
+52
+00:03:36,685 --> 00:03:38,245
+No balance is written anywhere.
+
+53
+00:03:38,566 --> 00:03:38,946
+We just
+
+54
+00:03:39,986 --> 00:03:43,188
+did everything based on the UTXOs that you hold.
+
+55
+00:03:43,528 --> 00:03:46,269
+Your wallet can add up UTXOs.
+
+56
+00:03:46,369 --> 00:03:51,091
+Eventually, you will have 0.82 Bitcoins in your pocket, then you can use it.
+
+57
+00:03:52,031 --> 00:03:56,015
+And the old blockchain contained this information inside, not
+
+58
+00:03:57,537 --> 00:04:00,320
+the data that says this address has this much money.
+
+59
+00:04:00,420 --> 00:04:01,661
+No, it didn't have this.
+
+60
+00:04:02,422 --> 00:04:06,366
+We only knew if you had some money based on your UTEC sales.
+
+61
+00:04:06,386 --> 00:04:10,049
+That's the very clear difference between them and you must know them.
+
+62
+00:04:11,893 --> 00:04:15,557
+To pay, you spend whole notes and get change.
+
+63
+00:04:15,998 --> 00:04:18,160
+You spend some money, you will get some change.
+
+64
+00:04:18,180 --> 00:04:19,121
+You already did this
+
+65
+00:04:19,842 --> 00:04:23,185
+also in your homework. But now, what the economy is proposing
+
+66
+00:04:24,323 --> 00:04:30,687
+Ethereum is saying that we'll have just one line in a book, so there will be an address, we
+
+67
+00:04:30,747 --> 00:04:35,029
+have the price before it and after it, and that's it.
+
+68
+00:04:35,609 --> 00:04:37,110
+The payment doesn't move notes,
+
+69
+00:04:37,811 --> 00:04:39,832
+it changes the numbers in this book.
+
+70
+00:04:39,992 --> 00:04:41,493
+If I make another payment,
+
+71
+00:04:42,213 --> 00:04:48,198
+this is my account maybe so before i had this much money and someone sent me some more money
+
+72
+00:04:48,759 --> 00:04:55,565
+now i have this much okay so only one go line goes down one line goes up and the fee is
+
+73
+00:04:55,645 --> 00:04:57,327
+paid okay so we just keep
+
+74
+00:04:58,292 --> 00:05:02,135
+notes in the book. So the Bitcoin asks which notes are unspent.
+
+75
+00:05:02,575 --> 00:05:04,777
+Ethereum instead asks what is written
+
+76
+00:05:05,618 --> 00:05:09,341
+on your line. Just look at your line and we know how much money you have.
+
+77
+00:05:09,461 --> 00:05:13,504
+This is a very distinct difference between the
+
+78
+00:05:15,986 --> 00:05:21,609
+two ideas. Okay. we'll study some more stuff we'll study what is the algorithm but today it
+
+79
+00:05:21,649 --> 00:05:28,192
+would be quite tough there will be very strange ideas but try to try to follow
+
+80
+00:05:28,552 --> 00:05:34,515
+and then i will i will prepare one more video maybe to complete the itunes topic
+
+81
+00:05:36,636 --> 00:05:36,756
+so
+
+82
+00:05:39,027 --> 00:05:43,229
+why did ethereum choose to have a book why there is a book
+
+83
+00:05:43,969 --> 00:05:49,092
+bitcoin notes works very well why we needed to have a change
+
+84
+00:05:50,032 --> 00:05:55,775
+the payment happens only once in bitcoin but if we told you that ethereum is a program is a
+
+85
+00:05:55,795 --> 00:06:02,198
+sort of a program that has to leave somewhere same address same money and same data call the
+
+86
+00:06:02,498 --> 00:06:03,338
+call after the call
+
+87
+00:06:04,399 --> 00:06:04,499
+and
+
+88
+00:06:05,421 --> 00:06:07,723
+notes keep one advantage in this case.
+
+89
+00:06:07,783 --> 00:06:14,548
+So two payments that spend different notes cannot clash because note can check them
+
+90
+00:06:14,728 --> 00:06:18,611
+at the same moment in the book, the order will be kept.
+
+91
+00:06:18,731 --> 00:06:21,653
+So it sees the order and it doesn't have to change.
+
+92
+00:06:22,334 --> 00:06:27,558
+Maybe the problem I will show you immediately now, just to give you idea.
+
+93
+00:06:27,598 --> 00:06:31,100
+Otherwise without this, I'm sure that it will be really tough
+
+94
+00:06:33,182 --> 00:06:34,823
+to understand this one second.
+
+95
+00:06:36,653 --> 00:06:36,793
+So
+
+96
+00:06:38,014 --> 00:06:38,935
+in a very broad
+
+97
+00:06:40,095 --> 00:06:42,417
+terms, okay, what is the
+
+98
+00:06:43,177 --> 00:06:47,160
+Ethereum? Why it's a program?
+
+99
+00:06:47,700 --> 00:06:47,880
+So
+
+100
+00:06:49,121 --> 00:06:50,722
+very soon we'll be using this
+
+101
+00:06:52,203 --> 00:06:53,324
+platform. It's a free
+
+102
+00:06:54,184 --> 00:06:56,426
+platform to code and test.
+
+103
+00:06:56,957 --> 00:07:00,141
+ethereum so you can just launch the app and you will have this
+
+104
+00:07:01,003 --> 00:07:06,250
+ide it's very interesting now everything is an ai here we can hide it for now
+
+105
+00:07:07,151 --> 00:07:11,397
+and we will be coding a lot now okay we'll be coding inside the
+
+106
+00:07:12,298 --> 00:07:18,243
+inside the theorem and I have a separate demo for this, but just I want to show you what the
+
+107
+00:07:18,263 --> 00:07:20,624
+Ethereum is and then later I will show you the details.
+
+108
+00:07:20,644 --> 00:07:24,486
+So in Ethereum, what you do, you write programs, okay?
+
+109
+00:07:24,787 --> 00:07:27,248
+You write contracts. So this is the contract.
+
+110
+00:07:27,308 --> 00:07:28,289
+It's a sort of a program.
+
+111
+00:07:29,009 --> 00:07:32,631
+It has some function to store some number, to retrieve some number.
+
+112
+00:07:33,272 --> 00:07:35,733
+And every function has a gas, you see?
+
+113
+00:07:35,913 --> 00:07:36,734
+There is a gas.
+
+114
+00:07:38,175 --> 00:07:40,016
+We'll study today what's a gas.
+
+115
+00:07:40,056 --> 00:07:41,597
+So you just compile it.
+
+116
+00:07:42,337 --> 00:07:43,778
+you check your code okay
+
+117
+00:07:44,879 --> 00:07:48,142
+okay it's compiled you go to the deploy now
+
+118
+00:07:49,323 --> 00:07:55,428
+you will see your storage is here you will deploy it you can give a gas limit we'll study also
+
+119
+00:07:55,468 --> 00:07:56,649
+this you deploy
+
+120
+00:07:57,550 --> 00:07:59,471
+and your code is living on a ethereum
+
+121
+00:08:00,212 --> 00:08:01,093
+okay blockchain
+
+122
+00:08:02,254 --> 00:08:04,875
+Look, it's not only about sending money in Ethereum.
+
+123
+00:08:04,955 --> 00:08:09,998
+You can now run the actual code on the Ethereum computer.
+
+124
+00:08:10,078 --> 00:08:11,118
+Ethereum computer
+
+125
+00:08:12,078 --> 00:08:13,119
+is not a single entity.
+
+126
+00:08:13,859 --> 00:08:16,200
+It's located in everywhere on the world, okay?
+
+127
+00:08:16,260 --> 00:08:20,202
+Every node runs it. So when you say now, it's a program you wrote, okay?
+
+128
+00:08:20,242 --> 00:08:21,663
+When you say now 10,
+
+129
+00:08:22,983 --> 00:08:26,485
+do the transaction. So you store this value, look.
+
+130
+00:08:28,237 --> 00:08:31,980
+it will show you that you spend this data
+
+131
+00:08:33,041 --> 00:08:38,826
+from there is a transaction hash because it's a transaction it is a block now is in the block
+
+132
+00:08:39,507 --> 00:08:46,292
+the block number is two we'll study what is this from my account now it sent this transaction
+
+133
+00:08:46,352 --> 00:08:50,136
+to another account we didn't send money right we did
+
+134
+00:08:51,157 --> 00:08:54,139
+run the code. We store something in that code.
+
+135
+00:08:54,539 --> 00:08:56,841
+And this is again Ethereum.
+
+136
+00:08:56,981 --> 00:09:00,103
+We have to pay for it. We have to pay the transaction cost.
+
+137
+00:09:00,524 --> 00:09:01,865
+We'll study what the gas is.
+
+138
+00:09:02,325 --> 00:09:04,186
+We have to pay for the execution cost.
+
+139
+00:09:05,107 --> 00:09:08,009
+And that's it. That's the idea of the Ethereum.
+
+140
+00:09:08,389 --> 00:09:12,232
+Now I stored something on the computer, on the database maybe.
+
+141
+00:09:12,994 --> 00:09:17,199
+And when I try to return it, retrieve it, now it's a 10.
+
+142
+00:09:17,819 --> 00:09:18,140
+You see?
+
+143
+00:09:19,041 --> 00:09:20,782
+Also, this is another transaction.
+
+144
+00:09:20,802 --> 00:09:24,426
+You see? It's another transaction for making the value.
+
+145
+00:09:24,847 --> 00:09:26,408
+You see, I'm not sending any
+
+146
+00:09:27,430 --> 00:09:30,333
+Ethereum. My balance is zero Ethereum and zero is there.
+
+147
+00:09:30,813 --> 00:09:35,715
+but this is a test net for the transaction fee I have to pay, but we'll be studying all of
+
+148
+00:09:35,795 --> 00:09:40,218
+this stuff. Just now, I wanted to give you an idea what the Ethereum is.
+
+149
+00:09:40,698 --> 00:09:43,879
+Ethereum is a program. Ethereum is
+
+150
+00:09:44,840 --> 00:09:49,362
+the program that runs on nodes and that will be the base to our understanding.
+
+151
+00:09:49,402 --> 00:09:50,022
+That's why the
+
+152
+00:09:52,764 --> 00:09:55,086
+like in the Bitcoin with the UTXOs,
+
+153
+00:09:55,946 --> 00:09:57,628
+you don't have a balance anywhere.
+
+154
+00:09:57,648 --> 00:10:00,770
+You just had digital wallet holding some money.
+
+155
+00:10:01,471 --> 00:10:07,275
+And now inside the program, if at the same time, customer wants to send the same bank note,
+
+156
+00:10:08,176 --> 00:10:11,858
+at the same time, it's a disaster for Ethereum because Ethereum now has the state.
+
+157
+00:10:11,918 --> 00:10:13,179
+It has to store the state.
+
+158
+00:10:13,239 --> 00:10:18,023
+And when there is something shared in the state, maybe if you studied operating system course,
+
+159
+00:10:18,623 --> 00:10:20,746
+we know that there is a raise condition, okay?
+
+160
+00:10:20,786 --> 00:10:22,507
+Then we don't like the raise condition.
+
+161
+00:10:22,527 --> 00:10:24,189
+So both customers try to
+
+162
+00:10:24,950 --> 00:10:28,093
+spend the same note, but one of them has to win
+
+163
+00:10:28,854 --> 00:10:32,778
+and the other transactions simply fail and then they have to redo everything.
+
+164
+00:10:32,818 --> 00:10:34,079
+But if we keep
+
+165
+00:10:34,880 --> 00:10:35,120
+not
+
+166
+00:10:36,420 --> 00:10:42,142
+the idea of a note but idea of a book if we have a book we can keep every
+
+167
+00:10:43,762 --> 00:10:45,122
+transaction every pay
+
+168
+00:10:46,083 --> 00:10:51,804
+inside the note we put them in order for instance one address had a balance 40 later it become
+
+169
+00:10:51,844 --> 00:10:54,384
+41 later it become 42 if you keep this
+
+170
+00:10:55,605 --> 00:10:55,845
+order
+
+171
+00:10:57,353 --> 00:10:58,333
+If two people are
+
+172
+00:10:59,694 --> 00:11:03,255
+trying to spend the money at the same time, both can succeed because each
+
+173
+00:11:04,155 --> 00:11:06,816
+one only change just a number.
+
+174
+00:11:07,176 --> 00:11:08,497
+So there is no risk condition.
+
+175
+00:11:08,657 --> 00:11:12,818
+One will spend one dollar and another will spend another one dollar or one Ethereum.
+
+176
+00:11:13,598 --> 00:11:16,399
+The address stays, the money stays, and the data stays.
+
+177
+00:11:16,459 --> 00:11:22,741
+That's the idea. That's why Ethereum decided to have the book instead of the
+
+178
+00:11:22,901 --> 00:11:28,943
+notes. Notes suit the payments, but the book suits the programs.
+
+179
+00:11:29,343 --> 00:11:30,103
+We wanted to
+
+180
+00:11:30,884 --> 00:11:35,085
+focus on the programs. That's why Ethereum introduced the book.
+
+181
+00:11:35,485 --> 00:11:38,909
+So Ethereum blockchain is a very complicated idea.
+
+182
+00:11:39,790 --> 00:11:41,533
+That's why I started with the Bitcoin.
+
+183
+00:11:41,553 --> 00:11:45,798
+Bitcoin only is about money, but in Ethereum we'll see that
+
+184
+00:11:46,679 --> 00:11:49,142
+the block structure is quite complex because
+
+185
+00:11:51,344 --> 00:11:56,207
+It has the parent block hash just like in the Bitcoin, but Ethereum is more complex.
+
+186
+00:11:56,267 --> 00:12:00,430
+Ethereum is the world computer that runs the programs I just showed you.
+
+187
+00:12:01,350 --> 00:12:07,974
+Its blocks must not only record transactions, but also snapshots of the computer state.
+
+188
+00:12:08,014 --> 00:12:14,157
+That's why it has so many fields, so many fields like parent hash, beneficiary, the difficulty,
+
+189
+00:12:14,218 --> 00:12:20,040
+gas limit. and the nonce, actually we have seen what's the state route, what's the transaction
+
+190
+00:12:20,080 --> 00:12:25,282
+route, the receipts route, so all this we'll be studying, okay?
+
+191
+00:12:27,802 --> 00:12:30,324
+Just interesting, no random fun fact that
+
+192
+00:12:31,345 --> 00:12:33,107
+now it's called also MemeCoin.
+
+193
+00:12:33,287 --> 00:12:35,329
+It's a cryptocurrency inspired by the
+
+194
+00:12:36,330 --> 00:12:37,591
+internet of memes.
+
+195
+00:12:38,412 --> 00:12:44,517
+They employ humor and can balloon in value sometimes because the price of MemeCoin was very
+
+196
+00:12:44,557 --> 00:12:47,720
+strange in the past, but it's just a fun fact.
+
+197
+00:12:49,932 --> 00:12:53,294
+we'll be looking at Ethereum and all these fields so
+
+198
+00:12:54,115 --> 00:12:55,056
+take your time because
+
+199
+00:12:56,396 --> 00:13:01,880
+trust me just watching one video will not be enough because I'm preparing set of videos so
+
+200
+00:13:02,421 --> 00:13:07,584
+when you put all of them together then you will get the idea because it's a very complex topic
+
+201
+00:13:07,684 --> 00:13:14,489
+and we are trying to teach you this in not in one semester but in some portion of the semester
+
+202
+00:13:14,529 --> 00:13:15,850
+which is the blockchain course
+
+203
+00:13:16,590 --> 00:13:21,535
+I'm dedicating only two three lectures for this so it will take time okay it will take time
+
+204
+00:13:21,575 --> 00:13:26,600
+it's a very complex idea but once you complete all these videos that I will tell you
+
+205
+00:13:27,601 --> 00:13:33,446
+that I prepared for you and trust me it will be very easy to follow so
+
+206
+00:13:35,304 --> 00:13:40,550
+what is written in that one line of the book so for that I have to explain you what is the
+
+207
+00:13:40,590 --> 00:13:47,178
+meaning of an account so now we have an account account is one line of the state so in the
+
+208
+00:13:47,218 --> 00:13:53,346
+book now we have a state it's just one line the address with four things inside there is the
+
+209
+00:13:53,406 --> 00:13:55,968
+nonce how many transactions it has sent.
+
+210
+00:13:56,148 --> 00:13:57,609
+It's not the same norms from the
+
+211
+00:13:58,710 --> 00:14:01,631
+Bitcoin, remember? I will explain this in the next slides.
+
+212
+00:14:01,992 --> 00:14:05,554
+There is a balance, how much money you have in that account.
+
+213
+00:14:06,094 --> 00:14:09,056
+Code hash, the hash of its program, if there is a program,
+
+214
+00:14:10,312 --> 00:14:11,733
+Sometimes there may not be a problem.
+
+215
+00:14:11,773 --> 00:14:15,997
+We'll see this. And the storage route, the hash of the saved data.
+
+216
+00:14:16,077 --> 00:14:19,801
+If something is there saved, that will be the storage route.
+
+217
+00:14:19,861 --> 00:14:23,124
+And this is the format. So one account has the address key,
+
+218
+00:14:23,905 --> 00:14:27,208
+nonce, the balance, the code hash, and storage hash.
+
+219
+00:14:28,830 --> 00:14:28,930
+And
+
+220
+00:14:29,893 --> 00:14:31,814
+You have no program and no saved data.
+
+221
+00:14:32,715 --> 00:14:36,697
+Even if there is no program in your account, it still has a hash.
+
+222
+00:14:36,717 --> 00:14:40,320
+We already have seen it. If you don't put anything, if you apply a hash function, you get a
+
+223
+00:14:40,380 --> 00:14:46,964
+hash in any case. This is a simple example of an account and this account is 120 bytes because
+
+224
+00:14:49,026 --> 00:14:53,949
+32 bytes we'll be using for the address key, the eight bytes always for the nonce, 16 bytes
+
+225
+00:14:53,989 --> 00:15:00,814
+for representing the balance, and 32 and 32 for the code hash and the storage hash, okay?
+
+226
+00:15:01,375 --> 00:15:04,517
+We will come back to these two ideas very soon.
+
+227
+00:15:04,537 --> 00:15:08,700
+So account is 120 bytes and every node keeps them.
+
+228
+00:15:09,141 --> 00:15:13,624
+Every node contains the account line on their machine.
+
+229
+00:15:13,844 --> 00:15:19,569
+So- node stores a 120 byte account whenever you're ready to pick back up on those there is
+
+230
+00:15:19,769 --> 00:15:23,131
+a ai now for some reason is it listening gemini
+
+231
+00:15:24,753 --> 00:15:25,333
+okay google
+
+232
+00:15:26,674 --> 00:15:29,216
+okay so it's on i always turn it off but
+
+233
+00:15:30,237 --> 00:15:32,999
+you got react so that's the idea so how can
+
+234
+00:15:34,257 --> 00:15:34,597
+Now,
+
+235
+00:15:35,378 --> 00:15:38,280
+just this hash, okay, can
+
+236
+00:15:39,181 --> 00:15:41,043
+explain us the whole book.
+
+237
+00:15:41,203 --> 00:15:43,205
+How is it possible just with one hash?
+
+238
+00:15:44,025 --> 00:15:47,408
+And here the idea of the
+
+239
+00:15:48,909 --> 00:15:51,852
+storage route, the state route that we have seen earlier
+
+240
+00:15:52,833 --> 00:15:54,394
+would make sense, the state route.
+
+241
+00:15:54,734 --> 00:15:55,315
+So we'll be
+
+242
+00:15:56,176 --> 00:15:58,077
+discussing the state route now.
+
+243
+00:15:58,117 --> 00:16:02,301
+So state route is just one hash that stands for the whole state.
+
+244
+00:16:02,621 --> 00:16:07,785
+Just one hash will contain the state of the whole Ethereum blockchain.
+
+245
+00:16:07,805 --> 00:16:10,326
+We don't have to store all of the states.
+
+246
+00:16:10,827 --> 00:16:15,950
+Change one balance on the line and this hash will change and every block carries with it.
+
+247
+00:16:15,970 --> 00:16:17,731
+It's the same Merkle route we studied.
+
+248
+00:16:20,532 --> 00:16:21,992
+In the phone book, we have tabs.
+
+249
+00:16:22,032 --> 00:16:23,453
+You can search for the data.
+
+250
+00:16:23,633 --> 00:16:29,854
+Just the hash of your address will give these 64 hexadecimal digits and each digit will pick
+
+251
+00:16:29,894 --> 00:16:33,875
+the next tab. It's the same Merkle root that we discussed.
+
+252
+00:16:33,935 --> 00:16:36,735
+If you look at this block, which starts with this
+
+253
+00:16:37,495 --> 00:16:41,876
+state root, this state root contains all the hashes in the tree.
+
+254
+00:16:42,436 --> 00:16:43,677
+It
+
+255
+00:16:44,857 --> 00:16:45,337
+is the
+
+256
+00:16:46,757 --> 00:16:49,558
+same tree that I explained in the Merkle root.
+
+257
+00:16:49,618 --> 00:16:50,258
+It contains
+
+258
+00:16:50,999 --> 00:16:54,282
+the hashes as you can see here for each
+
+259
+00:16:55,122 --> 00:16:58,806
+two or three nodes in the graph
+
+260
+00:16:59,607 --> 00:16:59,727
+and
+
+261
+00:17:00,527 --> 00:17:07,034
+eventually it will go to the to the root so root will be the our state root so state root hash
+
+262
+00:17:07,594 --> 00:17:13,920
+will contain all the state of the blockchain and if you change something here of course the
+
+263
+00:17:15,201 --> 00:17:20,245
+the the route will change okay if you don't know this please recap the topic on the merkle
+
+264
+00:17:20,285 --> 00:17:25,990
+route okay this is very very important so each page holds the hash of the next one so there
+
+265
+00:17:26,050 --> 00:17:30,033
+are some pages and they contain the hash of the next uh
+
+266
+00:17:31,415 --> 00:17:33,997
+page in the in the block so we walked
+
+267
+00:17:34,797 --> 00:17:39,862
+them from header down and hashed every page ourselves so in this case we have the
+
+268
+00:17:40,622 --> 00:17:47,005
+a hash of the every page so there are eight pages and uh three thousand bytes in all so every
+
+269
+00:17:47,065 --> 00:17:47,885
+hash will match
+
+270
+00:17:48,785 --> 00:17:51,046
+so if you change single digit
+
+271
+00:17:51,826 --> 00:17:57,789
+of the balance in any case the final page will change also okay this is actually my course
+
+272
+00:17:57,949 --> 00:18:02,211
+uh address so here you can see uh it has all the
+
+273
+00:18:02,911 --> 00:18:08,613
+uh all the transactions and all the pages from the book so one hash locks the whole book and
+
+274
+00:18:08,693 --> 00:18:15,202
+few pages can prove any line of it so we can just look at the one hash to see if nothing is
+
+275
+00:18:15,282 --> 00:18:19,207
+changed and we can look at some pages to understand which
+
+276
+00:18:20,108 --> 00:18:24,494
+transaction which account is included in that transaction so which
+
+277
+00:18:25,355 --> 00:18:29,697
+account actually send money on that block so this is how we store
+
+278
+00:18:30,537 --> 00:18:36,660
+the whole book thanks to the to the tree tree okay we call it tree but it's a
+
+279
+00:18:37,821 --> 00:18:43,623
+similar merkle tree that you already started in the bitcoin so we have to store the state root
+
+280
+00:18:43,763 --> 00:18:46,905
+one hash will stand for the whole state
+
+281
+00:18:48,326 --> 00:18:54,930
+And this gives us an idea of the account, but account actually has two different types of account
+
+282
+00:18:55,011 --> 00:18:57,332
+in Ethereum. Ethereum, I told you, it's very complex.
+
+283
+00:18:57,352 --> 00:18:59,353
+In Ethereum, we have two types of accounts.
+
+284
+00:19:00,014 --> 00:19:01,195
+One is called EOA,
+
+285
+00:19:02,155 --> 00:19:04,697
+excellent externally owned account.
+
+286
+00:19:05,237 --> 00:19:11,022
+and there is a contract account you never seen contract account until i show you the demo earlier
+
+287
+00:19:11,462 --> 00:19:14,825
+but you've been using the eoa okay in in the class
+
+288
+00:19:15,585 --> 00:19:18,508
+uh this is the student's account you see he has an address
+
+289
+00:19:19,228 --> 00:19:19,348
+and
+
+290
+00:19:20,270 --> 00:19:25,915
+it is the account that is most used by the people to do the transaction because this is not
+
+291
+00:19:25,955 --> 00:19:27,817
+a good explanation but it is
+
+292
+00:19:28,618 --> 00:19:34,403
+the external owned account so the private key controls it there is a private key will say that
+
+293
+00:19:34,503 --> 00:19:40,109
+this belongs to you okay to a person whoever holds the key can sign
+
+294
+00:19:41,010 --> 00:19:41,110
+and
+
+295
+00:19:42,285 --> 00:19:43,545
+act on that account, okay?
+
+296
+00:19:43,765 --> 00:19:46,026
+So if you have the key, you are the owner of the AOA.
+
+297
+00:19:46,406 --> 00:19:49,487
+So your Metamask account one or account two that you had
+
+298
+00:19:50,207 --> 00:19:50,647
+are the
+
+299
+00:19:51,607 --> 00:19:52,988
+external owner accounts, okay?
+
+300
+00:19:53,408 --> 00:19:53,588
+But
+
+301
+00:19:54,288 --> 00:19:57,429
+this was already in the Bitcoin, so we knew what is this.
+
+302
+00:19:57,469 --> 00:20:00,269
+But what about the other one, the contract account?
+
+303
+00:20:00,289 --> 00:20:02,250
+The contract account, it is the
+
+304
+00:20:03,070 --> 00:20:04,390
+account for a smart contract.
+
+305
+00:20:04,631 --> 00:20:06,051
+You remember my previous example?
+
+306
+00:20:06,931 --> 00:20:07,971
+Just a second ago.
+
+307
+00:20:09,852 --> 00:20:10,312
+Where is it?
+
+308
+00:20:15,803 --> 00:20:20,093
+here so you see this is the account that i
+
+309
+00:20:21,109 --> 00:20:24,891
+from my computer, I tried to send the transaction to this program.
+
+310
+00:20:25,191 --> 00:20:28,313
+This program lives somewhere in the blockchain.
+
+311
+00:20:28,993 --> 00:20:35,897
+And when I tried to save some data on that account, that account had to
+
+312
+00:20:36,237 --> 00:20:39,999
+store my value. And that account also has its own address.
+
+313
+00:20:40,199 --> 00:20:41,400
+And this is what I'm telling you.
+
+314
+00:20:41,540 --> 00:20:42,761
+It is the contract account.
+
+315
+00:20:42,781 --> 00:20:46,082
+So contract account is the account for the smart contract.
+
+316
+00:20:46,543 --> 00:20:49,644
+So we'll see again a lot of examples on smart contract.
+
+317
+00:20:49,724 --> 00:20:56,010
+It's just a code. and the code will control it so no private key exists here so it cannot start
+
+318
+00:20:56,230 --> 00:21:03,097
+anything it's just some uh dump address which will react when transaction calls it so if
+
+319
+00:21:03,197 --> 00:21:04,758
+i call this transaction like
+
+320
+00:21:06,060 --> 00:21:08,522
+in this case like if i say store 100
+
+321
+00:21:09,817 --> 00:21:12,379
+I am contacting that damn address
+
+322
+00:21:13,299 --> 00:21:17,242
+and it is reacting. It cannot react on its own.
+
+323
+00:21:17,322 --> 00:21:17,662
+It is
+
+324
+00:21:18,363 --> 00:21:20,764
+a stale account. But this one
+
+325
+00:21:21,505 --> 00:21:25,407
+belongs to me. I can always interact and send some money or
+
+326
+00:21:26,688 --> 00:21:28,129
+interact with the network.
+
+327
+00:21:28,209 --> 00:21:33,572
+Still, I trust, I believe it's quite confusing, but
+
+328
+00:21:34,353 --> 00:21:35,974
+everything will come at some time.
+
+329
+00:21:37,732 --> 00:21:40,355
+uh you will have an idea eventually okay so
+
+330
+00:21:41,476 --> 00:21:47,962
+uh so eoa is your account this is the account of a smart contract so ethereum has a smart contracts
+
+331
+00:21:49,103 --> 00:21:50,184
+just to confuse you more
+
+332
+00:21:51,254 --> 00:21:55,217
+After 2025, now EOA can also point at the code, but
+
+333
+00:21:55,918 --> 00:21:59,340
+forget that for now. Ethereum has a lot of stuff.
+
+334
+00:21:59,841 --> 00:22:01,342
+I'm not going to ask you this.
+
+335
+00:22:01,362 --> 00:22:04,604
+It has a lot of updates. We don't have to follow everything.
+
+336
+00:22:04,624 --> 00:22:04,985
+We're not
+
+337
+00:22:06,566 --> 00:22:10,849
+becoming blockchain engineers in this course, but just to have an idea.
+
+338
+00:22:10,869 --> 00:22:14,352
+For this thing, you can leave it for now because there are so many updates.
+
+339
+00:22:14,872 --> 00:22:19,916
+so one kind of an account signs the other will run the code two accounts now you have to remember
+
+340
+00:22:20,136 --> 00:22:26,260
+one is my teacher account where you send the money now later on i will create another account
+
+341
+00:22:26,420 --> 00:22:29,162
+which will be smart contract and you will be interacting
+
+342
+00:22:30,163 --> 00:22:32,045
+with that smart contract.
+
+343
+00:22:32,085 --> 00:22:34,907
+That's the idea. This is something about your project.
+
+344
+00:22:36,549 --> 00:22:39,131
+Your project and project would be something about this.
+
+345
+00:22:39,571 --> 00:22:40,572
+Two kinds of account.
+
+346
+00:22:41,333 --> 00:22:47,518
+Externally owned account can send messages to the other externally owned accounts or to the
+
+347
+00:22:47,558 --> 00:22:48,319
+other contracts.
+
+348
+00:22:49,345 --> 00:22:52,326
+by creating and signing the transaction using its private key.
+
+349
+00:22:52,726 --> 00:22:55,907
+If you see here, externally owned account can
+
+350
+00:22:57,067 --> 00:23:02,389
+do the transaction to another account, so students sending money to my account, or I can, from
+
+351
+00:23:02,429 --> 00:23:06,050
+my computer, from my account, do the transaction.
+
+352
+00:23:06,410 --> 00:23:09,210
+It is set by motion by the external account.
+
+353
+00:23:09,571 --> 00:23:10,051
+I do it
+
+354
+00:23:10,831 --> 00:23:14,252
+on the contract account, the same example I showed you,
+
+355
+00:23:15,072 --> 00:23:15,192
+and
+
+356
+00:23:15,892 --> 00:23:17,793
+sometimes this contract
+
+357
+00:23:18,653 --> 00:23:24,777
+after my initiation of this call so after i initiate this call he can call the another contract
+
+358
+00:23:24,837 --> 00:23:29,941
+maybe maybe okay in that example i didn't do it but this is just an example on its own
+
+359
+00:23:30,701 --> 00:23:31,562
+on its own
+
+360
+00:23:32,283 --> 00:23:37,066
+this guy cannot communicate smart contract will not be able to communicate with the others
+
+361
+00:23:37,186 --> 00:23:38,507
+okay this is the basic
+
+362
+00:23:39,267 --> 00:23:39,928
+basic idea
+
+363
+00:23:42,236 --> 00:23:42,657
+So far,
+
+364
+00:23:43,597 --> 00:23:50,022
+let's move on. If you have questions, you can leave it also in the questions and answers, but
+
+365
+00:23:50,823 --> 00:23:56,827
+wait for the next part of the Ethereum, everything will be clear.
+
+366
+00:23:56,867 --> 00:24:01,971
+This is the part two, there will be part three, hopefully, and there will be a demo.
+
+367
+00:24:02,071 --> 00:24:05,674
+I will do the demo before part three, maybe because it's very, very important.
+
+368
+00:24:06,294 --> 00:24:10,836
+that's the that's the idea but before that again you have to understand what's the meaning
+
+369
+00:24:10,876 --> 00:24:13,736
+of a nonce nonce you already know from the
+
+370
+00:24:14,837 --> 00:24:21,479
+blockchain bitcoin bitcoin had a nonce but here the nonce has a different idea so nonce if
+
+371
+00:24:21,499 --> 00:24:24,340
+you have an account the nonce is just a counter
+
+372
+00:24:25,502 --> 00:24:28,844
+It's how many transactions this account has sent.
+
+373
+00:24:29,364 --> 00:24:35,528
+It's just the counter. Your first transaction carries nonce zero, second will be one.
+
+374
+00:24:35,988 --> 00:24:41,712
+It may not skip. Nonce five waits until the fourth one will finish.
+
+375
+00:24:43,773 --> 00:24:48,576
+Same word we already used in lecture seven, but here is different meaning.
+
+376
+00:24:50,096 --> 00:24:55,179
+The nonce in Bitcoin, if you remember, it was just the miner who used to keep changing it in
+
+377
+00:24:55,199 --> 00:24:58,701
+the block header. Now it's just a counter in the account.
+
+378
+00:24:59,001 --> 00:25:02,743
+Both numbers used once, but don't mix them up.
+
+379
+00:25:02,783 --> 00:25:04,104
+They are completely two
+
+380
+00:25:05,004 --> 00:25:05,885
+different ideas.
+
+381
+00:25:07,407 --> 00:25:10,650
+Here is an example. One student, one counter.
+
+382
+00:25:11,050 --> 00:25:12,191
+This is the actual block.
+
+383
+00:25:13,412 --> 00:25:14,814
+I got it from Ethereum.
+
+384
+00:25:16,315 --> 00:25:20,839
+If you look at here, the first time when you do the transaction, nonce would be zero and then
+
+385
+00:25:21,220 --> 00:25:25,283
+nonce become one with the second transaction and counter is two at the end.
+
+386
+00:25:25,323 --> 00:25:28,086
+Next one must be two, not three.
+
+387
+00:25:30,939 --> 00:25:37,527
+If the thief copies your signed payment, which is the copy of your nonce zero, which is valid,
+
+388
+00:25:37,627 --> 00:25:40,010
+okay, they can not
+
+389
+00:25:40,931 --> 00:25:45,175
+replay. So replay attack doesn't work because it has the nonce zero.
+
+390
+00:25:45,716 --> 00:25:48,799
+In order to send it, they must create a nonce,
+
+391
+00:25:51,067 --> 00:25:56,530
+It should be value of a nonce too, otherwise the network will reject it.
+
+392
+00:25:56,590 --> 00:26:00,752
+But why the Bitcoin had no this kind of counter?
+
+393
+00:26:01,771 --> 00:26:04,933
+because when we used to spend money,
+
+394
+00:26:05,854 --> 00:26:12,759
+our output was gone. You had some banknotes in your pocket and you spent, it was gone, or
+
+395
+00:26:12,860 --> 00:26:16,342
+it was returned as a new UTXO, if you remember.
+
+396
+00:26:16,723 --> 00:26:19,304
+Copied payment finds nothing to spend.
+
+397
+00:26:19,365 --> 00:26:21,046
+If someone will copy my
+
+398
+00:26:21,866 --> 00:26:26,810
+transaction that is in the Bitcoin, they cannot re-spend it because it doesn't exist anymore
+
+399
+00:26:26,850 --> 00:26:30,032
+but in ethereum it's different in ethereum as you can see
+
+400
+00:26:31,012 --> 00:26:32,933
+when you do the transaction
+
+401
+00:26:34,554 --> 00:26:39,037
+the balance is not gone balance is in the state so state keeps your balance
+
+402
+00:26:39,868 --> 00:26:44,670
+Someone actually tried to send, do the transaction that you already did.
+
+403
+00:26:44,730 --> 00:26:45,511
+They can try to
+
+404
+00:26:46,271 --> 00:26:49,833
+replay attack it, but they cannot do it because of the nonce.
+
+405
+00:26:50,053 --> 00:26:51,554
+Idea for nonce is this, okay?
+
+406
+00:26:52,154 --> 00:26:56,596
+So chain ID stops the copy of another chain and the nonce stops the
+
+407
+00:26:57,317 --> 00:27:01,419
+copy of the same chain. So we keep the nonce for this.
+
+408
+00:27:01,879 --> 00:27:04,761
+Bitcoin is a spent output is gone.
+
+409
+00:27:06,189 --> 00:27:12,075
+see it, it's gone. If someone tries to send your spend your ETH, they will see that your account
+
+410
+00:27:12,095 --> 00:27:13,076
+doesn't have it anymore.
+
+411
+00:27:13,576 --> 00:27:16,138
+But in Ethereum, we use nonce.
+
+412
+00:27:16,519 --> 00:27:21,003
+So if the nonce is already used in the blockchain, it means that this
+
+413
+00:27:22,304 --> 00:27:25,747
+money is already gone. They cannot redo this.
+
+414
+00:27:27,851 --> 00:27:30,652
+And what I said about here is very important.
+
+415
+00:27:30,692 --> 00:27:34,274
+Like after nonce zero, there will be nonce one and then nonce two.
+
+416
+00:27:34,794 --> 00:27:38,576
+But sometimes what if your transaction will stuck?
+
+417
+00:27:38,976 --> 00:27:40,937
+Okay, just a second, I will take a break.
+
+418
+00:27:42,858 --> 00:27:43,038
+So
+
+419
+00:27:43,958 --> 00:27:44,959
+if the transaction is
+
+420
+00:27:47,080 --> 00:27:47,440
+stuck,
+
+421
+00:27:48,154 --> 00:27:52,076
+As I said, you cannot use the other next nonce because it has to wait.
+
+422
+00:27:52,636 --> 00:27:53,197
+And what if
+
+423
+00:27:54,737 --> 00:27:55,658
+the fee that you've
+
+424
+00:27:56,818 --> 00:28:02,201
+attached for the transaction is very low and nobody will pick up your transaction, for instance,
+
+425
+00:28:02,261 --> 00:28:04,743
+okay? Can you get it back, your payment?
+
+426
+00:28:04,903 --> 00:28:07,564
+No. Once you signed it and send it into the
+
+427
+00:28:08,885 --> 00:28:09,525
+blockchain,
+
+428
+00:28:10,566 --> 00:28:11,326
+the mempool
+
+429
+00:28:12,026 --> 00:28:12,747
+of many nodes
+
+430
+00:28:13,487 --> 00:28:19,893
+will keep it so the mempool will store your transaction but no one will keep it and then there
+
+431
+00:28:19,933 --> 00:28:22,054
+is a very big problem as i said uh
+
+432
+00:28:22,875 --> 00:28:29,841
+if you have this nonce like you did the nonce 7 and nonce 80s and the next transaction
+
+433
+00:28:29,901 --> 00:28:32,383
+is the fee is very low uh it will
+
+434
+00:28:33,624 --> 00:28:39,129
+stay there and you cannot do the nonce 9 and the nonce 10 next transactions in that case what
+
+435
+00:28:39,189 --> 00:28:39,810
+what you can do
+
+436
+00:28:40,837 --> 00:28:46,405
+that case the the solution is very easy you sign the new transaction with the same nonce just
+
+437
+00:28:46,545 --> 00:28:48,607
+use nonce 8 again okay
+
+438
+00:28:49,428 --> 00:28:56,037
+and with the higher fee now the the the miners that we discussed in the bitcoin uh
+
+439
+00:28:57,158 --> 00:29:03,382
+blockchain we still have miners but they do something else in the ethereum we'll see but they
+
+440
+00:29:03,422 --> 00:29:06,403
+will look at your transaction and then they will
+
+441
+00:29:07,564 --> 00:29:12,587
+consume your transaction they will validate your transaction because this one has higher fee
+
+442
+00:29:13,107 --> 00:29:19,651
+so only one of the two can enter the block so the eight will be picked up and it's it is included
+
+443
+00:29:19,731 --> 00:29:25,654
+in the new block and automatically the nonce eight will drop because Now it's impossible because
+
+444
+00:29:25,714 --> 00:29:27,954
+there cannot be two nonces.
+
+445
+00:29:27,974 --> 00:29:29,515
+So this will be dropped.
+
+446
+00:29:30,535 --> 00:29:32,436
+So that's it. That's the idea
+
+447
+00:29:33,176 --> 00:29:39,378
+of having the nonce. Nonce is the queue and one stuck transaction holds back every
+
+448
+00:29:39,939 --> 00:29:40,539
+later one.
+
+449
+00:29:41,278 --> 00:29:42,379
+This is the solution
+
+450
+00:29:43,300 --> 00:29:44,942
+to do the transaction
+
+451
+00:29:45,843 --> 00:29:49,486
+and if you closely look into the transaction
+
+452
+00:29:50,227 --> 00:29:53,510
+block you see the nonce but you never see the field
+
+453
+00:29:54,391 --> 00:29:57,394
+where the transaction is from.
+
+454
+00:30:01,149 --> 00:30:07,090
+Explorers actually show it, but usually we don't include the from inside the Ethereum because
+
+455
+00:30:07,150 --> 00:30:08,351
+of the transaction hash.
+
+456
+00:30:08,911 --> 00:30:12,112
+So transaction hash is the name of the transaction.
+
+457
+00:30:12,552 --> 00:30:18,313
+It is using the Kecak 256 of the signed bytes.
+
+458
+00:30:18,373 --> 00:30:21,134
+So it is the Ethereum's transaction ID.
+
+459
+00:30:21,294 --> 00:30:25,435
+So transaction ID is the transaction hash for the Ethereum.
+
+460
+00:30:25,875 --> 00:30:30,196
+It's the SHA-256 applied twice in lecture six.
+
+461
+00:30:30,336 --> 00:30:34,497
+We already did this, but here is the KCHUK-256.
+
+462
+00:30:34,977 --> 00:30:38,118
+So in this example, I have 119 bytes
+
+463
+00:30:38,898 --> 00:30:42,659
+and we hashed them and we got the same hash as the page.
+
+464
+00:30:42,699 --> 00:30:46,620
+So if you take this transaction and if you hash it with the KCHUK, you get this
+
+465
+00:30:47,961 --> 00:30:49,181
+transaction hash.
+
+466
+00:30:50,201 --> 00:30:52,722
+And this transaction hash, if you look inside,
+
+467
+00:30:54,373 --> 00:30:56,094
+This transaction has the chain ID.
+
+468
+00:30:56,434 --> 00:31:02,295
+Remember the chain ID? Chain ID, this tells us, differentiates the main
+
+469
+00:31:04,315 --> 00:31:07,636
+net from the test net. Since it's a SEPOLIA, it has this
+
+470
+00:31:08,376 --> 00:31:12,377
+transaction ID. The nonce is zero because this is the first transaction in
+
+471
+00:31:13,297 --> 00:31:14,037
+this example.
+
+472
+00:31:14,897 --> 00:31:16,998
+This is the address where I'm sending to.
+
+473
+00:31:17,378 --> 00:31:18,478
+It actually exists.
+
+474
+00:31:19,578 --> 00:31:25,543
+and the value i'm sending uh some students is sending zero zero one ethereum maybe and data
+
+475
+00:31:26,263 --> 00:31:29,586
+is nothing inside is empty because this is the
+
+476
+00:31:30,967 --> 00:31:35,610
+external owned account and is not sending money to the
+
+477
+00:31:36,611 --> 00:31:42,896
+contract he's sending money to the person externally owned account another external only account
+
+478
+00:31:42,916 --> 00:31:47,840
+that's why we don't have the data no program is called here so this is why it's empty but later
+
+479
+00:31:47,900 --> 00:31:48,541
+on we'll see
+
+480
+00:31:49,502 --> 00:31:55,326
+very very interesting use cases and there are three strange numbers there is a gas fee there
+
+481
+00:31:55,387 --> 00:32:02,112
+is a gas limit and some more idea about gases we'll study this in the upcoming slides and then
+
+482
+00:32:02,132 --> 00:32:07,915
+there is a signature signature is your private keys proof that you send this money okay the
+
+483
+00:32:07,935 --> 00:32:09,496
+computer takes your signature
+
+484
+00:32:10,317 --> 00:32:14,379
+and your signed bytes they recover the public key using the elliptic
+
+485
+00:32:15,239 --> 00:32:20,983
+cryptography algorithm that we again covered this in the beginning of the course and they apply
+
+486
+00:32:21,023 --> 00:32:27,467
+the k chuck and keep the last many bytes they get some number and this number guys this is
+
+487
+00:32:27,547 --> 00:32:27,707
+the
+
+488
+00:32:28,765 --> 00:32:28,965
+the
+
+489
+00:32:30,407 --> 00:32:34,973
+address of the guy who is sending the transaction.
+
+490
+00:32:34,993 --> 00:32:37,857
+So this tells us where it's coming from.
+
+491
+00:32:38,458 --> 00:32:39,880
+We don't have to explicitly
+
+492
+00:32:40,721 --> 00:32:46,308
+put it inside the transaction because your signature is actually the data that is the from.
+
+493
+00:32:47,009 --> 00:32:50,611
+if you change anything here of course this data will change and then
+
+494
+00:32:51,791 --> 00:32:57,614
+it cannot prove that this data is coming from you okay this is the only way that we know that
+
+495
+00:32:57,674 --> 00:33:04,116
+the data is coming exactly from your account okay that's the idea so the life of a
+
+496
+00:33:04,157 --> 00:33:05,277
+transaction is actually
+
+497
+00:33:06,237 --> 00:33:11,920
+goes through many many steps actually there are seven steps after you press confirm in your
+
+498
+00:33:13,040 --> 00:33:13,661
+transaction
+
+499
+00:33:14,981 --> 00:33:15,762
+uh and uh
+
+500
+00:33:18,123 --> 00:33:21,965
+it consists of this so it your wallet you sign it
+
+501
+00:33:22,885 --> 00:33:27,828
+you try to remember what you did when you are sending the transaction to my account so
+
+502
+00:33:29,028 --> 00:33:31,329
+your wallet signed it with your private key
+
+503
+00:33:32,810 --> 00:33:36,452
+and you have to just wait in the mempool for some time
+
+504
+00:33:37,212 --> 00:33:38,633
+someone will pick it up and then
+
+505
+00:33:39,783 --> 00:33:40,263
+send it
+
+506
+00:33:41,104 --> 00:33:47,791
+and there are so many things after that happens you never saw the price should be
+
+507
+00:33:48,672 --> 00:33:53,677
+set and you have to pay the fee you have to run it every node you have to write it somebody
+
+508
+00:33:53,697 --> 00:33:57,501
+has to write it into the block of the blockchain so the members of the
+
+509
+00:33:59,983 --> 00:34:02,104
+uh ethereum blockchain they have to vote on your
+
+510
+00:34:02,864 --> 00:34:08,966
+block on this block that is created and then there is a finality where everything will be finalized
+
+511
+00:34:09,026 --> 00:34:13,108
+and you cannot undo things okay so um
+
+512
+00:34:14,076 --> 00:34:17,239
+Payment on your screen looks very instant and very simple.
+
+513
+00:34:17,579 --> 00:34:19,321
+You saw it, it was very simple.
+
+514
+00:34:19,741 --> 00:34:24,906
+But behind it, there are thousands of machines that do not trust each other and they must run
+
+515
+00:34:25,246 --> 00:34:27,328
+and write down and agree.
+
+516
+00:34:27,528 --> 00:34:30,331
+All of them must agree. And each this question mark
+
+517
+00:34:32,092 --> 00:34:35,015
+is a job that somebody does and we'll be studying all of them
+
+518
+00:34:36,416 --> 00:34:40,159
+very soon. So already in 12 seconds,
+
+519
+00:34:40,920 --> 00:34:47,763
+the block will be generated and after 15 minutes your block will be final okay so three questions
+
+520
+00:34:47,823 --> 00:34:54,766
+from now on i will try to explain who pays all that work how much they
+
+521
+00:34:54,806 --> 00:35:00,688
+pay and what exactly runs it okay what is this what what happens when you send money
+
+522
+00:35:01,872 --> 00:35:06,016
+and who writes the block and why can nobody cheat in this case.
+
+523
+00:35:07,217 --> 00:35:07,438
+Each
+
+524
+00:35:08,318 --> 00:35:13,143
+one gets its own part and I will explain them
+
+525
+00:35:14,625 --> 00:35:19,490
+in this set of slides. Next, nothing is free on a machine shared by everyone.
+
+526
+00:35:19,730 --> 00:35:24,555
+What's the price? We have a blockchain, everyone running these transactions,
+
+527
+00:35:25,275 --> 00:35:31,202
+and I told you that we don't have the idea of the proof of work algorithm so you don't have
+
+528
+00:35:31,262 --> 00:35:31,843
+to spend
+
+529
+00:35:32,904 --> 00:35:35,487
+a lot of mathematical activities to
+
+530
+00:35:38,356 --> 00:35:45,141
+to find the nones in ethereum we don't have idea of finding the nones okay there is no difficulty
+
+531
+00:35:45,701 --> 00:35:52,666
+so here something else we have we'll cover this but when you do this what is mining
+
+532
+00:35:52,726 --> 00:35:55,728
+so what what are you actually paying for so
+
+533
+00:35:57,404 --> 00:35:59,245
+I want to start with this
+
+534
+00:35:59,986 --> 00:36:04,448
+strange difference to explain you what the fee is.
+
+535
+00:36:05,048 --> 00:36:05,529
+Look here.
+
+536
+00:36:06,669 --> 00:36:11,152
+I have two payments. Payment one and payment two.
+
+537
+00:36:11,192 --> 00:36:12,032
+Payment one
+
+538
+00:36:13,233 --> 00:36:15,814
+is the actual payment. You can look it up.
+
+539
+00:36:16,414 --> 00:36:20,076
+Some student is sending to my account 001 Ethereum at 6.41 AM, for instance,
+
+540
+00:36:21,017 --> 00:36:21,497
+and the fee
+
+541
+00:36:28,010 --> 00:36:31,052
+fee that you pay for this transaction is this much.
+
+542
+00:36:32,773 --> 00:36:33,033
+But
+
+543
+00:36:34,814 --> 00:36:36,135
+if you look at
+
+544
+00:36:36,916 --> 00:36:37,776
+another payment
+
+545
+00:36:38,777 --> 00:36:41,819
+after how many minutes, after two minutes,
+
+546
+00:36:42,959 --> 00:36:44,800
+after two minutes, if you do the same,
+
+547
+00:36:45,641 --> 00:36:47,722
+similar transaction with 0.02
+
+548
+00:36:48,523 --> 00:36:50,144
+ETH, after two minutes,
+
+549
+00:36:53,170 --> 00:36:58,434
+to a different account which is brand new this is a new one okay this one exists this one is
+
+550
+00:36:58,514 --> 00:36:58,674
+new
+
+551
+00:36:59,395 --> 00:37:01,676
+and you will see the amazing difference
+
+552
+00:37:02,417 --> 00:37:06,119
+okay the difference in fee is almost 10 times
+
+553
+00:37:07,100 --> 00:37:13,325
+you have to pay 10 times more fee just do your transaction but
+
+554
+00:37:13,985 --> 00:37:14,746
+there is a difference
+
+555
+00:37:15,688 --> 00:37:18,812
+Why they are almost 10 times different?
+
+556
+00:37:20,033 --> 00:37:23,117
+The difference is that the fee is not the percentage of the money.
+
+557
+00:37:23,217 --> 00:37:24,678
+So look at the difference in money.
+
+558
+00:37:24,999 --> 00:37:26,500
+I'm not spending too much money.
+
+559
+00:37:26,580 --> 00:37:28,563
+Why this is 10 times the fee is bigger?
+
+560
+00:37:29,163 --> 00:37:30,885
+Was the network busier? No.
+
+561
+00:37:31,732 --> 00:37:36,999
+In Bitcoin, we discussed that in Bitcoin transactions, if the network is busy, you have to
+
+562
+00:37:37,039 --> 00:37:39,582
+pay more fee, right? But in Ethereum, it's not like this.
+
+563
+00:37:39,963 --> 00:37:43,367
+In Ethereum, it doesn't depend on the network.
+
+564
+00:37:43,647 --> 00:37:47,432
+In two minutes, network in two minutes doesn't change quite a lot.
+
+565
+00:37:47,893 --> 00:37:50,015
+Why is 10 times bigger than the fee?
+
+566
+00:37:50,736 --> 00:37:57,382
+we checked every first payment to brand new address so far and same jump 43 times out of
+
+567
+00:37:57,522 --> 00:38:04,247
+43 so if you uh if you try this on any new address on your computer you will see that the
+
+568
+00:38:04,307 --> 00:38:11,153
+price is quite a lot and that's that's the very interesting idea in the the ethereum ethereum
+
+569
+00:38:11,253 --> 00:38:17,959
+has something called gas fee okay it has the fee we call it gas i will explain what the gas
+
+570
+00:38:18,039 --> 00:38:18,139
+is
+
+571
+00:38:18,840 --> 00:38:18,880
+uh
+
+572
+00:38:20,569 --> 00:38:25,432
+If you look at your transactions in the homeworks, you will see this jump.
+
+573
+00:38:25,853 --> 00:38:30,576
+And this jump is explained by the meter that we will start in the next slide, where
+
+574
+00:38:31,737 --> 00:38:37,860
+everything is calculated based on the load you put on the Ethereum blockchain.
+
+575
+00:38:38,301 --> 00:38:42,644
+The load, okay? Here, the load is quite low compared to this one.
+
+576
+00:38:42,684 --> 00:38:49,228
+Why? Here, you are sending Ethereum to the account that already exists.
+
+577
+00:38:50,025 --> 00:38:51,026
+If it already exists,
+
+578
+00:38:51,946 --> 00:38:53,447
+there will be quite a few
+
+579
+00:38:54,628 --> 00:38:57,089
+actions to be carried out to do the transaction.
+
+580
+00:38:57,149 --> 00:38:58,310
+That's why fee is quite low.
+
+581
+00:38:58,610 --> 00:39:00,471
+But this one is new account.
+
+582
+00:39:01,052 --> 00:39:03,393
+And when you send the money to the new account,
+
+583
+00:39:04,214 --> 00:39:05,775
+this account is not yet created.
+
+584
+00:39:06,575 --> 00:39:07,536
+So you
+
+585
+00:39:08,276 --> 00:39:13,579
+are asking the Ethereum blockchain to create the new account because it doesn't exist.
+
+586
+00:39:14,240 --> 00:39:17,121
+And Ethereum blockchain has to do some work and work
+
+587
+00:39:18,480 --> 00:39:21,362
+amount of work is done in the
+
+588
+00:39:22,362 --> 00:39:22,743
+Ethereum
+
+589
+00:39:24,464 --> 00:39:26,125
+requires some more fee. Okay.
+
+590
+00:39:26,145 --> 00:39:27,345
+That's what we are going to study.
+
+591
+00:39:27,385 --> 00:39:27,986
+This is called
+
+592
+00:39:28,686 --> 00:39:31,368
+the gas meter. Okay. What the meter is.
+
+593
+00:39:31,408 --> 00:39:34,690
+So someone sends a program that never ends.
+
+594
+00:39:35,150 --> 00:39:35,771
+What happens?
+
+595
+00:39:36,691 --> 00:39:36,871
+So
+
+596
+00:39:37,612 --> 00:39:38,152
+assume that
+
+597
+00:39:40,573 --> 00:39:42,114
+you wrote some program. Okay.
+
+598
+00:39:42,455 --> 00:39:43,075
+Like this one.
+
+599
+00:39:45,497 --> 00:39:52,101
+again here you wrote a program okay and you want to save it in the ethereum blockchain
+
+600
+00:39:52,861 --> 00:39:56,203
+and it has infinite loop okay
+
+601
+00:39:58,084 --> 00:40:00,185
+so you can just say while and it will
+
+602
+00:40:01,086 --> 00:40:02,446
+give it to you okay
+
+603
+00:40:03,487 --> 00:40:03,587
+one
+
+604
+00:40:05,308 --> 00:40:11,551
+and it is really bad code okay it's an infinite loop okay and it should tell me the error somewhere
+
+605
+00:40:11,611 --> 00:40:12,732
+yeah it's telling me here
+
+606
+00:40:14,991 --> 00:40:16,977
+Okay here it says something to write
+
+607
+00:40:17,839 --> 00:40:19,744
+number equal to number.
+
+608
+00:40:22,952 --> 00:40:23,414
+Save it.
+
+609
+00:40:28,937 --> 00:40:30,779
+Yeah, but I will explain this later.
+
+610
+00:40:30,799 --> 00:40:35,723
+But just to explain you that, let's assume you create an infinite loop.
+
+611
+00:40:36,604 --> 00:40:36,764
+And
+
+612
+00:40:37,705 --> 00:40:39,566
+when you create an infinite loop,
+
+613
+00:40:40,467 --> 00:40:43,170
+every node must run this program because it's a blockchain.
+
+614
+00:40:43,210 --> 00:40:45,812
+When you run this program, every
+
+615
+00:40:47,053 --> 00:40:49,495
+block will run it. And one endless loop
+
+616
+00:40:51,277 --> 00:40:54,219
+can freeze all the computers in the world, okay?
+
+617
+00:40:54,800 --> 00:40:56,041
+For free, forever.
+
+618
+00:40:57,510 --> 00:41:01,371
+So node cannot read the program, nor if it will finish.
+
+619
+00:41:02,291 --> 00:41:06,952
+Actually, there is no way to understand if the program has infinite loop or not, just looking
+
+620
+00:41:07,052 --> 00:41:09,473
+at it, okay? So Ethereum doesn't try it.
+
+621
+00:41:10,213 --> 00:41:11,553
+So the program run,
+
+622
+00:41:12,374 --> 00:41:13,394
+the program will run,
+
+623
+00:41:14,274 --> 00:41:16,995
+and make the sender to pay for each step.
+
+624
+00:41:17,135 --> 00:41:21,816
+So if you wrote this bad code, or if you are using this bad code,
+
+625
+00:41:22,596 --> 00:41:25,297
+and the sender will pay
+
+626
+00:41:26,262 --> 00:41:31,368
+to run that code, okay? So in Bitcoin, we didn't have this because Bitcoin doesn't have loops.
+
+627
+00:41:31,648 --> 00:41:32,689
+It's not Turing complete.
+
+628
+00:41:33,190 --> 00:41:36,473
+So it has a script, but script is quite simple, no loops.
+
+629
+00:41:37,456 --> 00:41:39,457
+Because when there is no loop, you're sure that
+
+630
+00:41:40,778 --> 00:41:41,798
+nothing will be infinite.
+
+631
+00:41:41,839 --> 00:41:47,802
+But once you introduce a loop, which is a Turing complete machine, it can loop forever.
+
+632
+00:41:47,942 --> 00:41:52,324
+And Turing proved this in 36 that no program can always predict that.
+
+633
+00:41:52,785 --> 00:41:56,387
+So no program actually can predict if there will be infinite loop or not.
+
+634
+00:41:57,027 --> 00:42:02,968
+and then how ethereum blockchain will handle this problem ethereum's answer is the meter the
+
+635
+00:42:03,008 --> 00:42:08,489
+meter is just like the meter in the taxi drivers do we have it in uzbekistan no we don't have
+
+636
+00:42:08,549 --> 00:42:08,609
+it
+
+637
+00:42:09,389 --> 00:42:13,770
+uh we don't have the taxi meters but if you go to europe to turkey maybe
+
+638
+00:42:15,951 --> 00:42:17,151
+when i was first in italy
+
+639
+00:42:18,431 --> 00:42:18,791
+i got
+
+640
+00:42:19,771 --> 00:42:20,991
+i left from the train
+
+641
+00:42:21,972 --> 00:42:22,772
+in torino and
+
+642
+00:42:24,693 --> 00:42:29,157
+as a normal uzbek i just called the taxi because i wanted to reach my house which was just
+
+643
+00:42:29,217 --> 00:42:35,504
+like 500 meters away from the train station i could just walk there
+
+644
+00:42:36,345 --> 00:42:40,950
+and i just called the taxi and when i sit in the taxi i saw this kind of meter like
+
+645
+00:42:41,650 --> 00:42:42,291
+small screen
+
+646
+00:42:43,232 --> 00:42:43,512
+and then
+
+647
+00:42:45,408 --> 00:42:47,330
+The taxi doesn't guess the trip.
+
+648
+00:42:47,690 --> 00:42:52,355
+They don't tell you it will be 10,000 sums, 10 euros for that place.
+
+649
+00:42:52,936 --> 00:42:56,279
+It just counts every step as it happens.
+
+650
+00:42:56,300 --> 00:42:59,863
+So the taxi driver started to drive and then
+
+651
+00:43:02,226 --> 00:43:05,389
+meter by meter, I can see the price is going up.
+
+652
+00:43:06,110 --> 00:43:12,794
+and like for 500 meters i remember i paid like 15 euros 15 euros for me back then it was quite
+
+653
+00:43:12,854 --> 00:43:19,018
+a lot like i paid 15 euros for 500 meters on a taxi and then i was looking at the dashboard
+
+654
+00:43:19,038 --> 00:43:22,600
+like it was increasing just just for staying on a
+
+655
+00:43:26,362 --> 00:43:26,482
+on
+
+656
+00:43:27,763 --> 00:43:28,924
+a traffic stop
+
+657
+00:43:29,784 --> 00:43:31,726
+it was still counting it was very
+
+658
+00:43:32,466 --> 00:43:38,370
+first strange thing for me to see and it was keep adding the meter
+
+659
+00:43:39,311 --> 00:43:41,172
+the car was while driving so
+
+660
+00:43:42,273 --> 00:43:44,195
+every step also in the ethereum
+
+661
+00:43:45,676 --> 00:43:47,398
+depending on the run of your program
+
+662
+00:43:48,359 --> 00:43:49,960
+it keeps counting
+
+663
+00:43:50,661 --> 00:43:53,244
+and if your money will run out
+
+664
+00:43:54,925 --> 00:43:59,350
+this program will stop immediately so even if you have an infinite loop
+
+665
+00:44:00,367 --> 00:44:01,548
+your money is not infinite.
+
+666
+00:44:01,888 --> 00:44:03,769
+So this program will stop at some point.
+
+667
+00:44:03,789 --> 00:44:07,011
+So nobody can predict how long the program will run.
+
+668
+00:44:07,411 --> 00:44:09,933
+You can make it pay per step.
+
+669
+00:44:10,333 --> 00:44:11,874
+And that's what the Ethereum proposes.
+
+670
+00:44:11,914 --> 00:44:18,898
+So Ethereum says, we will pay for the, for the, based on the meter, how much you
+
+671
+00:44:18,938 --> 00:44:22,200
+will spend. And today the tools are quite,
+
+672
+00:44:25,645 --> 00:44:31,828
+obvious and if you look at here i will remove this error part if you look at the the code today
+
+673
+00:44:31,848 --> 00:44:31,888
+uh
+
+674
+00:44:32,628 --> 00:44:39,272
+many uh ides the environments already shows you uh what is the estimates
+
+675
+00:44:39,492 --> 00:44:41,573
+estimated gas okay estimated
+
+676
+00:44:44,194 --> 00:44:45,234
+gas used for this
+
+677
+00:44:45,955 --> 00:44:48,516
+function. But what is gas?
+
+678
+00:44:48,596 --> 00:44:52,417
+First, I have to explain you the gas and then we can see this example.
+
+679
+00:44:52,717 --> 00:44:56,619
+What is gas? Gas is just the measure of work.
+
+680
+00:44:56,999 --> 00:45:00,280
+If you look at this example, it's a very nice example where
+
+681
+00:45:01,001 --> 00:45:04,822
+if you drive a car, the liters that you use is the
+
+682
+00:45:05,723 --> 00:45:05,963
+gas.
+
+683
+00:45:07,065 --> 00:45:10,548
+The price per liter is the way per gas.
+
+684
+00:45:11,008 --> 00:45:13,050
+I will explain what the way is.
+
+685
+00:45:13,170 --> 00:45:17,454
+Eventually, if you multiply them, that's what you pay.
+
+686
+00:45:18,435 --> 00:45:19,896
+Gas is the measure of work
+
+687
+00:45:20,597 --> 00:45:21,577
+for your program,
+
+688
+00:45:22,298 --> 00:45:28,623
+for your transaction. Every step a transaction asks the network to do that costs some gas.
+
+689
+00:45:28,924 --> 00:45:30,505
+Whatever you ask from the network, it
+
+690
+00:45:31,670 --> 00:45:38,395
+have to pay and it costs some gas some liters for your car a plane transfer is
+
+691
+00:45:39,476 --> 00:45:40,757
+21 000 gas
+
+692
+00:45:43,739 --> 00:45:48,602
+killing me that's sending the whole life message is very strange so
+
+693
+00:45:49,323 --> 00:45:49,383
+uh
+
+694
+00:45:50,571 --> 00:45:52,292
+I received this message also in Italy.
+
+695
+00:45:52,572 --> 00:45:53,753
+It's amazing.
+
+696
+00:45:54,493 --> 00:46:01,377
+When I'm in Italy, I receive messages to say that there is some
+
+697
+00:46:01,417 --> 00:46:04,638
+. It's crazy, these guys.
+
+698
+00:46:04,678 --> 00:46:08,220
+They're just wasting some money for the SMS.
+
+699
+00:46:08,300 --> 00:46:12,782
+Plane transfer, when you do just some transfer, remember, guys, it's a standard.
+
+700
+00:46:12,862 --> 00:46:15,804
+It is 21,000 gas. You have to pay 21,000 gas.
+
+701
+00:46:18,065 --> 00:46:21,848
+not liters, but 21 liters maybe for doing just one transaction.
+
+702
+00:46:21,868 --> 00:46:28,734
+Okay. You pay gas used. So you use 21,000 gas and based on the gas
+
+703
+00:46:28,794 --> 00:46:30,916
+price, gas price can be very different.
+
+704
+00:46:30,956 --> 00:46:31,616
+Gas price
+
+705
+00:46:32,777 --> 00:46:36,620
+can be $1, sometimes can be $100.
+
+706
+00:46:37,581 --> 00:46:42,545
+And if you multiply, you will understand what will be the final amount that you have to pay
+
+707
+00:46:42,605 --> 00:46:43,726
+for your transaction. Okay.
+
+708
+00:46:44,146 --> 00:46:47,869
+And then here comes the new word, the way and the way.
+
+709
+00:46:48,289 --> 00:46:48,509
+So
+
+710
+00:46:49,210 --> 00:46:50,431
+way and way, just like
+
+711
+00:46:51,291 --> 00:46:51,972
+the Bitcoin,
+
+712
+00:46:52,892 --> 00:46:55,494
+it's the smallest amount of the Ethereum.
+
+713
+00:46:55,794 --> 00:46:59,417
+It's the way. Okay, the smallest piece of one way.
+
+714
+00:46:59,974 --> 00:47:02,596
+and one billion Wei makes the Gi Wei.
+
+715
+00:47:02,656 --> 00:47:08,580
+So one million is the Gi Wei and the gas price are quoted in Gi Wei.
+
+716
+00:47:08,660 --> 00:47:10,522
+So we use the Gi Wei for the
+
+717
+00:47:11,582 --> 00:47:16,046
+gas price and one billion of Gi Wei will be equal to one Ethereum.
+
+718
+00:47:16,306 --> 00:47:16,946
+So that's the
+
+719
+00:47:17,907 --> 00:47:20,629
+idea. Wei is the smallest amount of the
+
+720
+00:47:22,230 --> 00:47:22,870
+Ethereum.
+
+721
+00:47:23,811 --> 00:47:27,538
+so if in the bitcoin we call the virtual byte
+
+722
+00:47:28,279 --> 00:47:33,180
+please guys you have to know what the virtual byte if you don't remember you have to re review
+
+723
+00:47:33,220 --> 00:47:40,122
+these slides. And then we saw that the price per liter, the price per liter was the Satoshi
+
+724
+00:47:40,162 --> 00:47:42,082
+pair virtual byte. So this is the actual
+
+725
+00:47:42,923 --> 00:47:43,903
+rate of
+
+726
+00:47:45,643 --> 00:47:46,283
+the
+
+727
+00:47:47,204 --> 00:47:50,004
+blockchain for a certain period, okay?
+
+728
+00:47:50,044 --> 00:47:54,645
+This value changes from time to time, depending on the business of the network.
+
+729
+00:47:55,066 --> 00:47:57,846
+And then if you multiply your virtual bytes, that is your...
+
+730
+00:48:02,008 --> 00:48:08,732
+virtual byte it's your transaction for the price per liter you get
+
+731
+00:48:09,073 --> 00:48:09,973
+how much you have to pay
+
+732
+00:48:10,694 --> 00:48:15,377
+if you have to pay one dollar maybe ten dollars depending on your withdrawal size but in ethereum
+
+733
+00:48:16,478 --> 00:48:20,520
+just doing sending money costs 21 000 gas
+
+734
+00:48:21,321 --> 00:48:24,303
+which is the liters and depending on the
+
+735
+00:48:25,652 --> 00:48:27,253
+rate on the current network.
+
+736
+00:48:27,374 --> 00:48:34,259
+For instance, if it is 1.5 GVA, if you multiply, you have to pay 31,000 GVA for
+
+737
+00:48:34,299 --> 00:48:40,443
+this transaction. Bitcoin charges for space, Ethereum charges for doing work.
+
+738
+00:48:40,844 --> 00:48:46,728
+You pay for the work. In this code, if you have a look again, I'll show you one more time.
+
+739
+00:48:46,908 --> 00:48:47,308
+Just
+
+740
+00:48:48,009 --> 00:48:51,151
+storing a value on a
+
+741
+00:48:52,152 --> 00:48:53,233
+blockchain costs
+
+742
+00:48:54,863 --> 00:48:55,384
+22,000
+
+743
+00:48:57,065 --> 00:48:58,086
+gases, okay,
+
+744
+00:48:58,786 --> 00:49:01,608
+and 2,000 gas only to
+
+745
+00:49:02,829 --> 00:49:06,411
+download some data. So reading is cheaper than writing.
+
+746
+00:49:06,532 --> 00:49:09,133
+You see, reading is much cheaper than writing.
+
+747
+00:49:09,173 --> 00:49:11,815
+And then when you do the
+
+748
+00:49:12,916 --> 00:49:13,597
+transaction,
+
+749
+00:49:14,557 --> 00:49:16,439
+you will see here, what is it?
+
+750
+00:49:17,907 --> 00:49:20,888
+the total cost okay transaction cost is this much
+
+751
+00:49:21,648 --> 00:49:26,870
+and how much you paid will I see it in here no here doesn't show you because
+
+752
+00:49:26,890 --> 00:49:29,991
+it's just a test net but
+
+753
+00:49:30,911 --> 00:49:36,412
+that's the idea so you have to pay and you can get some idea based on based on the functions
+
+754
+00:49:36,452 --> 00:49:37,013
+that you have
+
+755
+00:49:37,953 --> 00:49:38,473
+in your code
+
+756
+00:49:43,675 --> 00:49:49,223
+So here is the example. So you have the formula for the fee.
+
+757
+00:49:49,423 --> 00:49:52,007
+Just multiply the gas that you used for your
+
+758
+00:49:52,908 --> 00:49:56,053
+transaction and the gas price for the current moment.
+
+759
+00:49:56,093 --> 00:49:58,476
+So take just the two lines below.
+
+760
+00:50:00,734 --> 00:50:07,280
+and do the boss by hand in way then turn the way into the ethereum's move the point 18 place
+
+761
+00:50:07,320 --> 00:50:12,926
+to the left and now do the same for your own two transactions so you can apply it with your
+
+762
+00:50:12,966 --> 00:50:14,027
+two transactions so
+
+763
+00:50:15,068 --> 00:50:19,452
+here you can see that in the payment one you spent twenty one thousand
+
+764
+00:50:20,300 --> 00:50:23,483
+and gas price at that time was this much okay
+
+765
+00:50:24,343 --> 00:50:28,147
+and this is the fee that you paid and if you subtract you will get the
+
+766
+00:50:29,227 --> 00:50:35,152
+same balance that you already have and with the payment to the brand new address you are
+
+767
+00:50:35,873 --> 00:50:41,217
+spending more gas because it's a new address it has to be created and at this time the gas
+
+768
+00:50:41,277 --> 00:50:45,941
+price is this much if you multiply this is the fee that you paid in ethereum is this much and
+
+769
+00:50:46,021 --> 00:50:51,397
+if you subtract from the value that you have in your current account, it will be equal to this
+
+770
+00:50:51,877 --> 00:50:54,939
+thing. Okay. So price barely moved.
+
+771
+00:50:55,179 --> 00:50:59,122
+The gas went from 21,000 to the
+
+772
+00:51:00,183 --> 00:51:01,063
+204,000. So
+
+773
+00:51:01,844 --> 00:51:08,628
+the puzzle in this case, not about finding the difficulty, the nonce value that we did in Bitcoin.
+
+774
+00:51:08,969 --> 00:51:10,950
+Here is the puzzle is about gas.
+
+775
+00:51:11,050 --> 00:51:14,472
+Okay. How much gas we are paying for the,
+
+776
+00:51:17,990 --> 00:51:21,593
+for the transaction so you can try this also with the already existing
+
+777
+00:51:23,435 --> 00:51:29,240
+account and you will see the same gas which is 21 000 not this one if it exists already okay
+
+778
+00:51:29,760 --> 00:51:34,584
+so that's the that's the idea and then there is a
+
+779
+00:51:35,385 --> 00:51:37,747
+interesting field i showed you in my
+
+780
+00:51:38,447 --> 00:51:45,395
+example here so when you do the transaction you see you can actually set the gas limit if
+
+781
+00:51:45,435 --> 00:51:51,782
+you look at here it is equal to 3 million it is the default but you can put the gas limit but
+
+782
+00:51:51,802 --> 00:51:54,645
+what is the gas limit the gas limit is
+
+783
+00:51:57,729 --> 00:51:57,769
+uh
+
+784
+00:52:00,163 --> 00:52:06,568
+the most gas you are willing to pay, you allow the transaction to use, okay?
+
+785
+00:52:06,588 --> 00:52:11,692
+You can put some limit. So your wallet proposes it and you sign it
+
+786
+00:52:12,433 --> 00:52:14,615
+and unused gas is not charged.
+
+787
+00:52:15,315 --> 00:52:21,781
+So if the work needs more than the limit, transaction will stop and fails and the gas still
+
+788
+00:52:21,841 --> 00:52:26,945
+is paid. So this is some interesting way to limit your usage.
+
+789
+00:52:28,875 --> 00:52:30,700
+for instance in this example we have
+
+790
+00:52:32,044 --> 00:52:35,013
+the actual example from the network
+
+791
+00:52:37,607 --> 00:52:44,549
+when the day the course address was born I think it was 9th of
+
+792
+00:52:44,609 --> 00:52:47,330
+October back then when I created
+
+793
+00:52:48,330 --> 00:52:53,051
+my address the facet tried to send me 0.15
+
+794
+00:52:54,212 --> 00:52:57,533
+some Ethereum so this test
+
+795
+00:52:58,393 --> 00:52:58,953
+platform
+
+796
+00:52:59,773 --> 00:53:02,614
+wanted to give me this much I asked for this money but
+
+797
+00:53:03,707 --> 00:53:07,388
+couldn't send this money to my account because because
+
+798
+00:53:08,428 --> 00:53:09,029
+limit was 30
+
+799
+00:53:10,149 --> 00:53:13,710
+000 and i was out of gas because
+
+800
+00:53:15,130 --> 00:53:19,512
+this facet didn't have enough ethereum to pay so
+
+801
+00:53:20,812 --> 00:53:26,253
+this transaction didn't happen you can also see in my transaction somewhere let me check
+
+802
+00:53:26,994 --> 00:53:31,935
+yeah it will take time now i have to show you a lot of apis for this but it's okay we'll be
+
+803
+00:53:32,015 --> 00:53:34,857
+using this example so if you look at here on
+
+804
+00:53:35,757 --> 00:53:40,019
+the transaction transaction is failed but after two minutes
+
+805
+00:53:42,723 --> 00:53:44,023
+the work payment needed
+
+806
+00:53:46,304 --> 00:53:52,706
+200,004 gas is actually used because I was able to pay from my
+
+807
+00:53:54,306 --> 00:53:57,967
+account. And then the later payment to the same address now
+
+808
+00:53:58,687 --> 00:53:59,427
+only requires
+
+809
+00:54:00,228 --> 00:54:02,328
+21,000 gas amounts because
+
+810
+00:54:03,068 --> 00:54:05,989
+it's the same address, same work and no failure since.
+
+811
+00:54:06,029 --> 00:54:09,570
+So now it works and every student is able to send me
+
+812
+00:54:10,871 --> 00:54:11,931
+some transactions.
+
+813
+00:54:13,949 --> 00:54:17,931
+The trip used only 21,000 so I paid only 21,000.
+
+814
+00:54:17,991 --> 00:54:23,994
+Smaller tank once failed and it happened at our own address for the course address.
+
+815
+00:54:24,014 --> 00:54:29,297
+So out of gas the work was done so the fee is actually paid and nothing moves.
+
+816
+00:54:29,777 --> 00:54:31,037
+So if your money is not
+
+817
+00:54:31,818 --> 00:54:35,680
+enough it will still be spent but your
+
+818
+00:54:36,480 --> 00:54:37,681
+transaction will stop.
+
+819
+00:54:39,746 --> 00:54:43,229
+And you might ask why exactly the next
+
+820
+00:54:44,010 --> 00:54:44,750
+transaction
+
+821
+00:54:45,471 --> 00:54:49,454
+is actually 204,000 gas.
+
+822
+00:54:49,474 --> 00:54:52,017
+So it required 204,000
+
+823
+00:54:52,937 --> 00:54:57,261
+gas, which is 600 also. Why is this much?
+
+824
+00:54:57,301 --> 00:55:00,664
+Because it's the new line in the book to create a new line
+
+825
+00:55:03,670 --> 00:55:10,273
+we have to store this idea forever so your account had no line in the state and we are asking
+
+826
+00:55:10,313 --> 00:55:11,474
+the blockchain to
+
+827
+00:55:13,174 --> 00:55:19,457
+make this payment and save these bytes in the blockchain that's why we have to pay a lot of
+
+828
+00:55:19,557 --> 00:55:22,058
+amount so here 21 000
+
+829
+00:55:23,139 --> 00:55:25,940
+gas for the just for the transfer but
+
+830
+00:55:26,820 --> 00:55:27,941
+183
+
+831
+00:55:28,881 --> 00:55:32,863
+000 gas for the new line in the book only for that we are paying
+
+832
+00:55:33,764 --> 00:55:39,507
+this much and if you multiply it by the the gas price at that time you get
+
+833
+00:55:40,227 --> 00:55:40,507
+183
+
+834
+00:55:42,408 --> 00:55:49,112
+gases for transferring 128 bytes for creating these eight bytes and in total
+
+835
+00:55:49,432 --> 00:55:50,933
+with just for transfer 21 000 and 183
+
+836
+00:55:53,094 --> 00:55:55,035
+you get this much which is the actual
+
+837
+00:55:56,456 --> 00:55:58,377
+gas required to create
+
+838
+00:55:59,157 --> 00:56:01,479
+this money because account 2
+
+839
+00:56:02,399 --> 00:56:08,242
+had no line so the course address already had one but account 2 that we are sending
+
+840
+00:56:09,643 --> 00:56:13,205
+had no line in the book so we have to pay this much gas.
+
+841
+00:56:15,759 --> 00:56:17,540
+Sepolia since October
+
+842
+00:56:18,461 --> 00:56:23,963
+6th, after we started doing this stuff, actually there was a new update.
+
+843
+00:56:23,983 --> 00:56:25,564
+So new account now costs
+
+844
+00:56:26,364 --> 00:56:32,787
+204,000 gas. So EAP is the upgrade on the
+
+845
+00:56:32,827 --> 00:56:35,308
+blockchain, but this is only on Sepolia.
+
+846
+00:56:35,409 --> 00:56:42,252
+On the main net today, we still pay 21,000, even for the newly created addresses, never used
+
+847
+00:56:42,452 --> 00:56:45,514
+ones. because from here you can understand that
+
+848
+00:56:48,356 --> 00:56:51,818
+Sepolia is only for testing so whatever new
+
+849
+00:56:52,879 --> 00:56:58,323
+to be applied in the mainnet in the future usually tested in Sepolia so what we are seeing
+
+850
+00:56:58,563 --> 00:57:05,488
+is the future so testnet is ahead of mainnet so here we are seeing all the future of the mainnet
+
+851
+00:57:05,628 --> 00:57:07,650
+people try to test it on the
+
+852
+00:57:08,430 --> 00:57:14,554
+testnet and then later on apply it to the mainnet so you have already paid the price the real
+
+853
+00:57:14,654 --> 00:57:20,357
+ethereum hasn't charged yet so eventually ethereum will also charge this much but it's being
+
+854
+00:57:20,417 --> 00:57:21,718
+tested now so
+
+855
+00:57:22,718 --> 00:57:28,621
+just starting from 6th october sepollion testnet included this payment
+
+856
+00:57:29,622 --> 00:57:35,045
+and eventually it will also move to the mainnet okay and that's it so
+
+857
+00:57:36,005 --> 00:57:37,906
+this is about the transaction fee
+
+858
+00:57:38,707 --> 00:57:39,567
+and how much
+
+859
+00:57:40,508 --> 00:57:46,051
+work actually is in the one block and how many transactions we can fit in the block and this
+
+860
+00:57:46,131 --> 00:57:52,394
+is explained with the block gas limit the most gas all the transaction in one block may use
+
+861
+00:57:52,434 --> 00:57:59,098
+together so you cannot increase the block gas usage to the infinite number
+
+862
+00:57:59,158 --> 00:58:05,142
+because all the network will run this code and today actually there is a limit so the limit
+
+863
+00:58:05,323 --> 00:58:11,547
+is 60 million gas so 60 million gas for one block and
+
+864
+00:58:11,948 --> 00:58:12,708
+roughly it
+
+865
+00:58:13,629 --> 00:58:14,930
+can fit
+
+866
+00:58:15,751 --> 00:58:20,034
+almost 3 000 transfers the plane transfers if it is a plane transfer
+
+867
+00:58:20,835 --> 00:58:26,119
+if it is plane transfer we know how much gas it will require and this many will fit inside
+
+868
+00:58:26,259 --> 00:58:29,221
+the roughly amount. But who sets this value?
+
+869
+00:58:29,521 --> 00:58:32,924
+Who sets this? Who sets the limit?
+
+870
+00:58:33,744 --> 00:58:35,105
+The validators are our
+
+871
+00:58:35,926 --> 00:58:38,808
+miners that we will study in the next videos.
+
+872
+00:58:39,548 --> 00:58:40,989
+These are the members of the
+
+873
+00:58:41,690 --> 00:58:46,093
+Ethereum blockchain. They actually decide the price.
+
+874
+00:58:46,513 --> 00:58:48,615
+Each block may move the limit by
+
+875
+00:58:49,575 --> 00:58:50,656
+less than the 1 over 1024.
+
+876
+00:58:53,800 --> 00:58:57,462
+points so on november 7 the biggest step
+
+877
+00:58:58,302 --> 00:58:59,523
+in 100 blocks was
+
+878
+00:59:00,443 --> 00:59:07,067
+58 000 so one expectation after the london actually is doubled but again we'll study the london
+
+879
+00:59:07,107 --> 00:59:13,610
+upgrade it is the upgrade of the ethereum so it started from very low in the beginning and
+
+880
+00:59:13,670 --> 00:59:16,612
+then the community every time
+
+881
+00:59:18,395 --> 00:59:25,016
+They decide whether to include more transactions and increase the gas limit for the
+
+882
+00:59:25,056 --> 00:59:25,437
+block
+
+883
+00:59:26,257 --> 00:59:26,377
+or
+
+884
+00:59:27,397 --> 00:59:30,718
+just keep it as is. It was the same 30 million
+
+885
+00:59:31,438 --> 00:59:33,418
+during four years and later on they
+
+886
+00:59:34,238 --> 00:59:38,999
+extended it again and now it's almost 60 million limit for the block.
+
+887
+00:59:39,739 --> 00:59:40,900
+What does this all mean?
+
+888
+00:59:44,689 --> 00:59:51,373
+a decision by the validators by the miners to include more transactions on a block
+
+889
+00:59:52,293 --> 00:59:55,855
+and if you increase it by 60 million you can include more
+
+890
+00:59:56,636 --> 01:00:02,620
+transactions but why there is always this fight there is always this fight because if you include
+
+891
+01:00:02,780 --> 01:00:05,882
+too much transaction on a block what happens
+
+892
+01:00:07,257 --> 01:00:09,018
+You can pause the video and try to answer.
+
+893
+01:00:09,518 --> 01:00:10,818
+If you include too much
+
+894
+01:00:13,459 --> 01:00:14,620
+transaction on a block,
+
+895
+01:00:15,740 --> 01:00:21,362
+it can be really big and it will require a lot of gas, okay?
+
+896
+01:00:22,282 --> 01:00:23,743
+And if it requires a lot of gas,
+
+897
+01:00:25,923 --> 01:00:31,625
+if in the world we have only four computers with 10 CPUs and
+
+898
+01:00:33,526 --> 01:00:36,007
+500 gigabytes of RAM, okay?
+
+899
+01:00:38,102 --> 01:00:40,283
+These four computers can actually run this
+
+900
+01:00:41,023 --> 01:00:45,905
+and validate this block and include this block into the Ethereum.
+
+901
+01:00:45,925 --> 01:00:47,125
+They can check this block.
+
+902
+01:00:47,726 --> 01:00:49,967
+But if you keep increasing this number,
+
+903
+01:00:51,047 --> 01:00:56,269
+what they fight always, if you keep increasing, the computers required to
+
+904
+01:00:57,529 --> 01:01:02,771
+validate this block, to test this block, to vote on this block, will require
+
+905
+01:01:03,632 --> 01:01:05,653
+even bigger computers, like 20 CPUs,
+
+906
+01:01:07,730 --> 01:01:09,472
+and maybe 1000 gigabytes of RAM.
+
+907
+01:01:09,532 --> 01:01:13,557
+Maybe I'm just giving you the very bad example for this.
+
+908
+01:01:13,597 --> 01:01:20,084
+But once the block increases, the players of the Ethereum blockchain start to
+
+909
+01:01:20,144 --> 01:01:23,968
+decrease because we are going to the monopoly where
+
+910
+01:01:24,769 --> 01:01:25,270
+who has
+
+911
+01:01:26,131 --> 01:01:26,891
+better machine,
+
+912
+01:01:28,038 --> 01:01:29,599
+will try to control the system
+
+913
+01:01:30,660 --> 01:01:36,004
+and the better machine not always everyone has it so not everyone will be able to join the
+
+914
+01:01:36,044 --> 01:01:42,470
+blockchain so they always have to do this trade-off are we going to put less transaction on
+
+915
+01:01:42,510 --> 01:01:42,810
+a block
+
+916
+01:01:43,951 --> 01:01:49,655
+and let everyone to play but then increase the nonce for instance or increase the
+
+917
+01:01:50,436 --> 01:01:56,081
+state root of the blockchain or are we going to increase the
+
+918
+01:01:57,077 --> 01:01:57,397
+block
+
+919
+01:01:58,178 --> 01:01:58,818
+gas limit
+
+920
+01:01:59,619 --> 01:02:04,101
+and only let all these certain computers to be able to
+
+921
+01:02:05,062 --> 01:02:08,104
+validate and work on the blockchain so there is always this
+
+922
+01:02:09,245 --> 01:02:10,505
+fight between the
+
+923
+01:02:11,626 --> 01:02:17,770
+members and that's every year is decided so every year they fight for it and now it reached
+
+924
+01:02:17,910 --> 01:02:24,496
+this point it's quite a lot But this trend also can be explained by the advent of the
+
+925
+01:02:26,498 --> 01:02:29,900
+computers. Computers are also getting smarter, so
+
+926
+01:02:30,941 --> 01:02:36,585
+there is a reason why this number is increasing, so we have enough resources to run this.
+
+927
+01:02:38,309 --> 01:02:39,550
+Before August
+
+928
+01:02:41,010 --> 01:02:43,591
+2021, there was actually an auction.
+
+929
+01:02:43,751 --> 01:02:45,052
+When the block is full,
+
+930
+01:02:47,032 --> 01:02:49,793
+who will be included in the block?
+
+931
+01:02:50,233 --> 01:02:55,455
+Assume your block is almost full and there are two transactions arrived and they want to get
+
+932
+01:02:56,036 --> 01:02:59,637
+into the same block or wait for the next block.
+
+933
+01:03:00,157 --> 01:03:00,558
+and then
+
+934
+01:03:01,499 --> 01:03:07,728
+until 2021 ethereum used the same answer as bitcoin and it said that who pays more
+
+935
+01:03:08,389 --> 01:03:11,152
+who has the highest bits can join okay
+
+936
+01:03:12,709 --> 01:03:16,812
+But this was the problem because you didn't know
+
+937
+01:03:17,633 --> 01:03:20,655
+the right price. So you didn't know the right price.
+
+938
+01:03:20,715 --> 01:03:21,096
+Maybe
+
+939
+01:03:22,197 --> 01:03:24,238
+if you bid low, you have to wait.
+
+940
+01:03:24,839 --> 01:03:28,982
+But if you bid high, maybe you are paying too much.
+
+941
+01:03:29,602 --> 01:03:32,405
+And nobody will give it back if you pay too much.
+
+942
+01:03:34,085 --> 01:03:34,225
+And
+
+943
+01:03:35,125 --> 01:03:39,187
+here I have an example, for instance, in the last auction, for instance,
+
+944
+01:03:41,048 --> 01:03:42,728
+some people proposed
+
+945
+01:03:43,608 --> 01:03:50,371
+21 Gwei, okay? Some people proposed 58 Gwei because they didn't know what will
+
+946
+01:03:50,391 --> 01:03:50,851
+be
+
+947
+01:03:51,711 --> 01:03:55,093
+the average amount. So average amount was actually 31
+
+948
+01:03:55,793 --> 01:03:57,433
+Gwei based on the people who are
+
+949
+01:03:58,394 --> 01:03:59,674
+doing the bidding, okay?
+
+950
+01:03:59,914 --> 01:04:01,495
+It's the auction, so in auction you don't,
+
+951
+01:04:02,715 --> 01:04:04,436
+If you don't know
+
+952
+01:04:05,357 --> 01:04:08,638
+the price, the initial price, you start guessing.
+
+953
+01:04:09,058 --> 01:04:14,961
+Some people try to give twice as much and some people even with 31 GVA's, they were able to
+
+954
+01:04:15,081 --> 01:04:17,462
+be included in the block.
+
+955
+01:04:17,542 --> 01:04:22,784
+Here is the problem. We don't know how much to give and if you give too much, your money will
+
+956
+01:04:22,824 --> 01:04:28,929
+be in any case spent and no one is going to give it back to you because you will spend this
+
+957
+01:04:28,969 --> 01:04:32,812
+cash because you auction, you bid for that money.
+
+958
+01:04:34,830 --> 01:04:40,194
+Since now, 2021, the network itself names the price of entry.
+
+959
+01:04:40,614 --> 01:04:44,176
+If you want to attend for the auction, it's like a real auction now,
+
+960
+01:04:45,037 --> 01:04:47,239
+the network tells you how much you have to pay.
+
+961
+01:04:48,079 --> 01:04:49,260
+If you pay this much,
+
+962
+01:04:50,701 --> 01:04:56,945
+you will be able to join the auction and then you will decide how much to pay more than this.
+
+963
+01:04:56,985 --> 01:05:03,610
+That's why today in a quiet day, quiet day meaning that there are no too many transactions,
+
+964
+01:05:04,898 --> 01:05:05,679
+It ranges from
+
+965
+01:05:07,280 --> 01:05:09,822
+0 to 2.74 Grays. This is a rough
+
+966
+01:05:10,823 --> 01:05:16,028
+estimate. Nearly all of it will be the voluntary tips for
+
+967
+01:05:16,968 --> 01:05:20,251
+the system. We'll study the tips in the next slide.
+
+968
+01:05:20,652 --> 01:05:25,736
+That's the idea. Now, after 2021, we don't have the idea of
+
+969
+01:05:28,138 --> 01:05:32,542
+guessing the numbers. The system will tell you, the auction makes everyone to guess.
+
+970
+01:05:33,102 --> 01:05:37,847
+and it charges them for guessing wrong now there's not be guessing wrong because system tell
+
+971
+01:05:37,887 --> 01:05:42,851
+you you are able to join the auction with this certain amount and later on you will pay
+
+972
+01:05:46,054 --> 01:05:50,218
+the extra the extra is actually is a tip tip is
+
+973
+01:05:52,040 --> 01:05:56,785
+explained here guys i really don't want to include
+
+974
+01:05:58,506 --> 01:06:03,830
+the historical stuff that doesn't exist anymore and this is coming from the previous year
+
+975
+01:06:05,011 --> 01:06:08,334
+but hopefully i will get rid of this kind of stuff okay
+
+976
+01:06:09,034 --> 01:06:12,557
+barely care about the historical stuff because
+
+977
+01:06:13,778 --> 01:06:19,603
+this doesn't exist anymore so i try to keep whatever is new but also it's not easy for me because
+
+978
+01:06:21,484 --> 01:06:25,508
+every single day there is a new update for instance recently on ethereum we have a very big
+
+979
+01:06:25,568 --> 01:06:29,431
+update I have to prepare slides on this to explain you what happened but
+
+980
+01:06:30,572 --> 01:06:32,193
+it's also not easy.
+
+981
+01:06:33,014 --> 01:06:36,016
+Try not to care about what was in the past.
+
+982
+01:06:36,036 --> 01:06:39,579
+We don't care too much because history is quite big for Ethereum.
+
+983
+01:06:39,599 --> 01:06:42,121
+It's not like Bitcoin. Ethereum has a lot of updates.
+
+984
+01:06:42,702 --> 01:06:46,265
+We have a London upgrade, we have a Chapelle upgrade,
+
+985
+01:06:47,606 --> 01:06:49,387
+We have very strange upgrades.
+
+986
+01:06:50,168 --> 01:06:51,209
+Some of them are important.
+
+987
+01:06:51,469 --> 01:06:56,614
+Some of them I won't mention because you have to know why these upgrades are introduced, but
+
+988
+01:06:56,674 --> 01:06:58,075
+this kind of stuff is
+
+989
+01:06:58,836 --> 01:07:02,078
+not needed. Next year I will remove this slide.
+
+990
+01:07:02,779 --> 01:07:03,780
+But this one is important.
+
+991
+01:07:03,800 --> 01:07:07,643
+What is the tip? What is the base fee that we have seen here?
+
+992
+01:07:07,723 --> 01:07:10,145
+The base fee and what is the tip?
+
+993
+01:07:11,106 --> 01:07:14,607
+The base fee is the lowest gas price block can accept.
+
+994
+01:07:14,807 --> 01:07:17,008
+So now you know. You don't have to bid.
+
+995
+01:07:17,388 --> 01:07:21,549
+You know that you have to pay certain gas fee, the minimum base fee.
+
+996
+01:07:21,949 --> 01:07:24,430
+The network sets it, not you.
+
+997
+01:07:24,450 --> 01:07:26,591
+So network tells you what is the base price.
+
+998
+01:07:27,291 --> 01:07:29,212
+And it is burned, destroyed.
+
+999
+01:07:29,232 --> 01:07:29,912
+So nobody
+
+1000
+01:07:31,933 --> 01:07:34,873
+line anymore. So this is a very strange idea.
+
+1001
+01:07:35,554 --> 01:07:37,674
+The base fee that you pay will be destroyed, okay?
+
+1002
+01:07:38,034 --> 01:07:39,735
+I will explain this in the...
+
+1003
+01:07:40,155 --> 01:07:46,241
+in the next part and the base fee decides for you to enter to the system and whatever you pay
+
+1004
+01:07:46,721 --> 01:07:53,647
+after this is called the tip tip is what you add on top of the base fee if you pay
+
+1005
+01:07:53,687 --> 01:07:54,828
+the base fee your
+
+1006
+01:07:56,089 --> 01:08:00,871
+guarantee that your transaction will go to the block but if you pay more
+
+1007
+01:08:01,652 --> 01:08:02,732
+you decide
+
+1008
+01:08:04,533 --> 01:08:04,733
+that
+
+1009
+01:08:06,674 --> 01:08:08,454
+if the validator will choose
+
+1010
+01:08:09,235 --> 01:08:15,457
+your transaction to include in the block over the others so it's like sort of auction again
+
+1011
+01:08:15,817 --> 01:08:16,678
+so if you pay more
+
+1012
+01:08:17,498 --> 01:08:19,759
+the chances are that you will be expected
+
+1013
+01:08:20,479 --> 01:08:23,581
+included in the next block is higher so
+
+1014
+01:08:24,401 --> 01:08:28,404
+here i am showing you an example so the base fee in this real
+
+1015
+01:08:29,384 --> 01:08:34,788
+main net transfer where the actual money went this is the base fee which was
+
+1016
+01:08:34,808 --> 01:08:40,752
+600 million 608
+
+1017
+01:08:41,613 --> 01:08:41,993
+million
+
+1018
+01:08:43,114 --> 01:08:43,474
+v
+
+1019
+01:08:44,235 --> 01:08:45,515
+and if you see here
+
+1020
+01:08:46,436 --> 01:08:47,137
+for every
+
+1021
+01:08:49,278 --> 01:08:50,779
+payment you spend 21
+
+1022
+01:08:52,720 --> 01:08:56,103
+thousand so this is much money is gone this
+
+1023
+01:08:57,124 --> 01:09:02,188
+payment is the base fee and it will be burnt it will not be used in the in the detunium and
+
+1024
+01:09:02,488 --> 01:09:09,333
+over this money so if you are paying this one and a half million almost all of this the
+
+1025
+01:09:09,433 --> 01:09:15,600
+rest of it the rest of it will go to the validator so validator will get this much so this
+
+1026
+01:09:15,680 --> 01:09:21,546
+much ethereum will be burned and this will be the tip that we are willing to pay for the
+
+1027
+01:09:21,566 --> 01:09:22,747
+validator
+
+1028
+01:09:24,643 --> 01:09:24,923
+and
+
+1029
+01:09:25,743 --> 01:09:32,585
+in the sepolia you saw that the the way for the transaction base fee is 19 and
+
+1030
+01:09:32,685 --> 01:09:38,066
+it's quite less than the one that we are looking at the main net because in the sepolia guys
+
+1031
+01:09:39,446 --> 01:09:44,667
+the fee doesn't make sense because there's no idea for money and since this is just a testing
+
+1032
+01:09:45,007 --> 01:09:49,608
+that's why the the transaction base fee is actually quite low okay
+
+1033
+01:09:50,588 --> 01:09:56,990
+and in that case sometimes people try to still give tips a lot of tips one and a half gve is
+
+1034
+01:09:57,070 --> 01:10:03,733
+much bigger than the 19 and people do it sometimes and almost your whole fee will be the tip
+
+1035
+01:10:03,793 --> 01:10:07,454
+in this case because people still want their transaction to be
+
+1036
+01:10:09,895 --> 01:10:11,756
+included faster inside the block
+
+1037
+01:10:12,775 --> 01:10:17,599
+even in the Sepolia, like testnets, people try to pay more tips, okay?
+
+1038
+01:10:18,119 --> 01:10:19,841
+Tipping is not actually
+
+1039
+01:10:21,662 --> 01:10:23,584
+famous in Uzbekistan, but in the
+
+1040
+01:10:24,965 --> 01:10:31,330
+United States, when I was in the United States, it was very strange for me because I also compared
+
+1041
+01:10:31,410 --> 01:10:37,955
+it to Italy, to other countries, Japan, Korea, where I never saw this idea, but tipping in
+
+1042
+01:10:37,975 --> 01:10:39,476
+the United States is really bad.
+
+1043
+01:10:39,516 --> 01:10:41,078
+I mean, I really don't like it.
+
+1044
+01:10:42,198 --> 01:10:47,759
+even for a coffee shop when I go to get an espresso for one and a half dollars two dollars
+
+1045
+01:10:48,460 --> 01:10:50,620
+and trust me there are some places you can get
+
+1046
+01:10:51,380 --> 01:10:56,121
+I don't know it was expensive like four dollars or five dollars and just for an
+
+1047
+01:10:56,962 --> 01:11:00,662
+getting espresso on a desk ordering
+
+1048
+01:11:01,623 --> 01:11:07,364
+they asked for a tip it was very strange for me just for small stuff they asked for a tip just
+
+1049
+01:11:08,664 --> 01:11:13,226
+taking something from the shelf and giving it to you, they ask for a tip.
+
+1050
+01:11:13,246 --> 01:11:14,306
+This was very bad
+
+1051
+01:11:15,426 --> 01:11:20,988
+idea because according to our Madaniyat, according to our culture, we don't have this tipping
+
+1052
+01:11:21,988 --> 01:11:22,569
+culture.
+
+1053
+01:11:23,309 --> 01:11:23,769
+It's almost
+
+1054
+01:11:24,569 --> 01:11:27,990
+arriving now, we have it in some places but
+
+1055
+01:11:28,950 --> 01:11:33,832
+in general we don't have this tipping and then this tipping actually is here in the Ethereum
+
+1056
+01:11:34,052 --> 01:11:36,593
+network where you can pay more
+
+1057
+01:11:37,695 --> 01:11:41,977
+for the validator, for doing the job, for including your transaction.
+
+1058
+01:11:42,137 --> 01:11:42,698
+Bitcoin
+
+1059
+01:11:43,938 --> 01:11:50,301
+pays the whole fee to the miner, Ethereum burns the base fee and pays only the
+
+1060
+01:11:50,341 --> 01:11:51,742
+tip. That's the idea.
+
+1061
+01:11:59,607 --> 01:12:01,588
+these EIIPs which are the
+
+1062
+01:12:02,969 --> 01:12:07,111
+simply the rules okay this is the the upgrade the new rule since
+
+1063
+01:12:08,152 --> 01:12:14,635
+2021 now each block now aims to use half of the gas limit that's the target so now
+
+1064
+01:12:15,115 --> 01:12:22,079
+every block has an aiming and here you can calculate this aim but let me explain first the
+
+1065
+01:12:22,179 --> 01:12:27,101
+idea so if you start from here so in that case the
+
+1066
+01:12:28,562 --> 01:12:35,344
+target will be the half of the base fee that is the gas limit for the block which was 60 million
+
+1067
+01:12:36,045 --> 01:12:42,407
+and they used almost a half of it 30 million and then then see they will the validators will
+
+1068
+01:12:42,447 --> 01:12:44,888
+look at the network they look at the network and see
+
+1069
+01:12:45,628 --> 01:12:49,349
+and here you can see in the block 260 people spent 585
+
+1070
+01:12:54,791 --> 01:12:58,212
+base fee for the transaction but if you look at the numbers
+
+1071
+01:12:59,793 --> 01:13:00,853
+there were too many
+
+1072
+01:13:01,893 --> 01:13:08,855
+transactions included in the block and then if there are too many transactions in the block
+
+1073
+01:13:08,915 --> 01:13:09,675
+what they do
+
+1074
+01:13:10,435 --> 01:13:12,396
+is that they will decrease
+
+1075
+01:13:13,987 --> 01:13:15,148
+They will
+
+1076
+01:13:17,291 --> 01:13:21,294
+try to decrease the load on the blockchain and then they increase the
+
+1077
+01:13:22,536 --> 01:13:23,116
+base fee.
+
+1078
+01:13:23,837 --> 01:13:24,818
+Base fee is
+
+1079
+01:13:25,799 --> 01:13:27,420
+controlled by the validators.
+
+1080
+01:13:27,461 --> 01:13:29,342
+Validators decide the base fee.
+
+1081
+01:13:29,823 --> 01:13:33,486
+If the base fee is quite expensive, as in this case,
+
+1082
+01:13:37,289 --> 01:13:43,771
+in the block 266. In that block, if you look at there, the base fee was quite high, 608
+
+1083
+01:13:45,352 --> 01:13:52,234
+million VE. It was quite expensive and that's why very few people are
+
+1084
+01:13:53,414 --> 01:14:00,317
+willing to pay the base fee and very few people actually included their transactions inside
+
+1085
+01:14:00,357 --> 01:14:07,081
+that block. and then what the validators did validators increase decrease the
+
+1086
+01:14:07,121 --> 01:14:13,785
+base fee into 564 million base now since the
+
+1087
+01:14:13,925 --> 01:14:20,390
+transaction base fee decreased more people will be willing to include their
+
+1088
+01:14:21,831 --> 01:14:23,052
+transactions in the
+
+1089
+01:14:23,950 --> 01:14:29,273
+in the block so that's why now it increased why it is the half of the
+
+1090
+01:14:30,194 --> 01:14:30,774
+the actual
+
+1091
+01:14:33,336 --> 01:14:36,598
+gas limit for the block because it can go up
+
+1092
+01:14:37,558 --> 01:14:41,020
+but never exceed the actual
+
+1093
+01:14:41,841 --> 01:14:45,003
+gas limit for the block so that's the idea when there are too many
+
+1094
+01:14:46,104 --> 01:14:51,928
+they tend to increase the fee when there are few they tend to decrease the the base fee that's
+
+1095
+01:14:52,028 --> 01:14:58,432
+the idea so you can actually calculate it on in your homeworks you will do it so you can add
+
+1096
+01:14:58,832 --> 01:15:00,153
+the the base and
+
+1097
+01:15:00,934 --> 01:15:06,918
+check what is used and what was the target and if you calculate you will see what will be the
+
+1098
+01:15:07,138 --> 01:15:10,400
+next base fee on the chain.
+
+1099
+01:15:10,700 --> 01:15:15,201
+So you can actually calculate it based on how much you actually used, what was the target.
+
+1100
+01:15:17,002 --> 01:15:17,822
+And that's the idea.
+
+1101
+01:15:19,540 --> 01:15:25,542
+actually sets the price every block sets it from the block before so the validator says this
+
+1102
+01:15:25,662 --> 01:15:28,503
+algorithm it automatically calculates it and automatically
+
+1103
+01:15:29,543 --> 01:15:35,025
+changes it why we have this because this allows the network stay
+
+1104
+01:15:36,805 --> 01:15:41,747
+balanced okay there are not too many transactions at one day and there are not few
+
+1105
+01:15:43,247 --> 01:15:45,308
+in certain amount but this actually happened
+
+1106
+01:15:46,088 --> 01:15:49,029
+at one storm there was a storm in may
+
+1107
+01:15:50,475 --> 01:15:50,935
+2022
+
+1108
+01:15:51,916 --> 01:15:56,000
+there was some company was planning to sell
+
+1109
+01:15:59,043 --> 01:16:05,188
+55 000 plots of digital land it was about the metaverse back then when the metaverse was introduced
+
+1110
+01:16:05,649 --> 01:16:06,910
+now it doesn't exist at all
+
+1111
+01:16:08,871 --> 01:16:12,275
+Mark Zuckerberg spent so much billions on this idea but now
+
+1112
+01:16:12,995 --> 01:16:18,320
+this idea is dropped almost now the metaverse back then the people tried to send the land

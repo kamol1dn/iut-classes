@@ -1,0 +1,4319 @@
+1
+00:00:01,225 --> 00:00:03,707
+okay microphone check check check working
+
+2
+00:00:04,608 --> 00:00:05,429
+so today
+
+3
+00:00:06,130 --> 00:00:09,993
+uh we'll be speaking about very interesting topics
+
+4
+00:00:11,294 --> 00:00:15,058
+uh decentralized applications and uh decentralized finance
+
+5
+00:00:15,958 --> 00:00:21,203
+where we will see very interesting markets with the no shop keepers so
+
+6
+00:00:22,464 --> 00:00:24,967
+uh the whole bazaar without the without the
+
+7
+00:00:26,257 --> 00:00:27,637
+owner of the bazaar okay so
+
+8
+00:00:28,918 --> 00:00:32,099
+uh i'm still thinking about the projects
+
+9
+00:00:33,419 --> 00:00:34,779
+the final project too
+
+10
+00:00:35,739 --> 00:00:42,461
+but uh this is mostly be about about uh this stuff okay but i have to yet conclude this today
+
+11
+00:00:42,501 --> 00:00:44,902
+will be quite long but uh hope
+
+12
+00:00:46,242 --> 00:00:49,123
+finalize at some point okay so today
+
+13
+00:00:51,281 --> 00:00:54,503
+We'll be speaking about the decentralized apps and DeFi.
+
+14
+00:00:54,523 --> 00:00:58,885
+In the last three lectures, we built the bricks to understand all these topics.
+
+15
+00:00:58,905 --> 00:01:04,189
+We understood what is a token, what is an approval, what is a contract that holds money, the
+
+16
+00:01:04,229 --> 00:01:05,049
+rules that say
+
+17
+00:01:06,170 --> 00:01:08,852
+you don't have to do. So today we'll walk through these
+
+18
+00:01:09,672 --> 00:01:10,212
+houses of
+
+19
+00:01:11,353 --> 00:01:14,155
+people built from these ideas.
+
+20
+00:01:14,875 --> 00:01:21,609
+So the market with no shopkeepers, the loan with no bank, dollar with no company issuing because
+
+21
+00:01:21,689 --> 00:01:27,454
+dollar can be printed by the Federal Reserve in any moment, but here we don't have any owner
+
+22
+00:01:27,514 --> 00:01:34,060
+of the print, the word that nobody can quietly recount, and also the ticket that cannot be
+
+23
+00:01:34,160 --> 00:01:34,961
+forged. So
+
+24
+00:01:36,162 --> 00:01:40,145
+most of what we've seen is just a few hundred lines of code.
+
+25
+00:01:40,666 --> 00:01:42,427
+Everything is a code in this world.
+
+26
+00:01:44,269 --> 00:01:45,510
+Let me check the
+
+27
+00:01:47,186 --> 00:01:50,287
+markets very fast now we are not
+
+28
+00:01:51,107 --> 00:01:55,329
+in a good mood now because the markets are very volatile uh
+
+29
+00:01:57,190 --> 00:01:58,850
+especially with the bitcoin
+
+30
+00:02:00,831 --> 00:02:01,651
+though jones is
+
+31
+00:02:02,731 --> 00:02:07,293
+very strangely i think if you're if there are some students following all this
+
+32
+00:02:08,413 --> 00:02:12,755
+things are really really shady going on here sometimes it's dropping
+
+33
+00:02:13,488 --> 00:02:16,651
+it was almost 48 at some point it's not the
+
+34
+00:02:17,992 --> 00:02:24,719
+the crypto it's the it's a different thing so instead the bitcoin at some point
+
+35
+00:02:24,739 --> 00:02:25,780
+start to
+
+36
+00:02:26,841 --> 00:02:31,726
+drop and then now it's high very very strange very strange okay so
+
+37
+00:02:33,447 --> 00:02:33,968
+this is about
+
+38
+00:02:35,257 --> 00:02:42,042
+financing but we are not studying the actual money flow but still interesting okay still interesting
+
+39
+00:02:42,122 --> 00:02:47,626
+now thanks to this course hopefully you will be able to understand many many strange names
+
+40
+00:02:47,706 --> 00:02:54,411
+that you see in this field because there are so many things but once you get to know them
+
+41
+00:02:55,592 --> 00:02:59,315
+it's actually quite easy okay so we'll be looking at them today so
+
+42
+00:03:01,272 --> 00:03:04,495
+Some of this code we will write on ourselves.
+
+43
+00:03:04,575 --> 00:03:05,936
+You will write at some point
+
+44
+00:03:07,137 --> 00:03:08,558
+because I don't have exam to pass.
+
+45
+00:03:08,598 --> 00:03:08,919
+So
+
+46
+00:03:09,699 --> 00:03:10,019
+about
+
+47
+00:03:11,140 --> 00:03:13,162
+20 lines of each we will try to run.
+
+48
+00:03:13,622 --> 00:03:16,305
+You will try to run also in your machine.
+
+49
+00:03:16,325 --> 00:03:16,505
+So
+
+50
+00:03:18,386 --> 00:03:19,887
+today we'll be answering questions
+
+51
+00:03:20,648 --> 00:03:23,931
+on what is the decentralized application, the
+
+52
+00:03:24,972 --> 00:03:26,693
+door to the machine. Let me
+
+53
+00:03:27,594 --> 00:03:29,035
+turn on my monitor.
+
+54
+00:03:30,083 --> 00:03:34,467
+when i look in different sites just know that i have so many monitors here
+
+55
+00:03:36,609 --> 00:03:41,934
+instead of having one giant monitor i'd like to have multiple and this way i can do many things
+
+56
+00:03:43,436 --> 00:03:44,497
+separately okay
+
+57
+00:03:45,858 --> 00:03:48,921
+I want to put the market here on my side because
+
+58
+00:03:50,363 --> 00:03:56,249
+today is the last day of the week and I really want to see what's going on in the market because
+
+59
+00:03:56,449 --> 00:03:58,091
+we will close very soon because it's
+
+60
+00:03:59,212 --> 00:04:01,794
+Thanksgiving in the United States, but
+
+61
+00:04:02,815 --> 00:04:05,618
+let's see. Should close after one hour, I guess, yes.
+
+62
+00:04:06,179 --> 00:04:06,679
+Okay, then.
+
+63
+00:04:07,529 --> 00:04:08,189
+I will see
+
+64
+00:04:09,429 --> 00:04:12,530
+what is a decentralized application, which is the door and the machine.
+
+65
+00:04:13,110 --> 00:04:15,471
+We'll see what does the DeFi do.
+
+66
+00:04:16,211 --> 00:04:21,312
+It can do the trading, lending some money, stable money, the stakes.
+
+67
+00:04:22,052 --> 00:04:24,433
+What else can the decentralized application do?
+
+68
+00:04:24,713 --> 00:04:27,373
+It can own, it can decide, it can fund, it can sell.
+
+69
+00:04:27,853 --> 00:04:29,594
+What can go wrong when you have these?
+
+70
+00:04:29,674 --> 00:04:30,634
+The prices can
+
+71
+00:04:31,754 --> 00:04:35,275
+be different. There might be an order problem, off switch.
+
+72
+00:04:36,318 --> 00:04:37,719
+and what can you build, okay?
+
+73
+00:04:37,819 --> 00:04:42,241
+One contract, one real need, what you can build for Uzbekistan for at least a thing.
+
+74
+00:04:43,202 --> 00:04:43,522
+Because
+
+75
+00:04:45,343 --> 00:04:46,964
+the goal of this course,
+
+76
+00:04:49,225 --> 00:04:52,607
+the idea behind of this course is that to actually
+
+77
+00:04:53,688 --> 00:04:56,550
+understand the topic and eventually in your future
+
+78
+00:04:57,410 --> 00:05:02,153
+to implement some very interesting use cases for Uzbekistan, because you can do it.
+
+79
+00:05:02,173 --> 00:05:03,653
+You can write the codes now, guys.
+
+80
+00:05:05,362 --> 00:05:11,350
+and you can build this stuff okay there is a small learning curve not small we've been teaching
+
+81
+00:05:12,131 --> 00:05:13,113
+how long i mean
+
+82
+00:05:13,914 --> 00:05:15,916
+14 13 weeks by now but
+
+83
+00:05:17,098 --> 00:05:18,660
+once you get the
+
+84
+00:05:20,156 --> 00:05:26,578
+to finish this course you will you will have a lot of knowledge trust me because this area
+
+85
+00:05:26,758 --> 00:05:30,959
+is quite dynamic it's very lucrative because
+
+86
+00:05:31,939 --> 00:05:36,621
+the decentralized application developers are very well paid and they're very
+
+87
+00:05:37,401 --> 00:05:40,102
+welcome in many industries even if the the
+
+88
+00:05:41,442 --> 00:05:46,424
+field is volatile but still developers are needed as you can see everything is a code here
+
+89
+00:05:46,444 --> 00:05:46,544
+so
+
+90
+00:05:48,672 --> 00:05:49,412
+think about this
+
+91
+00:05:50,253 --> 00:05:52,114
+especially it's very interesting for me
+
+92
+00:05:55,396 --> 00:05:59,238
+not because it is my course but also every single day I
+
+93
+00:06:00,259 --> 00:06:04,502
+read the news the change because this field changes every single day that's why as you can
+
+94
+00:06:04,542 --> 00:06:05,362
+see my slides are
+
+95
+00:06:07,743 --> 00:06:10,686
+very new this one for instance i updated again today
+
+96
+00:06:11,567 --> 00:06:13,649
+i have my slides from the past years but
+
+97
+00:06:14,811 --> 00:06:19,335
+it's not my course is not like physics not like mathematics where the formulas don't change
+
+98
+00:06:19,376 --> 00:06:20,457
+for four years but
+
+99
+00:06:21,458 --> 00:06:24,801
+after ai they're also in panic mode now but
+
+100
+00:06:25,622 --> 00:06:32,485
+in general my course is very very dynamic because the field changes a lot okay once
+
+101
+00:06:32,565 --> 00:06:38,708
+i was talking about nfts but nfts almost cost nothing now so things change okay especially
+
+102
+00:06:39,008 --> 00:06:40,089
+especially in this field and
+
+103
+00:06:41,009 --> 00:06:44,750
+that's why i have to update everything but still it's very interesting for me i am in this
+
+104
+00:06:44,810 --> 00:06:45,130
+field i
+
+105
+00:06:45,950 --> 00:06:52,652
+have a lot of stakes in it so also it's really nice also to share so this is another
+
+106
+00:06:52,852 --> 00:06:59,633
+wisdom i wanted to share once you do something you like just like me i'm doing it brings a
+
+107
+00:06:59,653 --> 00:07:06,235
+lot of joy like even if i know behind these videos like i have 300 students watching me okay
+
+108
+00:07:06,295 --> 00:07:07,935
+250 maybe some of you just
+
+109
+00:07:09,905 --> 00:07:12,086
+not watching the videos but still I
+
+110
+00:07:13,147 --> 00:07:16,250
+even there was at least one student watching the the videos
+
+111
+00:07:18,171 --> 00:07:24,357
+I could be still teaching because this is really interesting I really like to share what I
+
+112
+00:07:26,718 --> 00:07:31,282
+know in this field not only but the other field that's why I become a teacher
+
+113
+00:07:32,463 --> 00:07:33,744
+I was today's
+
+114
+00:07:36,696 --> 00:07:39,118
+Very big opening speech, but I can do it.
+
+115
+00:07:42,159 --> 00:07:43,139
+I worked as a
+
+116
+00:07:44,420 --> 00:07:47,341
+teacher and then I became the head of the academic department.
+
+117
+00:07:47,361 --> 00:07:49,202
+Like you have the academic department here.
+
+118
+00:07:49,242 --> 00:07:52,763
+I was the head of the academic department of Turin.
+
+119
+00:07:52,803 --> 00:07:53,364
+I used to
+
+120
+00:07:54,984 --> 00:07:59,606
+manage the teachers, the academic curriculum, syllabus.
+
+121
+00:08:00,227 --> 00:08:01,967
+And then I worked quite
+
+122
+00:08:03,288 --> 00:08:03,588
+long
+
+123
+00:08:05,009 --> 00:08:08,232
+times. And then I become a vice rector,
+
+124
+00:08:09,333 --> 00:08:10,994
+mostly for the academic issues.
+
+125
+00:08:12,054 --> 00:08:14,576
+And I worked also there. It was fun.
+
+126
+00:08:15,036 --> 00:08:15,196
+It
+
+127
+00:08:15,897 --> 00:08:16,117
+was,
+
+128
+00:08:17,268 --> 00:08:17,888
+good but
+
+129
+00:08:18,589 --> 00:08:23,330
+i didn't found this passion passion i have it here like
+
+130
+00:08:24,671 --> 00:08:31,253
+uh doing the teaching like it's now what like 10 p.m now and i'm just sitting here and
+
+131
+00:08:31,353 --> 00:08:38,016
+enjoying the moment because that's what i really suggest you guys like try to find your passion
+
+132
+00:08:38,276 --> 00:08:39,176
+every single uh
+
+133
+00:08:42,217 --> 00:08:43,838
+info to us how we call it
+
+134
+00:08:46,139 --> 00:08:50,161
+preachers tell you about this, but that's the reality.
+
+135
+00:08:50,241 --> 00:08:51,642
+Once you find something you
+
+136
+00:08:55,784 --> 00:08:58,506
+passionate about, no one can stop you.
+
+137
+00:08:58,546 --> 00:09:03,268
+So it's really nice. So then I just left
+
+138
+00:09:04,609 --> 00:09:06,530
+my post as a vice-reactor.
+
+139
+00:09:07,491 --> 00:09:11,693
+I was offered other jobs in administration, but again,
+
+140
+00:09:13,184 --> 00:09:15,005
+I didn't like it. It was not mine.
+
+141
+00:09:15,065 --> 00:09:18,929
+So I prefer to work with you guys.
+
+142
+00:09:19,329 --> 00:09:25,395
+When I see your submissions, the homeworks, even if some of you did it online on AI, using
+
+143
+00:09:25,455 --> 00:09:28,137
+AI maybe, I still enjoy it because I
+
+144
+00:09:28,838 --> 00:09:32,381
+can see that my words are reaching some of you at least.
+
+145
+00:09:33,362 --> 00:09:35,604
+And that's what makes me happy.
+
+146
+00:09:35,644 --> 00:09:36,145
+That's why...
+
+147
+00:09:37,706 --> 00:09:43,830
+i really wish you have found something like this you are quite young now but still
+
+148
+00:09:44,831 --> 00:09:49,494
+try to find your passion okay so in this ways
+
+149
+00:09:52,036 --> 00:09:56,959
+it will be quite fun okay it will be difficult trust me because once you are
+
+150
+00:09:57,720 --> 00:09:59,301
+keen on something you will
+
+151
+00:10:01,320 --> 00:10:07,102
+lose a lot of energy the timing maybe you will have to sacrifice some stuff but still again
+
+152
+00:10:07,122 --> 00:10:09,303
+along the way you are happy okay
+
+153
+00:10:10,084 --> 00:10:16,786
+and include the coffee to this uh you see is even more fun you will have along the way okay
+
+154
+00:10:17,286 --> 00:10:20,828
+that was the the preamble of the today's lecture uh
+
+155
+00:10:23,669 --> 00:10:24,389
+we can start so
+
+156
+00:10:26,030 --> 00:10:30,932
+five questions we have a lot of examples coming now i hope my computer will not
+
+157
+00:10:33,625 --> 00:10:37,667
+run out of memory when i'm recording because it's going to be quite long or i will divide it
+
+158
+00:10:37,767 --> 00:10:39,887
+into two sections we'll see okay so
+
+159
+00:10:41,488 --> 00:10:41,588
+uh
+
+160
+00:10:42,408 --> 00:10:46,729
+keep one question in mind the whole lecture what would you build okay just
+
+161
+00:10:47,509 --> 00:10:48,990
+remember what you can build
+
+162
+00:10:49,970 --> 00:10:53,611
+based on these examples that you see today okay because everything is a code
+
+163
+00:10:55,668 --> 00:10:59,830
+Seeing some examples of the people that are really building with this code is amazing.
+
+164
+00:11:00,130 --> 00:11:01,131
+It's not only about money.
+
+165
+00:11:01,171 --> 00:11:02,551
+It's not only about Ethereum.
+
+166
+00:11:03,091 --> 00:11:06,053
+The people build very interesting sort of things.
+
+167
+00:11:06,133 --> 00:11:10,114
+Maybe out of 300 students or how many teams?
+
+168
+00:11:10,154 --> 00:11:14,856
+You have 20 teams. Maybe out of 20 teams, we'll come up with a fairly brilliant idea.
+
+169
+00:11:14,876 --> 00:11:16,417
+We'll see.
+
+170
+00:11:18,098 --> 00:11:21,920
+Where it came from? Exchange with no company inside.
+
+171
+00:11:24,223 --> 00:11:25,064
+Why people wanted
+
+172
+00:11:27,465 --> 00:11:28,125
+these things,
+
+173
+00:11:28,846 --> 00:11:31,487
+all the decentralized applications, all the finance?
+
+174
+00:11:31,507 --> 00:11:36,190
+Because empty jokes, the FTX were custodial.
+
+175
+00:11:36,610 --> 00:11:37,991
+You remember what is custodial?
+
+176
+00:11:38,071 --> 00:11:42,153
+The company holds your coins and the customers hold the promise.
+
+177
+00:11:43,134 --> 00:11:45,516
+But both promises failed because
+
+178
+00:11:46,897 --> 00:11:50,560
+the company got bankrupt and people lost their money or they got attacked.
+
+179
+00:11:50,600 --> 00:11:55,303
+So people asked after this, can the contract keep the promise instead?
+
+180
+00:11:55,343 --> 00:12:01,808
+So instead of relying on empty jokes or into the FTX, why can we trust our money to the
+
+181
+00:12:01,848 --> 00:12:02,389
+contract?
+
+182
+00:12:05,662 --> 00:12:12,447
+Starting from 2014, after seeing these losses, its customers' coins in the empty jokes that
+
+183
+00:12:12,467 --> 00:12:12,967
+we studied,
+
+184
+00:12:14,468 --> 00:12:15,429
+there is a DAI
+
+185
+00:12:16,610 --> 00:12:21,554
+going live, which can give you a dollar that no company can issue.
+
+186
+00:12:21,594 --> 00:12:25,517
+We'll study this today. And then later on, Uniswap arrived.
+
+187
+00:12:25,537 --> 00:12:27,238
+Uniswap is an exchange that is
+
+188
+00:12:28,719 --> 00:12:32,062
+only including contracts, only the contracts work there.
+
+189
+00:12:33,580 --> 00:12:35,542
+And then the lending app pays
+
+190
+00:12:36,884 --> 00:12:37,625
+users now
+
+191
+00:12:38,366 --> 00:12:39,847
+putting their tokens and
+
+192
+00:12:42,070 --> 00:12:43,511
+it's lending some money.
+
+193
+00:12:43,571 --> 00:12:45,333
+And then after that FTX failed.
+
+194
+00:12:46,214 --> 00:12:46,415
+And
+
+195
+00:12:47,136 --> 00:12:51,020
+at this today's time, we have 9,000 projects.
+
+196
+00:12:52,845 --> 00:12:57,628
+in 104 categories listed by one website.
+
+197
+00:12:57,968 --> 00:12:59,428
+I will show you that website.
+
+198
+00:12:59,448 --> 00:13:04,511
+So each time the company failed, more people started to ask, can we actually
+
+199
+00:13:05,331 --> 00:13:08,033
+run the same service with no company inside?
+
+200
+00:13:08,053 --> 00:13:09,494
+Can we run it on a program?
+
+201
+00:13:09,974 --> 00:13:13,656
+So if some website comes in and like FTX proposes something,
+
+202
+00:13:15,457 --> 00:13:15,777
+then
+
+203
+00:13:17,418 --> 00:13:19,819
+people started to move to the contracts, okay?
+
+204
+00:13:20,847 --> 00:13:25,931
+So this Uniswap was created by this guy, the former mechanical engineer at Siemens.
+
+205
+00:13:26,651 --> 00:13:30,614
+He was just inspired by the Vitalik's posts and
+
+206
+00:13:31,595 --> 00:13:35,698
+many today's examples start just some project, okay?
+
+207
+00:13:36,439 --> 00:13:39,401
+The billions of dollars are running on those projects.
+
+208
+00:13:39,421 --> 00:13:41,342
+That's why I'm excited about this stuff.
+
+209
+00:13:42,143 --> 00:13:47,287
+I'm expecting brilliant ideas from you guys, from your teams, teams of eight members.
+
+210
+00:13:48,272 --> 00:13:52,375
+again i haven't yet concluded what i'm planning to for the project but
+
+211
+00:13:53,615 --> 00:14:00,200
+eventually we'll be building something so build something great like closes so companies failed
+
+212
+00:14:00,480 --> 00:14:07,224
+contracts were tried in their place so now most of the platforms websites now
+
+213
+00:14:07,424 --> 00:14:12,688
+they work inside the contract but what are these okay that's our goal so what do we call these
+
+214
+00:14:12,748 --> 00:14:14,469
+contract run services we call them
+
+215
+00:14:16,177 --> 00:14:19,920
+not DeFi, we call them Decentralized Application, but before that I have to explain you what
+
+216
+00:14:20,040 --> 00:14:24,484
+is DeFi. The bank's counters rebuild this contract.
+
+217
+00:14:24,564 --> 00:14:28,707
+So DeFi is decentralized finance.
+
+218
+00:14:29,107 --> 00:14:31,129
+It stands for decentralized finance.
+
+219
+00:14:33,851 --> 00:14:35,092
+Financial services
+
+220
+00:14:36,093 --> 00:14:40,257
+like exchanging of money, lending, borrowing,
+
+221
+00:14:41,718 --> 00:14:44,280
+is done by contracts on a public.
+
+222
+00:14:45,212 --> 00:14:46,372
+you know what is contract now
+
+223
+00:14:47,193 --> 00:14:51,774
+and whatever you saw on contracts, now DeFi runs on top of it, okay?
+
+224
+00:14:51,794 --> 00:14:57,375
+So blockchain instead of the stuff of the company.
+
+225
+00:14:57,515 --> 00:15:03,157
+Every piece is made of things we have already built, like a token that we studied, the function
+
+226
+00:15:03,177 --> 00:15:08,318
+that is approved, the transfer from functions, the contract that holds Ethereum, inside it
+
+227
+00:15:08,378 --> 00:15:13,440
+holds Ethereum. That's why the Ethereum is the second most powerful thing in the blockchain
+
+228
+00:15:13,480 --> 00:15:20,450
+world and they require require function i hope you remember by now require is uh that says
+
+229
+00:15:20,750 --> 00:15:24,351
+no you cannot do this it's the check inside your code so
+
+230
+00:15:26,111 --> 00:15:31,253
+uh at the bank or an exchange like western western is not an exchange
+
+231
+00:15:33,420 --> 00:15:36,041
+Stock market exchange, for instance.
+
+232
+00:15:36,101 --> 00:15:38,981
+They change one money into another.
+
+233
+00:15:39,021 --> 00:15:42,282
+So bank or the exchange will change the money to another.
+
+234
+00:15:42,322 --> 00:15:42,602
+And
+
+235
+00:15:44,163 --> 00:15:46,583
+who does this for you there?
+
+236
+00:15:46,663 --> 00:15:50,344
+The clerk, the company's list of buyers and some sellers.
+
+237
+00:15:50,744 --> 00:15:55,585
+Instead in DeFi, there is a contract program that holds
+
+238
+00:15:56,445 --> 00:16:00,726
+two piles of tokens. Today we'll see that with the example of Uniswap.
+
+239
+00:16:00,766 --> 00:16:02,967
+It holds the two piles of tokens.
+
+240
+00:16:03,807 --> 00:16:07,128
+token A, token B, just thanks to this, there is an exchange.
+
+241
+00:16:07,148 --> 00:16:08,469
+It's a really interesting idea.
+
+242
+00:16:10,069 --> 00:16:11,990
+Instead in the bank, who lends the money?
+
+243
+00:16:13,431 --> 00:16:20,093
+So in the bank, they lend the money, the loan officer, the paper contract, the court,
+
+244
+00:16:20,593 --> 00:16:21,834
+who give you money
+
+245
+00:16:23,434 --> 00:16:27,136
+against the deposit. You put some deposit, you put your house, et cetera.
+
+246
+00:16:27,176 --> 00:16:30,797
+Instead in DeFi, the contract that holds the deposits
+
+247
+00:16:32,169 --> 00:16:33,049
+will be
+
+248
+00:16:34,990 --> 00:16:39,131
+the guy responsible for giving you money and he counts the debts.
+
+249
+00:16:39,971 --> 00:16:45,633
+And there are some very interesting EVE-like companies, they do it currently.
+
+250
+00:16:47,113 --> 00:16:48,934
+And the bank can issue a dollar.
+
+251
+00:16:50,414 --> 00:16:52,855
+The company with the bank account can issue a dollar
+
+252
+00:16:54,272 --> 00:17:00,678
+uh instead in d5 the contract it will create dollars it's very strange but we'll see that how
+
+253
+00:17:00,718 --> 00:17:03,460
+they create it and that is one of the biggest
+
+254
+00:17:04,241 --> 00:17:04,401
+uh
+
+255
+00:17:05,842 --> 00:17:09,906
+examples who can actually create dollars and we'll study this again
+
+256
+00:17:12,528 --> 00:17:15,350
+and the bank will pay you interest on savings
+
+257
+00:17:16,091 --> 00:17:20,554
+and the bank from its loans you can give you an interest
+
+258
+00:17:22,379 --> 00:17:28,163
+But in DeFi, DeFi can also do the same, the contract that stakes your Ethereum, you just put
+
+259
+00:17:28,203 --> 00:17:32,346
+your Ethereums on that contract, it will give you some percentage.
+
+260
+00:17:35,569 --> 00:17:38,171
+I don't really like to speak about Rebo, but
+
+261
+00:17:39,732 --> 00:17:43,895
+that's included in our course, so it's the part of it.
+
+262
+00:17:43,955 --> 00:17:45,176
+Lido is one of the...
+
+263
+00:17:47,245 --> 00:17:47,825
+one of the
+
+264
+00:17:48,646 --> 00:17:50,527
+bigger players in this field.
+
+265
+00:17:50,587 --> 00:17:53,088
+Again, we'll have a whole slide on this.
+
+266
+00:17:53,108 --> 00:17:54,409
+So
+
+267
+00:17:55,770 --> 00:18:01,313
+in bank, you can know that today's price and companies on screens shows you, or the website
+
+268
+00:18:01,353 --> 00:18:04,054
+will show you the price of the dollar, but here,
+
+269
+00:18:05,815 --> 00:18:10,577
+the contract into which somebody writes the price, in the chain link, we have some kind of
+
+270
+00:18:11,078 --> 00:18:14,480
+oracles we'll study, not the oracle from the matrix, but
+
+271
+00:18:16,721 --> 00:18:20,963
+some oracles will see. So this is the whole guide for today's lecture.
+
+272
+00:18:20,983 --> 00:18:24,725
+So counter stays, the clerk is replaced just by contract.
+
+273
+00:18:24,985 --> 00:18:28,187
+Whatever you know about banks, it can be replaced by contract.
+
+274
+00:18:28,267 --> 00:18:31,289
+It's the beauty of this thing.
+
+275
+00:18:33,089 --> 00:18:34,090
+And as a customer,
+
+276
+00:18:35,631 --> 00:18:39,273
+if you're not going to a bank, what are you actually interacting with?
+
+277
+00:18:40,453 --> 00:18:42,034
+you are interacting with
+
+278
+00:18:43,936 --> 00:18:45,276
+a decentralized application.
+
+279
+00:18:45,617 --> 00:18:46,938
+So it's a website
+
+280
+00:18:47,738 --> 00:18:48,779
+in front of the contract.
+
+281
+00:18:48,799 --> 00:18:50,921
+So what is decentralized application?
+
+282
+00:18:51,061 --> 00:18:51,421
+Dapp.
+
+283
+00:18:52,181 --> 00:18:54,883
+So the website that shows the buttons,
+
+284
+00:18:55,624 --> 00:18:57,785
+nice website, but behind the scenes,
+
+285
+00:18:58,557 --> 00:19:02,742
+there are contracts that the blockchain actually do the work.
+
+286
+00:19:03,123 --> 00:19:06,507
+So, of course, you see these centralized applications on website,
+
+287
+00:19:07,769 --> 00:19:13,416
+on the internet, but in reality, behind the scenes, everything runs on the blockchain.
+
+288
+00:19:14,377 --> 00:19:14,617
+Again,
+
+289
+00:19:16,680 --> 00:19:21,865
+telegram applications telegram bots you click behind the scenes the telegram
+
+290
+00:19:23,626 --> 00:19:29,251
+backend is responding the protocol is responding for all these actions so the same idea so
+
+291
+00:19:29,291 --> 00:19:35,236
+the website is just the door and the contracts are the application so you access the website
+
+292
+00:19:35,317 --> 00:19:41,222
+and behind scenes all the blockchain will be handling all this stuff so you've already used
+
+293
+00:19:41,462 --> 00:19:43,064
+one in project one uh
+
+294
+00:19:43,885 --> 00:19:46,227
+i have to still check them the remix
+
+295
+00:19:47,108 --> 00:19:51,652
+that's just the website behind the scenes of course it doesn't have too much but in metamask
+
+296
+00:19:51,813 --> 00:19:54,075
+when you use the wallet and your browser
+
+297
+00:19:55,656 --> 00:20:01,262
+is interacting with the with the blockchain it's also considered as a decentralized application
+
+298
+00:20:01,844 --> 00:20:04,126
+The node carried your transaction to Sepolia.
+
+299
+00:20:04,146 --> 00:20:04,326
+So
+
+300
+00:20:05,507 --> 00:20:06,528
+when you did some
+
+301
+00:20:08,590 --> 00:20:11,432
+minting or sending some money, the
+
+302
+00:20:12,793 --> 00:20:17,137
+node actually put your transaction into Sepolia, into the blockchain.
+
+303
+00:20:17,897 --> 00:20:22,041
+And the storage was the contract you put into there.
+
+304
+00:20:22,121 --> 00:20:23,802
+It is, again, decentralized application.
+
+305
+00:20:23,822 --> 00:20:30,468
+So decentralized application, anything that use the blockchain to do some actions, some app,
+
+306
+00:20:31,342 --> 00:20:33,182
+That's called a decentralized application.
+
+307
+00:20:33,202 --> 00:20:38,743
+So what you are doing on ordinary computers, each one belonging to somebody else, you're just
+
+308
+00:20:39,723 --> 00:20:43,204
+pressing on exchange on a website and the website prepares the transaction.
+
+309
+00:20:43,644 --> 00:20:46,245
+It connects to your wallet
+
+310
+00:20:47,045 --> 00:20:48,165
+for you to sign
+
+311
+00:20:49,685 --> 00:20:50,425
+and the node
+
+312
+00:20:51,425 --> 00:20:53,326
+passes it on to the network.
+
+313
+00:20:53,426 --> 00:20:55,886
+And then the actual thing is here.
+
+314
+00:20:56,186 --> 00:20:58,307
+So it runs on the blockchain.
+
+315
+00:20:58,327 --> 00:21:00,687
+The contract runs it inside the block.
+
+316
+00:21:01,352 --> 00:21:01,592
+So
+
+317
+00:21:02,573 --> 00:21:07,137
+this part is the decentralized application that we're speaking about, but behind the scenes
+
+318
+00:21:07,197 --> 00:21:08,498
+in the always there is the
+
+319
+00:21:09,279 --> 00:21:10,199
+always there is the
+
+320
+00:21:11,220 --> 00:21:11,881
+blockchain. So
+
+321
+00:21:12,641 --> 00:21:18,586
+on the last box is on the chain, everything before it can be replaced by another and anything
+
+322
+00:21:18,646 --> 00:21:20,968
+before it can fail. Also remember
+
+323
+00:21:21,729 --> 00:21:23,731
+someone can lie. Someone can lie.
+
+324
+00:21:23,771 --> 00:21:26,052
+Someone can fail. Someone can be attacked.
+
+325
+00:21:26,673 --> 00:21:27,854
+Not this guy. Okay.
+
+326
+00:21:29,307 --> 00:21:31,168
+as far for now, okay?
+
+327
+00:21:32,189 --> 00:21:35,831
+Well, we don't know what happens with quantum computers and AI.
+
+328
+00:21:36,351 --> 00:21:41,574
+So this entire application is just the door and the machine, and then only the machine is on
+
+329
+00:21:41,614 --> 00:21:42,154
+the chain.
+
+330
+00:21:44,355 --> 00:21:46,136
+Now we're going to look at
+
+331
+00:21:47,237 --> 00:21:49,438
+whose node carried your transaction.
+
+332
+00:21:50,138 --> 00:21:50,358
+So
+
+333
+00:21:51,279 --> 00:21:53,800
+when you use decentralized applications,
+
+334
+00:21:55,261 --> 00:21:55,681
+two things
+
+335
+00:21:56,622 --> 00:21:57,662
+happen. So,
+
+336
+00:21:59,632 --> 00:22:01,173
+You use the Connect Wallet.
+
+337
+00:22:01,193 --> 00:22:05,895
+What is Connect Wallet? Connect Wallet is when you press the button on every decentralized
+
+338
+00:22:05,955 --> 00:22:10,156
+application website, the wallet tells the website which address you use.
+
+339
+00:22:10,236 --> 00:22:14,658
+That's it. It just gives your address so it can show your balance, how much money you have.
+
+340
+00:22:15,198 --> 00:22:18,940
+It doesn't give right away your key or it doesn't move anything.
+
+341
+00:22:18,960 --> 00:22:25,062
+So when you click, you can be a bit safe thinking that you're not doing too much dangerous
+
+342
+00:22:25,122 --> 00:22:29,164
+because you're just looking at your money and showing your money on the website.
+
+343
+00:22:29,821 --> 00:22:35,806
+but still the topics that we studied in the lecture on security still holds because
+
+344
+00:22:37,587 --> 00:22:39,349
+when you open a website, when you type
+
+345
+00:22:40,329 --> 00:22:41,390
+it on the
+
+346
+00:22:44,032 --> 00:22:48,816
+Chrome's address bar or if you have a bookmarked website, when you click it, you just open
+
+347
+00:22:48,856 --> 00:22:54,881
+it and when you click on connecting your wallet, the site learns your address only, so you
+
+348
+00:22:54,921 --> 00:22:58,270
+just give your address And the website knows how much money you have.
+
+349
+00:22:58,330 --> 00:23:00,091
+And then after that, you can decide.
+
+350
+00:23:00,111 --> 00:23:00,992
+You can approve
+
+351
+00:23:01,752 --> 00:23:06,236
+only for tokens, like a spending limit that we started again.
+
+352
+00:23:06,336 --> 00:23:11,540
+If you give the limit, of course, they cannot use more than that.
+
+353
+00:23:11,600 --> 00:23:12,461
+And then after that,
+
+354
+00:23:13,942 --> 00:23:16,204
+when you confirm, only when you confirm,
+
+355
+00:23:17,185 --> 00:23:18,185
+transaction can happen.
+
+356
+00:23:18,205 --> 00:23:19,867
+And of course, you have to pay the gas.
+
+357
+00:23:21,573 --> 00:23:24,516
+After that, you can check it on the Etherscan.
+
+358
+00:23:24,536 --> 00:23:30,662
+You can see the stats and the amounts, but only in steps three and four, you need your signature,
+
+359
+00:23:30,702 --> 00:23:34,346
+like your actual wallet or your private key
+
+360
+00:23:35,106 --> 00:23:36,908
+to sign this transaction.
+
+361
+00:23:36,928 --> 00:23:42,754
+So website that asks you to sign it, step two, wants more than your address.
+
+362
+00:23:42,794 --> 00:23:44,395
+So if you are in this case,
+
+363
+00:23:45,296 --> 00:23:45,456
+and
+
+364
+00:23:46,637 --> 00:23:52,421
+if it's asking to sign immediately here you have to be careful because there are so many shady
+
+365
+00:23:52,441 --> 00:23:56,444
+websites and applications that asks your
+
+366
+00:23:57,624 --> 00:24:01,547
+signature for doing something else so when you are just in connect mode
+
+367
+00:24:03,028 --> 00:24:05,950
+you should only be giving your address nothing else okay
+
+368
+00:24:07,342 --> 00:24:07,582
+So
+
+369
+00:24:08,462 --> 00:24:14,764
+step three is the approval from the lecture on tokens and the approval what you need, not unlimited.
+
+370
+00:24:14,804 --> 00:24:17,405
+As I said in the security class, please
+
+371
+00:24:18,225 --> 00:24:18,826
+just put
+
+372
+00:24:19,646 --> 00:24:22,987
+the money that you really want to share in the future.
+
+373
+00:24:23,027 --> 00:24:26,868
+And then once you deal with the website, you have to set it into zero.
+
+374
+00:24:28,300 --> 00:24:31,361
+Step four is where you read the amount before you press.
+
+375
+00:24:31,461 --> 00:24:35,063
+So you just read the amount and then after that you can confirm.
+
+376
+00:24:35,083 --> 00:24:37,124
+So open, connect, approve, confirm, check.
+
+377
+00:24:37,184 --> 00:24:37,564
+That's it.
+
+378
+00:24:38,745 --> 00:24:44,107
+That's how you're going to use the decentralized applications, no matter which kind of tools
+
+379
+00:24:44,167 --> 00:24:44,868
+you have. So
+
+380
+00:24:46,809 --> 00:24:49,310
+we've seen some of them, but how many
+
+381
+00:24:50,090 --> 00:24:56,413
+apps are actually there and what they do apart from only sending money, et cetera.
+
+382
+00:24:57,025 --> 00:24:57,125
+And
+
+383
+00:24:57,966 --> 00:25:01,989
+you won't be surprised, actually, there are quite a large number of projects.
+
+384
+00:25:03,491 --> 00:25:09,956
+And now in a website I will show you now, I found 9,000 projects
+
+385
+00:25:10,517 --> 00:25:12,499
+in 100 categories, okay?
+
+386
+00:25:13,019 --> 00:25:19,264
+So the whole economy sorted in one public website is called DeFi Llama, okay?
+
+387
+00:25:19,365 --> 00:25:22,707
+It keeps the list of projects and counts the money inside.
+
+388
+00:25:24,029 --> 00:25:24,249
+On
+
+389
+00:25:25,590 --> 00:25:28,072
+today's data, I found 9,000, 9,000
+
+390
+00:25:34,317 --> 00:25:36,219
+projects in 104 categories.
+
+391
+00:25:37,020 --> 00:25:37,700
+But my slides,
+
+392
+00:25:39,721 --> 00:25:44,468
+I have a small bash scripts and Python scripts that
+
+393
+00:25:45,169 --> 00:25:48,353
+when I generate, when I hit just generate button,
+
+394
+00:25:49,715 --> 00:25:54,543
+it brings the data from the website and simply replaces these data.
+
+395
+00:25:54,563 --> 00:26:01,487
+Because again, In my course, as you can see, this part can be the same in my
+
+396
+00:26:01,527 --> 00:26:06,710
+slides next year, but I have to always change these numbers because I cannot tell you the lie
+
+397
+00:26:06,730 --> 00:26:07,731
+about the previous year.
+
+398
+00:26:08,051 --> 00:26:12,494
+I don't remember previous year what was the number, but previous year was quite lower than
+
+399
+00:26:12,534 --> 00:26:13,174
+this. And then I
+
+400
+00:26:14,215 --> 00:26:17,316
+have some scripts that update these numbers on my slides.
+
+401
+00:26:19,758 --> 00:26:21,819
+And we can look at the website, one second.
+
+402
+00:26:23,236 --> 00:26:27,337
+so this is the this is the website uh you can see the
+
+403
+00:26:28,237 --> 00:26:29,217
+the protocols
+
+404
+00:26:30,058 --> 00:26:36,439
+you can see if is about landing so you can see also the categories like who are landing
+
+405
+00:26:37,359 --> 00:26:44,121
+who is landing the eve the sparkline just land and you can see the volume so the value of all
+
+406
+00:26:44,161 --> 00:26:45,981
+coins holding smart contracts
+
+407
+00:26:46,982 --> 00:26:52,743
+16 billion dollars guys 16 billion dollars in the contracts inside the one that's how
+
+408
+00:26:55,081 --> 00:26:56,662
+trusted this
+
+409
+00:26:57,543 --> 00:27:00,565
+this company so there are so many active loans
+
+410
+00:27:01,566 --> 00:27:01,726
+uh
+
+411
+00:27:02,727 --> 00:27:05,128
+i don't like the loans let's see something else like
+
+412
+00:27:07,290 --> 00:27:10,272
+uh i had very nice categories today we'll see them
+
+413
+00:27:11,734 --> 00:27:12,474
+privacy
+
+414
+00:27:14,195 --> 00:27:16,777
+lending we'll see what is liquid staking
+
+415
+00:27:18,299 --> 00:27:19,540
+stable coins
+
+416
+00:27:22,642 --> 00:27:23,783
+cdp we'll see
+
+417
+00:27:25,923 --> 00:27:30,405
+So when you hear some of these words now about Uniswap,
+
+418
+00:27:31,185 --> 00:27:35,587
+EtherFi, Lido, you will understand what we are referring to.
+
+419
+00:27:35,607 --> 00:27:36,988
+This is a really nice website.
+
+420
+00:27:37,768 --> 00:27:39,809
+And here we have 104
+
+421
+00:27:40,750 --> 00:27:43,171
+categories and 9,000 projects that
+
+422
+00:27:44,071 --> 00:27:49,034
+are built around the DeFi and decentralized applications.
+
+423
+00:27:50,253 --> 00:27:51,414
+the biggest category
+
+424
+00:27:52,295 --> 00:27:56,118
+of companies exchanges 78 of them
+
+425
+00:27:57,019 --> 00:28:00,542
+holds 200 billion dollars guys
+
+426
+00:28:01,983 --> 00:28:02,644
+exchange
+
+427
+00:28:03,584 --> 00:28:08,048
+categories projects they hold 200 billions dollars
+
+428
+00:28:09,349 --> 00:28:10,310
+uh in total
+
+429
+00:28:11,231 --> 00:28:12,532
+the company holds those keys
+
+430
+00:28:14,626 --> 00:28:19,791
+and one category is honestly named ponzi because there is the ponzi category of
+
+431
+00:28:21,072 --> 00:28:22,674
+11 11 projects so
+
+432
+00:28:23,394 --> 00:28:25,316
+in this website you can find really nice
+
+433
+00:28:28,459 --> 00:28:34,425
+list of projects so there are projects for lending you can borrow against the deposit so there
+
+434
+00:28:34,465 --> 00:28:34,565
+are
+
+435
+00:28:36,068 --> 00:28:38,051
+almost 500 projects like this.
+
+436
+00:28:38,652 --> 00:28:40,634
+I say, I remember it was very low.
+
+437
+00:28:41,375 --> 00:28:43,979
+This field is quite increasing as you can see.
+
+438
+00:28:44,339 --> 00:28:48,244
+And the money inside is $45 billion guys, $45 billion.
+
+439
+00:28:49,466 --> 00:28:54,032
+Uh, and the largest is the Eve that just we saw for the liquid staking, the Lido.
+
+440
+00:28:54,447 --> 00:28:56,368
+lido is again for 40 billion
+
+441
+00:28:57,308 --> 00:29:00,210
+250 projects where you stake your ethereum
+
+442
+00:29:01,070 --> 00:29:06,932
+and you keep the some tradable tokens so instead of trading your ethereums you will trade the
+
+443
+00:29:06,972 --> 00:29:08,833
+tokens again today we'll study this
+
+444
+00:29:09,654 --> 00:29:14,336
+exchange where you can exchange tokens no company there you just exchange your uh
+
+445
+00:29:17,862 --> 00:29:23,332
+some type of token to another type we will see again today thousand of them and 10 billions
+
+446
+00:29:23,373 --> 00:29:25,436
+inside and in swap is one of the biggest
+
+447
+00:29:26,358 --> 00:29:29,664
+where you can go okay to to do the exchange
+
+448
+00:29:30,883 --> 00:29:32,784
+Stablecoins from locked crypto.
+
+449
+00:29:33,184 --> 00:29:37,907
+You can create dollars again, the locked crypto like USDC and USDT.
+
+450
+00:29:38,907 --> 00:29:41,289
+Hundreds of projects for billion inside.
+
+451
+00:29:41,849 --> 00:29:43,250
+And there is a sky landing.
+
+452
+00:29:43,970 --> 00:29:47,692
+There are real world assets, tokens for things outside the chain.
+
+453
+00:29:48,313 --> 00:29:50,454
+Like you can even tokenize your house.
+
+454
+00:29:53,353 --> 00:30:00,256
+uh some countries are uh planning to tokenize the the houses so
+
+455
+00:30:00,296 --> 00:30:05,057
+you can instead of buying the whole house you can buy the portion of it and own the portion
+
+456
+00:30:05,097 --> 00:30:10,459
+of the house when the house pricing increases your token price increases it's amazing again
+
+457
+00:30:10,499 --> 00:30:13,080
+amazing hunt of course 3 billion
+
+458
+00:30:13,780 --> 00:30:17,243
+just 3 billion, I mean, compared to the 45 billion, it's quite small.
+
+459
+00:30:18,023 --> 00:30:23,828
+The raise there, the prediction market is really big on gambling now, the bets on the real
+
+460
+00:30:23,868 --> 00:30:24,889
+world events. Like
+
+461
+00:30:26,810 --> 00:30:30,333
+if you're following this on the news, Polymarket is very famous name.
+
+462
+00:30:32,122 --> 00:30:33,423
+Now you should know what it is.
+
+463
+00:30:34,464 --> 00:30:37,587
+It is the prediction market, not only works with
+
+464
+00:30:40,290 --> 00:30:44,615
+crypto, but also you can stake the real money there.
+
+465
+00:30:44,655 --> 00:30:46,637
+So in prediction market, what you do?
+
+466
+00:30:47,658 --> 00:30:50,941
+You say, you predict something like today tramples,
+
+467
+00:30:51,742 --> 00:30:52,482
+going to say
+
+468
+00:30:53,623 --> 00:30:56,864
+something about the ballroom for instance and if you're right
+
+469
+00:30:58,945 --> 00:31:04,128
+you can bet on this and you can earn some money and this field is quite shady and i really
+
+470
+00:31:04,168 --> 00:31:07,609
+don't like this but there's so much money inside and people are
+
+471
+00:31:09,450 --> 00:31:09,690
+there
+
+472
+00:31:10,591 --> 00:31:11,431
+insurance you can
+
+473
+00:31:12,451 --> 00:31:15,673
+use insurance to pay if something goes wrong like
+
+474
+00:31:16,893 --> 00:31:17,634
+for the
+
+475
+00:31:18,654 --> 00:31:20,175
+price going lower than
+
+476
+00:31:21,327 --> 00:31:24,993
+uh some expected result but again we're going to study them
+
+477
+00:31:25,894 --> 00:31:31,123
+uh there is the biggest is the nexus i i'm never interested in the insurance these companies
+
+478
+00:31:31,223 --> 00:31:34,028
+i am not familiar with but they exist
+
+479
+00:31:35,167 --> 00:31:39,609
+Payments, salaries, you can get salaries thanks to the contracts.
+
+480
+00:31:39,689 --> 00:31:41,990
+It will be paying you not immediately.
+
+481
+00:31:42,471 --> 00:31:49,054
+So you can say like, give this $10,000 to that person, but as a salary.
+
+482
+00:31:49,154 --> 00:31:53,136
+Don't give it immediately, but monthly give piece by piece.
+
+483
+00:31:53,616 --> 00:31:53,776
+And
+
+484
+00:31:54,716 --> 00:31:56,377
+there is a lighting network for that.
+
+485
+00:31:57,178 --> 00:31:59,519
+And there are 23 real projects.
+
+486
+00:31:59,599 --> 00:32:01,520
+And for the NFT marketplace,
+
+487
+00:32:02,903 --> 00:32:09,565
+still there you can buy and sell nfts and now the the market cap for the nft is quite
+
+488
+00:32:09,625 --> 00:32:12,645
+low not like
+
+489
+00:32:13,385 --> 00:32:14,486
+four or five years ago uh
+
+490
+00:32:15,626 --> 00:32:22,428
+when it was very overhyped and so much uh capitalization was in in that in that field but
+
+491
+00:32:23,028 --> 00:32:29,809
+again we'll cover all of them today so you can do using d5 and this enterprise applications
+
+492
+00:32:29,849 --> 00:32:32,570
+you can do the lending staking exchanging
+
+493
+00:32:34,030 --> 00:32:35,311
+that holds most of the money.
+
+494
+00:32:37,071 --> 00:32:39,432
+And let's start with the first example.
+
+495
+00:32:39,452 --> 00:32:41,032
+Today, we'll have a lot of examples.
+
+496
+00:32:41,112 --> 00:32:41,313
+So
+
+497
+00:32:42,053 --> 00:32:43,973
+exchange and Uniswap
+
+498
+00:32:45,414 --> 00:32:49,735
+is the exchange platform, exchange decentralized application.
+
+499
+00:32:50,275 --> 00:32:54,136
+We call them DEX sometimes, so it's a decentralized exchange,
+
+500
+00:32:55,257 --> 00:32:59,218
+is the contract holding the two piles of tokens.
+
+501
+00:33:00,912 --> 00:33:03,254
+Let's think in
+
+502
+00:33:04,434 --> 00:33:08,637
+two piles of tokens.
+
+503
+00:33:09,898 --> 00:33:13,701
+Each pile is a reserve. You keep it as a reserve.
+
+504
+00:33:13,981 --> 00:33:17,964
+Anyone may add one pile and take from the other pile.
+
+505
+00:33:18,004 --> 00:33:21,966
+So you have two piles, you put money here, you take it from this one.
+
+506
+00:33:23,882 --> 00:33:25,903
+And this is called swap. Okay.
+
+507
+00:33:25,924 --> 00:33:27,825
+You need swap. The name comes from here.
+
+508
+00:33:27,965 --> 00:33:33,688
+It's factory con of contracts makes the pool for any two tokens.
+
+509
+00:33:33,768 --> 00:33:34,149
+You just
+
+510
+00:33:34,869 --> 00:33:41,793
+let the token there and then it will, uh, give you another, uh, token, but why, why you
+
+511
+00:33:41,833 --> 00:33:42,454
+need this? So
+
+512
+00:33:43,374 --> 00:33:44,815
+for instance, assume you have Ethereum.
+
+513
+00:33:44,835 --> 00:33:45,636
+Okay.
+
+514
+00:33:46,636 --> 00:33:48,137
+Our well-known, uh, Ethereum
+
+515
+00:33:49,238 --> 00:33:54,872
+and. There is another Ethereum, it's called Wrapped Ethereum, VET, okay, VET.
+
+516
+00:33:55,773 --> 00:33:59,215
+It's a Wrapped Ethereum, it is ERC-20 token
+
+517
+00:34:00,035 --> 00:34:02,656
+that one contract
+
+518
+00:34:03,397 --> 00:34:07,919
+gives out. So you put one Ethereum
+
+519
+00:34:21,305 --> 00:34:23,686
+So you give just one Ethereum
+
+520
+00:34:24,847 --> 00:34:28,028
+and it will give you the VAT because Ethereum is not
+
+521
+00:34:28,729 --> 00:34:29,569
+ERC20
+
+522
+00:34:31,070 --> 00:34:33,952
+token. It's not token. Ethereum is not a token.
+
+523
+00:34:33,972 --> 00:34:34,532
+That's why
+
+524
+00:34:35,392 --> 00:34:38,274
+what if I want to use some tokens
+
+525
+00:34:39,554 --> 00:34:44,438
+for my Ethereums? So what you do, you put one Ethereum, you deposit.
+
+526
+00:34:45,119 --> 00:34:49,462
+The name is deposit. Pools instead speak ERC20.
+
+527
+00:34:49,662 --> 00:34:51,663
+So Ethereum is not ERC20.
+
+528
+00:34:51,683 --> 00:34:55,205
+That's why you use pool. That contract holds
+
+529
+00:34:56,046 --> 00:34:57,747
+this much Ethereum
+
+530
+00:34:58,568 --> 00:34:58,728
+and
+
+531
+00:34:59,728 --> 00:35:00,109
+it can
+
+532
+00:35:01,249 --> 00:35:03,291
+issue exactly this much WET.
+
+533
+00:35:03,371 --> 00:35:06,613
+So it's one to one. So why we have these pools?
+
+534
+00:35:08,632 --> 00:35:10,794
+How many pools has the factory created?
+
+535
+00:35:10,894 --> 00:35:11,995
+Currently this
+
+536
+00:35:13,116 --> 00:35:15,337
+Uniswap has 500,000 pools.
+
+537
+00:35:16,378 --> 00:35:16,999
+It's amazing.
+
+538
+00:35:18,100 --> 00:35:18,300
+And
+
+539
+00:35:19,821 --> 00:35:20,701
+which was the first?
+
+540
+00:35:21,862 --> 00:35:25,665
+This is the first one created on May
+
+541
+00:35:26,546 --> 00:35:29,608
+and the pool number one currently holds
+
+542
+00:35:30,509 --> 00:35:32,050
+eight. Is it a billion?
+
+543
+00:35:33,286 --> 00:35:33,406
+8
+
+544
+00:35:34,267 --> 00:35:36,369
+billion USDC
+
+545
+00:35:37,430 --> 00:35:38,490
+and this is equal
+
+546
+00:35:39,771 --> 00:35:40,812
+to the 4
+
+547
+00:35:42,394 --> 00:35:43,434
+million VATs.
+
+548
+00:35:44,375 --> 00:35:50,000
+If you divide it, you will see that one VAT will cost you around 1000 USDC.
+
+549
+00:35:50,861 --> 00:35:51,081
+So
+
+550
+00:35:52,402 --> 00:35:54,884
+this is the least price of the VAT.
+
+551
+00:35:54,904 --> 00:35:55,104
+So
+
+552
+00:35:55,965 --> 00:35:58,087
+who can stop or change it?
+
+553
+00:35:58,888 --> 00:36:00,468
+Nobody, nobody can stop it.
+
+554
+00:36:01,109 --> 00:36:02,949
+It is just 11,000
+
+555
+00:36:04,650 --> 00:36:07,130
+byte code containing no POS, no owner.
+
+556
+00:36:07,210 --> 00:36:11,191
+You remember our USDC? Inside of its contract, we have a POS
+
+557
+00:36:11,972 --> 00:36:15,212
+or the owner. So someone can POS your money, but here, no.
+
+558
+00:36:15,693 --> 00:36:17,793
+You can read the contract.
+
+559
+00:36:17,813 --> 00:36:20,274
+There is no blacklist, no upgrade function.
+
+560
+00:36:20,434 --> 00:36:21,994
+So it's very trusted
+
+561
+00:36:23,035 --> 00:36:24,095
+contract. You can use it.
+
+562
+00:36:25,272 --> 00:36:25,432
+And
+
+563
+00:36:26,973 --> 00:36:28,835
+is this the, is it the newest?
+
+564
+00:36:29,055 --> 00:36:33,258
+No, there are some other versions exist, but currently the version two
+
+565
+00:36:36,240 --> 00:36:38,541
+is, is, is functioning, but there are
+
+566
+00:36:39,442 --> 00:36:45,586
+many updates, upgrades, as you know, on top of it, but currently the version two is alive.
+
+567
+00:36:45,626 --> 00:36:49,789
+So no seller, no clerk, just two parts of a contract.
+
+568
+00:36:49,869 --> 00:36:50,950
+Okay. So
+
+569
+00:36:51,770 --> 00:36:54,332
+you put money here, you can take it.
+
+570
+00:36:55,182 --> 00:37:01,924
+other one okay so it is just a way of exchanging you are exchanging like United States dollars
+
+571
+00:37:02,044 --> 00:37:07,746
+into Uzbek sums for instance same same way that doesn't need any
+
+572
+00:37:09,387 --> 00:37:10,827
+how can I say any
+
+573
+00:37:13,068 --> 00:37:13,608
+online
+
+574
+00:37:15,028 --> 00:37:18,769
+user who is willing to exchange some money instead it's just a pool
+
+575
+00:37:19,710 --> 00:37:26,452
+uh the pool contains this much ethereums if you put one ethereum this much that you can get
+
+576
+00:37:26,752 --> 00:37:32,874
+outside of it okay so it's the pool where you stake your ethereum and then get the wet and
+
+577
+00:37:33,674 --> 00:37:34,875
+uh pay with weights
+
+578
+00:37:35,795 --> 00:37:35,935
+and
+
+579
+00:37:36,933 --> 00:37:43,717
+when you come back when you put the VET back you can get back the Ethereum as you want so
+
+580
+00:37:43,837 --> 00:37:44,198
+it's a
+
+581
+00:37:45,018 --> 00:37:47,640
+really nice idea just to wrap
+
+582
+00:37:48,400 --> 00:37:55,264
+around the Ethereum but not only Ethereum to do that you can decide two different tokens that
+
+583
+00:37:55,324 --> 00:37:57,406
+will work as an exchange
+
+584
+00:37:58,667 --> 00:37:59,687
+and you can ask
+
+585
+00:38:01,343 --> 00:38:08,227
+can set the price how we can set the price that the one that is equal to ethereum so we we
+
+586
+00:38:08,247 --> 00:38:14,951
+will be focusing on uh the uh this formula uh x multiplied by
+
+587
+00:38:15,271 --> 00:38:21,835
+y equal to k so nobody types the price in it it's just the ratio of the pile so it's like a
+
+588
+00:38:22,035 --> 00:38:22,475
+seesaw
+
+589
+00:38:23,996 --> 00:38:25,317
+uh it's like a seesaw
+
+590
+00:38:26,037 --> 00:38:26,478
+uh when
+
+591
+00:38:28,222 --> 00:38:29,823
+Uh, you have X and Y, uh,
+
+592
+00:38:30,944 --> 00:38:33,606
+we call the two reserves as X and Y.
+
+593
+00:38:33,626 --> 00:38:34,367
+Okay.
+
+594
+00:38:35,428 --> 00:38:35,948
+Two piles.
+
+595
+00:38:53,888 --> 00:38:55,649
+Swap may change both,
+
+596
+00:38:56,350 --> 00:38:58,792
+but the product must not get smaller.
+
+597
+00:38:59,732 --> 00:38:59,972
+So
+
+598
+00:39:01,373 --> 00:39:03,615
+that one rule is the whole price list.
+
+599
+00:39:04,315 --> 00:39:09,139
+Contracted prices, this way is called AMM.
+
+600
+00:39:09,159 --> 00:39:13,261
+You will see this again in those websites, automated market maker.
+
+601
+00:39:13,982 --> 00:39:14,442
+So
+
+602
+00:39:15,223 --> 00:39:18,125
+if you stake in 10 Ethereums,
+
+603
+00:39:18,986 --> 00:39:22,309
+it will it can give us 1000
+
+604
+00:39:23,691 --> 00:39:26,814
+class tokens so we can we can build this so
+
+605
+00:39:27,754 --> 00:39:34,661
+one 10 ethereum is equal to 1000 class tokens so if you pay here
+
+606
+00:39:35,382 --> 00:39:37,303
+when you start with this if you pay here
+
+607
+00:39:38,184 --> 00:39:38,745
+one ethereum
+
+608
+00:39:39,465 --> 00:39:40,607
+x becomes what
+
+609
+00:39:41,427 --> 00:39:41,788
+11 now
+
+610
+00:39:42,608 --> 00:39:43,029
+you can
+
+611
+00:39:45,479 --> 00:39:47,581
+uh, imagine what your homeworks will look like.
+
+612
+00:39:48,082 --> 00:39:48,862
+So 11
+
+613
+00:39:49,863 --> 00:39:50,443
+and it,
+
+614
+00:39:51,244 --> 00:39:52,085
+uh, now
+
+615
+00:39:53,226 --> 00:39:55,968
+you had only 10,000 tokens, right?
+
+616
+00:39:56,629 --> 00:39:56,829
+What
+
+617
+00:39:57,549 --> 00:39:59,951
+now the, the pool is, is changed.
+
+618
+00:40:00,031 --> 00:40:04,835
+So the, this become a bit heavier, the CISO, this side become heavier.
+
+619
+00:40:05,256 --> 00:40:07,778
+So this should go a bit up, uh,
+
+620
+00:40:08,659 --> 00:40:11,741
+uh, to, uh, this goes, uh, this should also,
+
+621
+00:40:12,702 --> 00:40:13,903
+uh, balance each out.
+
+622
+00:40:14,629 --> 00:40:17,810
+and for that you have to divide your 10 000
+
+623
+00:40:20,771 --> 00:40:27,592
+by 11 because now you have 11 ethereums what would be the cost of one ethereum when you have
+
+624
+00:40:27,652 --> 00:40:31,153
+this pool now it is not uh
+
+625
+00:40:32,053 --> 00:40:32,513
+thousand
+
+626
+00:40:33,734 --> 00:40:35,494
+tokens now it is
+
+627
+00:40:36,314 --> 00:40:38,895
+nine hundred nine
+
+628
+00:40:39,675 --> 00:40:42,836
+thousand tokens okay so in this case
+
+629
+00:40:44,368 --> 00:40:44,850
+Oh, sorry.
+
+630
+00:40:47,654 --> 00:40:51,816
+Instead of getting 1000, you get 909,000.
+
+631
+00:40:52,577 --> 00:40:55,738
+Why? Because someone put this much money inside.
+
+632
+00:40:56,138 --> 00:40:59,940
+List said 100, the bigger the byte, the worse the price.
+
+633
+00:41:00,000 --> 00:41:01,981
+If you put more
+
+634
+00:41:02,922 --> 00:41:08,404
+Ethereum inside, like if you put 100 Ethereum inside, of course you will get less
+
+635
+00:41:09,745 --> 00:41:10,365
+class tokens.
+
+636
+00:41:11,085 --> 00:41:13,487
+That's how the whole system works.
+
+637
+00:41:14,947 --> 00:41:15,067
+if
+
+638
+00:41:17,108 --> 00:41:20,690
+the class tokens this is just an example tokens that you already used
+
+639
+00:41:22,632 --> 00:41:24,833
+if you have only 10 000 tokens
+
+640
+00:41:25,653 --> 00:41:32,277
+when you increase the x y must decrease when you increase y x must decrease so this is a
+
+641
+00:41:32,457 --> 00:41:35,479
+very basic form very simple formula so
+
+642
+00:41:36,840 --> 00:41:40,162
+if one size goes up the other side must go down
+
+643
+00:41:40,977 --> 00:41:44,179
+to keep it balanced okay so when you want to buy
+
+644
+00:41:45,140 --> 00:41:51,024
+class tokens you are adding ethereum to the bucket x so you are adding here it's become heavier
+
+645
+00:41:51,544 --> 00:41:54,366
+so to keep this cso in balance see so is
+
+646
+00:41:55,146 --> 00:41:55,346
+this
+
+647
+00:41:56,287 --> 00:41:57,027
+catch okay
+
+648
+00:41:57,908 --> 00:42:01,851
+the amount of the cls in the bucket y must drop
+
+649
+00:42:03,332 --> 00:42:03,492
+so
+
+650
+00:42:05,218 --> 00:42:06,838
+in order to balance it each out.
+
+651
+00:42:06,878 --> 00:42:08,519
+So that's how the pool works.
+
+652
+00:42:09,139 --> 00:42:13,119
+So if you start with 10 Ethereums and 1000, someone put
+
+653
+00:42:13,960 --> 00:42:14,920
+one Ethereum
+
+654
+00:42:16,460 --> 00:42:16,900
+inside and
+
+655
+00:42:18,420 --> 00:42:20,781
+it becomes 11, so the price will go down.
+
+656
+00:42:21,481 --> 00:42:22,881
+If someone puts five,
+
+657
+00:42:23,661 --> 00:42:23,981
+now
+
+658
+00:42:24,861 --> 00:42:27,222
+your Ethereum costs only 500.
+
+659
+00:42:27,262 --> 00:42:30,022
+So same idea, same idea. And that's the basic part.
+
+660
+00:42:35,344 --> 00:42:40,987
+In this example, I'm using bucket X as holding Ethereums and the bucket Y holding our class
+
+661
+00:42:41,007 --> 00:42:42,848
+tokens, but it can be any number.
+
+662
+00:42:42,888 --> 00:42:45,509
+And the K is just a magic number that must never change.
+
+663
+00:42:45,549 --> 00:42:50,312
+You can decide this magic number and just remember it doesn't have to change.
+
+664
+00:42:50,692 --> 00:42:53,434
+So if you pay one Ethereum, you will get this much.
+
+665
+00:42:54,534 --> 00:42:54,834
+And the
+
+666
+00:42:56,575 --> 00:43:01,758
+class for Ethereum you get paid whenever you put the Ethereum back, you will get this much
+
+667
+00:43:01,838 --> 00:43:02,979
+of class tokens.
+
+668
+00:43:04,419 --> 00:43:04,919
+and the list
+
+669
+00:43:06,020 --> 00:43:08,162
+price afterwards becomes this much.
+
+670
+00:43:08,763 --> 00:43:12,526
+If you put two Ethereums, you will receive now is
+
+671
+00:43:14,087 --> 00:43:14,587
+quite less
+
+672
+00:43:15,368 --> 00:43:15,848
+because
+
+673
+00:43:17,069 --> 00:43:21,052
+the class for each Ethereum you paid becomes 83.
+
+674
+00:43:21,072 --> 00:43:21,513
+Five and 10, 10
+
+675
+00:43:22,634 --> 00:43:24,856
+will give you 500 and then 100.
+
+676
+00:43:30,628 --> 00:43:35,212
+the class tokens for each Ethereum becomes this much.
+
+677
+00:43:35,432 --> 00:43:36,173
+So that's the
+
+678
+00:43:37,094 --> 00:43:39,616
+idea. Just keep it in your mind.
+
+679
+00:43:39,696 --> 00:43:41,517
+We'll be using this example.
+
+680
+00:43:41,537 --> 00:43:43,159
+So it's just a pile of
+
+681
+00:43:47,402 --> 00:43:48,963
+tokens, two piles of tokens.
+
+682
+00:43:49,244 --> 00:43:51,345
+In one you put, from the other you take.
+
+683
+00:43:51,506 --> 00:43:52,887
+And the formula is very basic.
+
+684
+00:43:53,047 --> 00:43:56,970
+X multiplied by Y. This is the first example how the
+
+685
+00:43:58,431 --> 00:43:59,332
+exchanges work.
+
+686
+00:44:00,539 --> 00:44:03,041
+What about lending? What about the AVE?
+
+687
+00:44:03,101 --> 00:44:08,825
+That's the biggest company, the loan, the website, the centralized application that gives you
+
+688
+00:44:08,905 --> 00:44:10,906
+loans without the bank. So
+
+689
+00:44:12,047 --> 00:44:16,790
+for that, I have to explain to you what is the collateral, collateral, I really
+
+690
+00:44:17,650 --> 00:44:21,473
+wish to pronounce it correctly, collateral, collateral.
+
+691
+00:44:21,980 --> 00:44:22,340
+So
+
+692
+00:44:23,341 --> 00:44:26,582
+what is collateral? Collateral, again, if you watch some
+
+693
+00:44:27,823 --> 00:44:29,104
+trading news
+
+694
+00:44:30,885 --> 00:44:31,805
+or at least
+
+695
+00:44:34,887 --> 00:44:40,930
+Bloomberg News, you should have heard this word, but now you will know what is it, collateral.
+
+696
+00:44:40,970 --> 00:44:45,772
+Collateral is what you lock in the contract as a guarantee, okay?
+
+697
+00:44:46,272 --> 00:44:49,434
+When you are wanting to get some money from a bank
+
+698
+00:44:50,360 --> 00:44:53,361
+you have to put the collateral it can be your house it can be
+
+699
+00:44:54,562 --> 00:44:59,364
+uh your car etc but to get the money you have to put some money and we have a very fancy word
+
+700
+00:44:59,404 --> 00:45:00,625
+for that is a collateral
+
+701
+00:45:01,665 --> 00:45:03,626
+and also the defy have a collateral
+
+702
+00:45:04,866 --> 00:45:06,127
+so whatever so
+
+703
+00:45:07,087 --> 00:45:07,207
+uh
+
+704
+00:45:07,988 --> 00:45:10,869
+so it can less uh the contract cannot take
+
+705
+00:45:12,113 --> 00:45:13,914
+In this case, it's the guarantee.
+
+706
+00:45:13,954 --> 00:45:16,835
+The contract cannot take the address to the court.
+
+707
+00:45:17,415 --> 00:45:20,656
+So if you're not paying, there is no
+
+708
+00:45:21,497 --> 00:45:21,777
+MIP
+
+709
+00:45:23,497 --> 00:45:25,778
+to get your car away. So
+
+710
+00:45:26,859 --> 00:45:27,879
+what the contract does,
+
+711
+00:45:28,839 --> 00:45:31,960
+it lends less than the collateral is worth.
+
+712
+00:45:32,401 --> 00:45:32,681
+So
+
+713
+00:45:35,202 --> 00:45:35,802
+the loan is
+
+714
+00:45:37,033 --> 00:45:43,981
+over collateralized so we'll see this today so why borrow less than you own why
+
+715
+00:45:44,021 --> 00:45:44,942
+it gives you
+
+716
+00:45:45,743 --> 00:45:51,049
+less than you own because to have dollars today without selling the ethereum
+
+717
+00:45:52,356 --> 00:45:53,337
+The Ethereum stays
+
+718
+00:45:54,799 --> 00:45:58,804
+yours for as long as the debt stays well below its value.
+
+719
+00:45:58,824 --> 00:46:02,028
+So we have a certain threshold for the money.
+
+720
+00:46:02,068 --> 00:46:04,791
+So it's here, like it should be
+
+721
+00:46:05,592 --> 00:46:07,174
+less than 81% of your actual
+
+722
+00:46:08,722 --> 00:46:15,705
+worth of your uh ethereum and if it exceeds dangerous zone after this we do
+
+723
+00:46:15,725 --> 00:46:21,548
+the liquidation liquidation is very dangerous stuff but uh it's in the next slide so so in
+
+724
+00:46:21,648 --> 00:46:28,490
+it in eve's rule so uh eve i don't know how to pronounce it it's eve's rule uh
+
+725
+00:46:28,551 --> 00:46:29,231
+for the vet
+
+726
+00:46:31,074 --> 00:46:35,536
+if you read it in the contract, now you can read the contracts actually, contract code is not
+
+727
+00:46:35,576 --> 00:46:40,458
+that difficult. The collateral at the price the contract uses
+
+728
+00:46:41,559 --> 00:46:46,962
+is 10 VAT costs 16,000. So assume that you wanna get,
+
+729
+00:46:48,002 --> 00:46:48,923
+assume the 10
+
+730
+00:46:50,104 --> 00:46:53,725
+VAT currently today costs $16,000.
+
+731
+00:46:54,806 --> 00:46:58,388
+You may borrow if you have only 10 Ethereums
+
+732
+00:47:00,838 --> 00:47:01,219
+you are
+
+733
+00:47:02,359 --> 00:47:04,120
+giving to the Eve
+
+734
+00:47:05,940 --> 00:47:06,460
+up to
+
+735
+00:47:07,481 --> 00:47:13,363
+80%, 81% of its value, meaning that only $13,000 you can take as a dollar token.
+
+736
+00:47:17,116 --> 00:47:20,119
+for the cost of your Ethereum price.
+
+737
+00:47:20,799 --> 00:47:21,500
+The loan is
+
+738
+00:47:22,201 --> 00:47:26,204
+in danger only if it is exceeding the 84%.
+
+739
+00:47:26,244 --> 00:47:29,988
+For instance, at this moment in this money, it is 14,220 USD.
+
+740
+00:47:30,168 --> 00:47:32,630
+So if the price will go at this amount, 14,000 USD,
+
+741
+00:47:43,969 --> 00:47:44,970
+your money will be,
+
+742
+00:47:45,750 --> 00:47:46,030
+your
+
+743
+00:47:47,371 --> 00:47:49,152
+collateral will be sold to other people.
+
+744
+00:47:49,592 --> 00:47:54,435
+And the other people for closing your lending, so
+
+745
+00:47:56,276 --> 00:47:56,576
+for
+
+746
+00:47:57,857 --> 00:47:58,617
+giving your
+
+747
+00:47:59,497 --> 00:47:59,878
+money,
+
+748
+00:48:01,278 --> 00:48:02,899
+they should have some incentive, right?
+
+749
+00:48:02,939 --> 00:48:04,060
+So for paying your,
+
+750
+00:48:05,861 --> 00:48:06,741
+sorry, what was it?
+
+751
+00:48:08,182 --> 00:48:10,083
+Not rent, I forgot the name,
+
+752
+00:48:11,119 --> 00:48:11,900
+cars media
+
+753
+00:48:14,682 --> 00:48:15,643
+should have is his name
+
+754
+00:48:19,066 --> 00:48:20,867
+that they have sorry that so
+
+755
+00:48:21,728 --> 00:48:26,932
+you have a debt right so your debt if it exceeds this much uh percentage when it can exceed
+
+756
+00:48:26,972 --> 00:48:32,477
+it depends on the price of the ethereum so if the ethereum price goes down or if you start
+
+757
+00:48:32,517 --> 00:48:33,437
+taking more money uh
+
+758
+00:48:35,519 --> 00:48:35,999
+the bonus
+
+759
+00:48:36,979 --> 00:48:42,383
+will be given for the person who is willing to pay the debt for some other person.
+
+760
+00:48:42,763 --> 00:48:45,185
+Why somebody else wants to pay your debt?
+
+761
+00:48:46,265 --> 00:48:47,726
+They can get 5%
+
+762
+00:48:49,387 --> 00:48:55,291
+off on your debt. So, debt of 13,000 US dollars, for example,
+
+763
+00:48:56,152 --> 00:49:00,415
+which will be the 76% of that value.
+
+764
+00:49:00,815 --> 00:49:07,561
+So debt does not move. the top bar shrinks when the price falls so this
+
+765
+00:49:08,102 --> 00:49:14,348
+will go down when the price of ethereum will go down so never ever
+
+766
+00:49:14,909 --> 00:49:21,696
+try to uh get money from the ave which is close to the 81 most of the time 50 40
+
+767
+00:49:21,816 --> 00:49:22,016
+makes
+
+768
+00:49:25,660 --> 00:49:32,548
+uh more sense and we'll see uh why okay in the next slide so look more than you borrow always
+
+769
+00:49:32,688 --> 00:49:36,793
+lock more than you borrow nobody needs to know your name
+
+770
+00:49:38,014 --> 00:49:39,776
+and contract is used
+
+771
+00:49:41,378 --> 00:49:41,959
+as a price
+
+772
+00:49:42,700 --> 00:49:42,940
+so
+
+773
+00:49:44,342 --> 00:49:44,502
+but
+
+774
+00:49:45,855 --> 00:49:49,117
+how the contract can see the price of Ethereum.
+
+775
+00:49:49,197 --> 00:49:50,698
+It's very strange idea
+
+776
+00:49:51,859 --> 00:49:58,683
+if the contract can see the price and if it sees the price is getting dropped, how it can
+
+777
+00:49:59,143 --> 00:50:01,925
+see the price? The contract is something software
+
+778
+00:50:03,984 --> 00:50:10,232
+and it's not connected to the online, it's not connected to the
+
+779
+00:50:11,093 --> 00:50:13,075
+bank system or to the
+
+780
+00:50:14,016 --> 00:50:14,497
+exchange
+
+781
+00:50:15,858 --> 00:50:20,364
+websites. How we can know the price, how we can decide when
+
+782
+00:50:21,313 --> 00:50:26,860
+the collateral should be sold, so it depends on the oracle.
+
+783
+00:50:27,140 --> 00:50:28,182
+Oracle is
+
+784
+00:50:29,003 --> 00:50:35,451
+actually the third entity, third program that tells the price to the contract,
+
+785
+00:50:35,932 --> 00:50:36,373
+so the
+
+786
+00:50:37,749 --> 00:50:44,479
+It's called Oracle, the price feed who feeds the price to the contract because contract cannot
+
+787
+00:50:44,639 --> 00:50:47,744
+open a website and read the price of the Ethereum.
+
+788
+00:50:48,165 --> 00:50:50,488
+Instead, Oracle is another contract
+
+789
+00:50:53,658 --> 00:51:00,463
+into which somebody outside writes the fact, so someone writes the fact of the Ethereum
+
+790
+00:51:00,483 --> 00:51:02,104
+price onto the oracle
+
+791
+00:51:02,885 --> 00:51:07,688
+by transaction, they do some transaction, and then the price of the Ethereum, for instance,
+
+792
+00:51:07,808 --> 00:51:09,189
+is set inside that oracle.
+
+793
+00:51:09,209 --> 00:51:12,152
+So the other contracts can read it
+
+794
+00:51:13,330 --> 00:51:20,094
+and the price feed is just an oracle for one price there might be other feeds for other prices
+
+795
+00:51:20,154 --> 00:51:22,315
+and then they feed the price to the
+
+796
+00:51:23,055 --> 00:51:28,558
+uh to the contract itself why not to simply ask the pool why can't we just ask what's the price
+
+797
+00:51:28,678 --> 00:51:29,899
+of the of the
+
+798
+00:51:30,759 --> 00:51:37,683
+ethereum in the pool because one big bite can move the pool's price it's called flash loan
+
+799
+00:51:37,743 --> 00:51:38,123
+attack
+
+800
+00:51:39,044 --> 00:51:40,365
+and huge loans
+
+801
+00:51:41,165 --> 00:51:43,806
+taken and back inside one transaction
+
+802
+00:51:44,627 --> 00:51:46,768
+can actually bend the pool's price.
+
+803
+00:51:46,788 --> 00:51:48,428
+So I have a very nice example here.
+
+804
+00:51:48,488 --> 00:51:51,510
+For instance, if you do a flash loan, flash loan is
+
+805
+00:51:52,490 --> 00:51:52,630
+a
+
+806
+00:51:53,691 --> 00:51:55,272
+loan that you take
+
+807
+00:51:56,742 --> 00:51:59,244
+for one second and give it back immediately.
+
+808
+00:51:59,664 --> 00:52:01,005
+This is called flash loan, but
+
+809
+00:52:02,346 --> 00:52:03,827
+what is a flash loan attack?
+
+810
+00:52:04,427 --> 00:52:08,370
+When you take a flash loan, for instance, from the AIFS website,
+
+811
+00:52:09,250 --> 00:52:10,451
+and if you don't have an Oracle,
+
+812
+00:52:11,272 --> 00:52:13,653
+and you take that money from the
+
+813
+00:52:14,354 --> 00:52:17,236
+AIFS, for instance, and then you use some
+
+814
+00:52:18,376 --> 00:52:18,697
+DEX,
+
+815
+00:52:19,937 --> 00:52:24,901
+this is the right exchange, like Uniswap, where you feed a very
+
+816
+00:52:25,681 --> 00:52:29,942
+a big portion of money into the
+
+817
+00:52:32,002 --> 00:52:32,422
+exchange.
+
+818
+00:52:33,343 --> 00:52:34,583
+Assume like you are putting 1
+
+819
+00:52:36,303 --> 00:52:39,184
+million Ethereums, very roughly, okay?
+
+820
+00:52:39,584 --> 00:52:44,325
+When you put 1 million Ethereums, in order to get it balanced, the token price will go
+
+821
+00:52:45,625 --> 00:52:51,346
+really high because the pool thinks that, oh my God, the Ethereum is becoming very worse of
+
+822
+00:52:51,366 --> 00:52:53,427
+a price. So it's becoming very expensive.
+
+823
+00:52:53,447 --> 00:52:53,727
+And then,
+
+824
+00:52:54,858 --> 00:52:56,820
+what the attacker does after this,
+
+825
+00:52:57,962 --> 00:53:03,828
+after inflating the price, he will deposit money
+
+826
+00:53:04,529 --> 00:53:06,572
+into the DeFi
+
+827
+00:53:07,433 --> 00:53:08,554
+and DeFi
+
+828
+00:53:09,495 --> 00:53:15,862
+using the price feed from the pool that I told you, pool is not good if he's taking the price
+
+829
+00:53:15,922 --> 00:53:21,148
+from just the pool he inflated it remember he inflated the price and then he put some money
+
+830
+00:53:22,049 --> 00:53:28,256
+and the the contract thinks that oh my god one though one ethereum got very expensive today
+
+831
+00:53:28,316 --> 00:53:33,762
+so he he remembers this the the price once you once you put the money and then
+
+832
+00:53:35,166 --> 00:53:40,851
+this guy, the intruder, the attacker will pay back the flash loan, he will put it back to the
+
+833
+00:53:41,152 --> 00:53:42,713
+1 million ETH back to the
+
+834
+00:53:43,494 --> 00:53:45,976
+loan again and at that time
+
+835
+00:53:48,532 --> 00:53:52,616
+the attacker borrowed a lot of money from the smart contract.
+
+836
+00:53:52,656 --> 00:53:57,940
+So the smart contract thought that the price of Ethereum is quite high, so
+
+837
+00:53:58,641 --> 00:54:01,964
+it paid quite a huge number of money for the attacker.
+
+838
+00:54:02,164 --> 00:54:07,969
+The attacker now has a lot of money, but the price was inflated, so he paid back the price,
+
+839
+00:54:08,029 --> 00:54:10,692
+he got the money, but the people who
+
+840
+00:54:11,873 --> 00:54:18,819
+put their ethereums inside the d5 will suffer okay this is very uh important idea
+
+841
+00:54:18,879 --> 00:54:22,142
+for an oracle so it's important to use an oracle and not use
+
+842
+00:54:23,023 --> 00:54:23,844
+uh the pools
+
+843
+00:54:25,025 --> 00:54:26,246
+exchange pools for
+
+844
+00:54:27,107 --> 00:54:34,053
+getting your price feed price feed should come from multiple sources and here uh here the
+
+845
+00:54:34,133 --> 00:54:35,114
+the explanation for this
+
+846
+00:54:35,953 --> 00:54:36,953
+and this explains it
+
+847
+00:54:37,934 --> 00:54:38,654
+perfectly so
+
+848
+00:54:39,775 --> 00:54:45,457
+where the money price should come where the money price of should come from for the contract
+
+849
+00:54:45,537 --> 00:54:48,419
+contract has a lot of options contract can use
+
+850
+00:54:50,419 --> 00:54:51,440
+some of the well-known
+
+851
+00:54:52,360 --> 00:54:52,941
+websites
+
+852
+00:54:53,681 --> 00:54:54,101
+so
+
+853
+00:54:55,202 --> 00:55:00,424
+for instance you can get the price of an ethereum this much from the some
+
+854
+00:55:01,645 --> 00:55:07,229
+well-known public websites for the the price for instance like a chain link is one of them
+
+855
+00:55:07,249 --> 00:55:13,854
+you can get it from there so actual price is this but the ace doesn't use it ace has its
+
+856
+00:55:14,094 --> 00:55:16,096
+own con uh oracle contract
+
+857
+00:55:16,917 --> 00:55:23,339
+uh where the multiple group of independent computers sign one report
+
+858
+00:55:23,439 --> 00:55:25,879
+together about the price of Ethereum.
+
+859
+00:55:26,399 --> 00:55:28,220
+And when you agree on all of them,
+
+860
+00:55:29,220 --> 00:55:31,561
+that's what the lending contract leaves.
+
+861
+00:55:32,261 --> 00:55:35,142
+And at this moment, as in my previous example,
+
+862
+00:55:36,442 --> 00:55:38,764
+the AVE relied not on Oracle
+
+863
+00:55:39,525 --> 00:55:44,890
+for the price feed, but from the pool, for instance, let's assume the pool number one from
+
+864
+00:55:44,930 --> 00:55:45,450
+the DEX,
+
+865
+00:55:46,371 --> 00:55:48,012
+the cost would be this much.
+
+866
+00:55:48,653 --> 00:55:55,636
+And actually nobody asks for it because As I told you, this can be manipulated in this
+
+867
+00:55:55,696 --> 00:56:01,277
+way. So someone does the flash loan attack and then takes the money back and puts it back and
+
+868
+00:56:01,437 --> 00:56:03,217
+the pool price can
+
+869
+00:56:04,858 --> 00:56:06,218
+fluctuate really
+
+870
+00:56:07,018 --> 00:56:12,099
+drastically. And as you can see, it's already lower than the actual
+
+871
+00:56:14,540 --> 00:56:16,220
+price of a fee. That's why we don't ask.
+
+872
+00:56:16,240 --> 00:56:19,743
+Then we ask, number of independent computers for the price if
+
+873
+00:56:20,584 --> 00:56:21,485
+AVE asks this
+
+874
+00:56:22,526 --> 00:56:28,252
+for the Oracle it uses and if there is one guy lying among them about the price they will be
+
+875
+00:56:28,352 --> 00:56:32,016
+outvoted because there are other players in the system so
+
+876
+00:56:32,997 --> 00:56:33,357
+Oracle
+
+877
+00:56:34,618 --> 00:56:34,738
+is
+
+878
+00:56:36,239 --> 00:56:36,580
+the
+
+879
+00:56:37,340 --> 00:56:40,582
+contract that feeds the price into the
+
+880
+00:56:42,664 --> 00:56:48,668
+into the contract from outside okay from outside you bring the money and don't use the price
+
+881
+00:56:48,728 --> 00:56:50,870
+in the pool because it can be fooled
+
+882
+00:56:51,595 --> 00:56:56,056
+so the contract knows only what somebody writes into the chain
+
+883
+00:56:56,916 --> 00:57:02,557
+and somebody else should bring the prices from the from the website so this you can use for
+
+884
+00:57:02,657 --> 00:57:03,957
+some of the examples
+
+885
+00:57:04,718 --> 00:57:04,838
+uh
+
+886
+00:57:05,798 --> 00:57:07,658
+you're going to build in the future so
+
+887
+00:57:08,778 --> 00:57:12,759
+what if now in the in is in the previous case uh what if
+
+888
+00:57:13,859 --> 00:57:14,999
+uh when you
+
+889
+00:57:16,060 --> 00:57:16,180
+uh
+
+890
+00:57:17,260 --> 00:57:17,760
+lend money
+
+891
+00:57:18,833 --> 00:57:19,614
+And if
+
+892
+00:57:20,737 --> 00:57:24,906
+when you lend money, the price of Ethereum goes down or your
+
+893
+00:57:26,357 --> 00:57:31,079
+lending money your debt increases below the threshold
+
+894
+00:57:31,839 --> 00:57:36,721
+and I told you somebody has to come in and pay your debt and this is called liquidation okay
+
+895
+00:57:36,741 --> 00:57:42,643
+the liquidation when the debt rises above the allowed share of percentage that we saw earlier
+
+896
+00:57:43,063 --> 00:57:49,665
+of its collaterals value then anyone may pay the part of it and take that much
+
+897
+00:57:49,745 --> 00:57:54,887
+collateral plus the bonus so if you cannot pay your car for the
+
+898
+00:57:59,171 --> 00:58:01,071
+what the bank does. You know what the bank does?
+
+899
+00:58:01,131 --> 00:58:02,651
+If you go to the banks now,
+
+900
+00:58:03,592 --> 00:58:06,132
+to the Orient Finance, or if you go to
+
+901
+00:58:07,352 --> 00:58:10,073
+the building of Asseco Bank or some other banks, if you go
+
+902
+00:58:10,773 --> 00:58:13,454
+next to them, you will see a lot of cars today,
+
+903
+00:58:14,294 --> 00:58:20,415
+used cars. And these are the cars like Gentra, the Kobolds you see in their yards.
+
+904
+00:58:20,995 --> 00:58:22,916
+These are the cars where the people
+
+905
+00:58:23,836 --> 00:58:24,736
+lend some money,
+
+906
+00:58:28,287 --> 00:58:31,169
+200 million sums, maybe, 100 million sums.
+
+907
+00:58:31,589 --> 00:58:33,431
+They got the lent money
+
+908
+00:58:34,431 --> 00:58:36,753
+and they have to put some collateral, right?
+
+909
+00:58:36,813 --> 00:58:38,014
+They cannot put their house.
+
+910
+00:58:38,114 --> 00:58:42,417
+And the best way for the banks, usually when you are buying a car, for instance, if it's a
+
+911
+00:58:43,017 --> 00:58:47,460
+loan for the car, they use your car as collateral, okay?
+
+912
+00:58:47,810 --> 00:58:50,233
+So they use your car as collateral.
+
+913
+00:58:50,313 --> 00:58:55,698
+And if you cannot pay back your loan, your debt, they will get your car back.
+
+914
+00:58:56,279 --> 00:58:57,820
+That's the same idea, same idea.
+
+915
+00:58:57,860 --> 00:58:59,422
+Nothing is new here. So
+
+916
+00:59:00,183 --> 00:59:01,684
+that's why you see a lot of cars there.
+
+917
+00:59:01,724 --> 00:59:04,527
+Some people are not be able to pay back their cars
+
+918
+00:59:05,688 --> 00:59:07,030
+money and then they will take it.
+
+919
+00:59:08,152 --> 00:59:14,074
+instead here we don't have any letter to send no judge no second chance just one transaction
+
+920
+00:59:14,414 --> 00:59:17,414
+and your collateral is gone it's called liquidation okay
+
+921
+00:59:18,415 --> 00:59:18,535
+uh
+
+922
+00:59:19,455 --> 00:59:22,416
+for instance if you have debt of 13 000 united states dollars in danger when 13 000 is more
+
+923
+00:59:22,476 --> 00:59:24,016
+than 40 uh 84 percent of the
+
+924
+00:59:31,861 --> 00:59:38,566
+10 times the price. So when one VAT falls below the $1,547, which is very close, we are
+
+925
+00:59:38,586 --> 00:59:40,747
+there now I can show you the price.
+
+926
+00:59:56,160 --> 00:59:57,761
+so here as you can see
+
+927
+00:59:59,001 --> 01:00:00,501
+uh not the same ethereum so
+
+928
+01:00:01,302 --> 01:00:04,843
+ethereum goes because it's it's very volatile
+
+929
+01:00:06,904 --> 01:00:10,865
+asset so it goes below some price and when
+
+930
+01:00:11,665 --> 01:00:11,745
+it
+
+931
+01:00:12,505 --> 01:00:13,786
+goes below that price
+
+932
+01:00:14,706 --> 01:00:19,788
+your dangerous zone can be reached and then what happens and then what happens and then
+
+933
+01:00:22,992 --> 01:00:27,920
+If it is like 8% is below in today's price, what happens?
+
+934
+01:00:30,463 --> 01:00:35,364
+Somebody else will come back and usually these are the automated boats.
+
+935
+01:00:36,404 --> 01:00:38,725
+Usually people set up programs for that.
+
+936
+01:00:39,225 --> 01:00:43,086
+And then they will be searching for the liquidation sales.
+
+937
+01:00:43,806 --> 01:00:50,688
+So they check. So you can also see on November already this happened, like this block at this
+
+938
+01:00:50,748 --> 01:00:51,108
+time,
+
+939
+01:00:52,408 --> 01:00:55,969
+there was a debt. I got it from the website.
+
+940
+01:00:55,989 --> 01:00:59,290
+You can check it. So there was this much debt.
+
+941
+01:00:59,770 --> 01:01:03,412
+How much is it? Oh my God, it's $2 billion.
+
+942
+01:01:03,832 --> 01:01:07,354
+So someone paid the debt of someone else.
+
+943
+01:01:08,315 --> 01:01:13,597
+And when you pay the debt with this much weight, you have to put this weight into the
+
+944
+01:01:15,559 --> 01:01:16,839
+system. And then
+
+945
+01:01:19,601 --> 01:01:20,641
+what you get is
+
+946
+01:01:21,482 --> 01:01:23,303
+some percentage of the debt.
+
+947
+01:01:23,732 --> 01:01:24,453
+more than
+
+948
+01:01:25,394 --> 01:01:31,601
+your worth. So you will get some incentive because someone cannot pay their
+
+949
+01:01:32,422 --> 01:01:35,165
+debt and you are willing to pay, you will get some incentive.
+
+950
+01:01:35,185 --> 01:01:35,326
+So
+
+951
+01:01:36,627 --> 01:01:37,708
+when you pay $2.9 billion,
+
+952
+01:01:44,465 --> 01:01:48,947
+Your actual worth will be $3,000,000,078 something.
+
+953
+01:01:48,967 --> 01:01:50,828
+So you earn some money, okay?
+
+954
+01:01:51,148 --> 01:01:55,709
+With simple example, $7,000 debt, you pay with this much wealth
+
+955
+01:01:56,430 --> 01:02:01,731
+and you will worth 7,983,000.
+
+956
+01:02:02,012 --> 01:02:04,673
+Why people do that? Just to earn some money, okay?
+
+957
+01:02:04,693 --> 01:02:05,753
+Just to earn some money.
+
+958
+01:02:06,680 --> 01:02:08,400
+and this is the this is the
+
+959
+01:02:09,401 --> 01:02:12,701
+way of the the applications do so there are some
+
+960
+01:02:13,461 --> 01:02:17,622
+there are some automated bots programs people write and then they
+
+961
+01:02:18,523 --> 01:02:24,424
+look for these kind of liquidations and then usually they pay the depth if you see this much
+
+962
+01:02:24,504 --> 01:02:26,124
+depth you just pay one wet
+
+963
+01:02:26,984 --> 01:02:32,940
+and your money automatically automatically increases so That's the system, it's a really interesting
+
+964
+01:02:33,480 --> 01:02:36,621
+idea and that's how it's made of programs.
+
+965
+01:02:36,641 --> 01:02:40,582
+Just some contract software does this.
+
+966
+01:02:41,062 --> 01:02:44,983
+The limit is the cliff. If it goes below the limit,
+
+967
+01:02:46,144 --> 01:02:49,585
+it's just not the target, borrow far below it.
+
+968
+01:02:49,625 --> 01:02:50,645
+Don't try to
+
+969
+01:02:53,286 --> 01:02:57,567
+borrow money close to your actual collateral.
+
+970
+01:02:57,647 --> 01:03:03,065
+If you do it, if the price goes down, it's automatic guys it's contracted no one can say oh
+
+971
+01:03:03,105 --> 01:03:08,209
+i'm sorry i didn't know that you cannot do this okay so your money will be gone someone will
+
+972
+01:03:08,349 --> 01:03:14,273
+pay it back immediately what happens is that you lose your money okay we'll see why okay see
+
+973
+01:03:14,293 --> 01:03:14,733
+because you
+
+974
+01:03:15,774 --> 01:03:20,157
+uh you were in the dangerous zone never be in a dangerous zone so
+
+975
+01:03:21,799 --> 01:03:24,981
+some more stuff and it should be much much clearer second
+
+976
+01:03:31,644 --> 01:03:32,145
+So next,
+
+977
+01:03:33,729 --> 01:03:37,017
+example three, dollar with no company behind it.
+
+978
+01:03:39,328 --> 01:03:43,430
+who actually issues money, dollars, and it's the DAI.
+
+979
+01:03:43,490 --> 01:03:46,171
+So we have to learn about the CDP.
+
+980
+01:03:46,231 --> 01:03:48,852
+CDP is a collateralized debt position.
+
+981
+01:03:48,892 --> 01:03:54,135
+It's a fancy word, but it's just a way you lock your crypto into the contract.
+
+982
+01:03:54,175 --> 01:03:58,597
+You put your Ethereums into the contract and then it creates a dollar tokens for you.
+
+983
+01:03:59,177 --> 01:04:04,340
+So you put your money, instead of spending your Ethereums, you can convert them into dollar
+
+984
+01:04:05,000 --> 01:04:09,602
+tokens and use them and come back and get your itiniums back this is the actually the
+
+985
+01:04:10,763 --> 01:04:13,324
+uh the goal of the die so
+
+986
+01:04:14,345 --> 01:04:20,268
+for you up to your limit and give them back to unlock your crypto when once you
+
+987
+01:04:21,268 --> 01:04:26,831
+uh use the dollars to buy the house to pay for your coffee and come back and pay
+
+988
+01:04:27,537 --> 01:04:34,241
+back the money and you can get your ethereum without actually spending them okay because spending
+
+989
+01:04:34,261 --> 01:04:36,502
+them sometimes as you know for the transaction uh
+
+990
+01:04:38,063 --> 01:04:43,705
+for paying the gas it can be expensive and in this case is comparatively comparatively cheaper
+
+991
+01:04:43,846 --> 01:04:45,086
+and easier maybe some
+
+992
+01:04:46,287 --> 01:04:46,387
+uh
+
+993
+01:04:47,488 --> 01:04:51,451
+decentralized applications don't accept ethereum for instance they accept tokens for instance
+
+994
+01:04:51,551 --> 01:04:58,456
+in that case this is the the idea to use the cdp so collateralize that position behind
+
+995
+01:04:58,716 --> 01:05:03,100
+each dollar there is a locked crypto so that's where the
+
+996
+01:05:04,221 --> 01:05:07,844
+trust for the dollar comes not the bank account okay
+
+997
+01:05:09,148 --> 01:05:16,016
+So, in our table, stablecoins had three kinds that were backed by dollars,
+
+998
+01:05:16,196 --> 01:05:18,900
+the actual dollars, USDT and USDT, remember?
+
+999
+01:05:19,340 --> 01:05:20,762
+They promise
+
+1000
+01:05:21,623 --> 01:05:23,605
+for every token you buy from them, they
+
+1001
+01:05:24,486 --> 01:05:25,608
+put in their safe,
+
+1002
+01:05:27,319 --> 01:05:27,719
+bunch of
+
+1003
+01:05:29,059 --> 01:05:34,181
+United States dollars in cash, and you trust them, and then you can use them.
+
+1004
+01:05:35,721 --> 01:05:38,582
+Or in our case, it will be backed by the crypto.
+
+1005
+01:05:38,822 --> 01:05:43,763
+DAI actually does this. So it's backed by, or it can be backed by algorithm.
+
+1006
+01:05:43,943 --> 01:05:48,504
+So we have seen three possibilities, if you remember our previous classes.
+
+1007
+01:05:48,524 --> 01:05:50,925
+So this is how the second kind works.
+
+1008
+01:05:50,945 --> 01:05:51,225
+So
+
+1009
+01:05:52,025 --> 01:05:54,226
+backed by crypto, that's what we are going to study.
+
+1010
+01:05:54,246 --> 01:05:59,028
+DAI is very famous So I will show you the example
+
+1011
+01:06:00,809 --> 01:06:01,090
+where
+
+1012
+01:06:01,910 --> 01:06:02,370
+you have
+
+1013
+01:06:03,451 --> 01:06:04,011
+one and a half
+
+1014
+01:06:04,952 --> 01:06:06,313
+thousand worth of Ethereums.
+
+1015
+01:06:07,194 --> 01:06:09,795
+Sorry, $1,500 worth of Ethereums.
+
+1016
+01:06:09,835 --> 01:06:14,078
+You don't want to sell it because you think it will go up in value in the future.
+
+1017
+01:06:14,658 --> 01:06:14,979
+And then
+
+1018
+01:06:16,019 --> 01:06:17,720
+you need the cash to buy a car.
+
+1019
+01:06:18,401 --> 01:06:20,702
+So you go to the DAI smart contract.
+
+1020
+01:06:21,143 --> 01:06:22,143
+It's a smart contract
+
+1021
+01:06:23,124 --> 01:06:24,245
+company who
+
+1022
+01:06:25,322 --> 01:06:31,625
+has a website but behind things it's a contract everyone can read the contract in the ethereum
+
+1023
+01:06:31,645 --> 01:06:32,125
+blockchain
+
+1024
+01:06:33,146 --> 01:06:33,306
+and
+
+1025
+01:06:34,627 --> 01:06:40,750
+you lock up your 1500 worth of ethereums okay call it one ethereum you don't want to sell it
+
+1026
+01:06:40,850 --> 01:06:45,692
+but you want to have some money how can you do it you lock up your money and the contract says
+
+1027
+01:06:46,232 --> 01:06:50,755
+okay great i will give you one thousand dollars in brand new DAI tokens
+
+1028
+01:06:51,653 --> 01:06:54,774
+Deion tokens are $1 for each.
+
+1029
+01:06:55,254 --> 01:06:56,994
+That's the price of a token.
+
+1030
+01:06:57,795 --> 01:07:01,215
+And you can spend them. You spend 1000 DAI
+
+1031
+01:07:02,136 --> 01:07:06,677
+and to get your Ethereum back, what you have to do, you have to also, you have to
+
+1032
+01:07:07,537 --> 01:07:12,618
+of course put back your 1000 DAI back, plus of course some fee.
+
+1033
+01:07:12,678 --> 01:07:14,299
+Of course you have to pay fee because
+
+1034
+01:07:15,179 --> 01:07:16,681
+Some companies working for that.
+
+1035
+01:07:17,661 --> 01:07:22,185
+There are some gas fees, you remember, because your code runs on somebody else's computer,
+
+1036
+01:07:22,205 --> 01:07:23,807
+you have to pay for their electricity.
+
+1037
+01:07:23,827 --> 01:07:23,947
+But
+
+1038
+01:07:26,329 --> 01:07:30,613
+my being too generous in this point to say that
+
+1039
+01:07:31,653 --> 01:07:35,216
+these fees quite less than what you pay for the banks, okay?
+
+1040
+01:07:35,797 --> 01:07:37,298
+In the bank, they have to...
+
+1041
+01:07:39,875 --> 01:07:46,861
+pay the fee for the worker for their data centers for their internet for their light everything
+
+1042
+01:07:46,981 --> 01:07:49,723
+instead here you just pay for the gas okay
+
+1043
+01:07:50,824 --> 01:07:55,448
+you can do the math and check the check the price i'm not here to give you the
+
+1044
+01:07:58,130 --> 01:07:58,610
+advice
+
+1045
+01:08:00,392 --> 01:08:06,237
+on exchange on real money but this is just the idea behind the die okay if you do it
+
+1046
+01:08:07,382 --> 01:08:08,604
+you will unlock your Ethereum.
+
+1047
+01:08:08,644 --> 01:08:10,426
+You get back your Ethereum.
+
+1048
+01:08:10,586 --> 01:08:13,449
+As you can see, you never sold your Ethereum.
+
+1049
+01:08:14,150 --> 01:08:18,815
+Even if the price of Ethereum goes to $100,000 at some point,
+
+1050
+01:08:19,676 --> 01:08:20,417
+you can get it back
+
+1051
+01:08:22,059 --> 01:08:25,502
+by paying the DAI into the system.
+
+1052
+01:08:28,061 --> 01:08:33,866
+DAI contract is asked on the chain or in the record so ask its name and symbol so
+
+1053
+01:08:34,146 --> 01:08:40,812
+DAI created the DAI stablecoin with the DAI name same contract that you did in your
+
+1054
+01:08:40,872 --> 01:08:41,273
+homeworks
+
+1055
+01:08:42,201 --> 01:08:42,481
+So
+
+1056
+01:08:43,482 --> 01:08:50,209
+today we have four billion DAI, four billion dollars worth of DAI.
+
+1057
+01:08:50,289 --> 01:08:53,612
+It's successful, so they generated another one.
+
+1058
+01:08:53,912 --> 01:08:57,415
+It's called USDC-S, which is also quite large.
+
+1059
+01:08:57,555 --> 01:09:00,999
+It has three billion worth of money.
+
+1060
+01:09:03,450 --> 01:09:08,556
+It's just the upgraded version of the DAI and it started in 2017.
+
+1061
+01:09:08,656 --> 01:09:14,443
+It runs on the main Ethereum network, so you can also see the traces there.
+
+1062
+01:09:14,503 --> 01:09:16,906
+So the risk, what is the risk?
+
+1063
+01:09:17,567 --> 01:09:23,935
+If the locked crypto falls fast, as I said to you earlier, it is sold, liquidation.
+
+1064
+01:09:25,585 --> 01:09:26,306
+scale of the
+
+1065
+01:09:28,047 --> 01:09:30,429
+whole currency at the scale of the whole currency.
+
+1066
+01:09:30,469 --> 01:09:30,689
+So
+
+1067
+01:09:31,430 --> 01:09:31,710
+it is
+
+1068
+01:09:33,111 --> 01:09:34,592
+the dangerous part of it, okay?
+
+1069
+01:09:34,612 --> 01:09:36,473
+So everything has risks
+
+1070
+01:09:37,874 --> 01:09:40,096
+in this money market, everything has a risk.
+
+1071
+01:09:40,336 --> 01:09:42,418
+So that's the idea. Now you know what is DAI.
+
+1072
+01:09:42,498 --> 01:09:43,218
+DAI is
+
+1073
+01:09:43,919 --> 01:09:45,120
+just a contract, okay?
+
+1074
+01:09:46,240 --> 01:09:49,463
+And dollar can be contracts promised instead of the banks.
+
+1075
+01:09:49,803 --> 01:09:52,165
+And then you have to decide which one you trust more.
+
+1076
+01:09:53,450 --> 01:09:56,232
+uh now we'll see uh example four uh
+
+1077
+01:09:58,473 --> 01:10:04,637
+and it is about staking and staking for everyone and lido promises this what is taking for
+
+1078
+01:10:05,017 --> 01:10:05,978
+everyone i think
+
+1079
+01:10:06,898 --> 01:10:07,979
+i think no i'm quite
+
+1080
+01:10:09,380 --> 01:10:13,202
+far behind the class i will stop it here i will share it in the next video
