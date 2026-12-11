@@ -378,3 +378,9 @@ nine kernel numbers are **weights the network learns** (slide 51), not numbers y
   detects faces today.
 - **L21**: SIFT pools gradient histograms over cells to tolerate small shifts; max pooling (37, 82) does
   the same inside a CNN.
+- **L23** ([summary](week14%20-%20Multimedia%20Computing%20L23%20(convolutional%20neural%20networks).md)):
+  continues from slides 79–86 with the CNN pipeline, an MNIST CNN in Keras and the kinds of convolution. It
+  repeats slides 79–82, including slide 80's wrong padded output.
+- **L24** ([summary](week14%20-%20Multimedia%20Computing%20L24%20(CNN%20layers%20and%20fine-tuning).md)):
+  more pooling types and activations (GELU, SiLU, ReLU6), fully connected layers again, fine-tuning a
+  pre-trained network such as slides 83–86's VGG or ResNet, and a CIFAR-10 CNN.
