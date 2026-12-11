@@ -1,6 +1,6 @@
 # Upcoming: deadlines, quizzes, exams
 
-The same for everyone in ICE23-1 · last checked on eClass **Mon 2026-11-30, 11:30**.
+The same for everyone in ICE23-1 · last checked on eClass **Mon 2026-11-30, 11:30** (Blockchain rows: **Fri 2026-12-11, 19:30**).
 **eClass is the authority**: check the deadline there before relying on this page. Class times and rooms
 are in [timetable.md](timetable.md).
 
@@ -11,7 +11,9 @@ are in [timetable.md](timetable.md).
 | Deadline | Course | Item |
 |---|---|---|
 | **Tue 2026-12-01 00:00** (i.e. the end of **today, Mon 11-30**) | Artificial Intelligence | **[Homework 2](https://eclass.inha.ac.kr/mod/assign/view.php?id=74277) (10%)**: a CNN **trained from scratch** on Tiny ImageNet (200 classes), graded 50% accuracy + 50% macro F1. Upload `StudentID_HW2.ipynb` + the same notebook as `StudentID_HW2.pdf` (wrong names cost 20%). The eClass page now reads "Deadline: Nov 30, 12 AM (the whole Sunday is the last day)", but the submission box itself stays open until **12-01 00:00**. Brief: [homework/hw2](SOC4040%20-%20Artificial%20Intelligence/homework/hw2/README.md) |
-| **Sun 2026-12-06 23:55** | Blockchain | **[Term Project II team poll](https://eclass.inha.ac.kr/mod/choice/view.php?id=73942)**: join one of 36 teams, **6–8 members**. Changeable until the deadline. No pick = random team; teams under 6 get random members. **The project itself is now posted (below), so pick a team you can actually meet with online** |
+| **Fri 2026-12-11 23:59** (tonight) | Blockchain | **[Quiz 3, Week 13](https://eclass.inha.ac.kr/mod/quiz/view.php?id=74438) (4%)**: 1 hour, 1 attempt, opened 12-04. New calculations on the week-13 *Scaling* lecture, not slide look-ups. Type numbers with a dot for decimals and no commas or spaces (`1904.762`, `800000`). [Study sheet with a quiz drill](SOC4190%20-%20Blockchain%20Basics%20and%20Platforms/lectures/summaries/week13%20-%20Scaling%20-%20Ethereum%20Beyond%20One%20Chain%20(slides).md) |
+| **Wed 2026-12-16 23:55** | Blockchain | 🆕 **[Homework 4](https://eclass.inha.ac.kr/mod/assign/view.php?id=74440) (5%)**, the last homework: bridge 0.001 test ETH from Sepolia to **OP Sepolia**, redeploy Term Project I's `Storage` there and `store(N)`, then compare the gas bills and price them by hand (B.2 handwritten). Needs ≥ 0.005 Sepolia ETH. [Brief](SOC4190%20-%20Blockchain%20Basics%20and%20Platforms/homework/hw4/README.md) |
+| **Wed 12-16 10:00 → Wed 12-23 23:59** | Blockchain | 🆕 **[Quiz 4, Week 15](https://eclass.inha.ac.kr/mod/quiz/view.php?id=74441) (3%)**, "the last quiz": 1 hour, 1 attempt |
 
 ## 🟡 Open, later
 

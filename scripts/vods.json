@@ -1,6 +1,6 @@
 {
   "_comment": "eClass VOD manifest. The stream URLs are extracted from /mod/vod/viewer.php?id=<mod> (which needs a logged-in session); the vod.inha.ac.kr:8443 HLS endpoints themselves are unauthenticated, so downloading needs no credentials. Ask Claude to 'refresh the VOD manifest' when new lectures appear.",
-  "_extracted": "2026-11-22",
+  "_extracted": "2026-12-11",
   "vods": [
     {
       "mod": 70109,
@@ -305,6 +305,22 @@
       "title": "dApps and DeFi (Part 2)",
       "duration": "57:11",
       "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/11/29/f3b5895f-a469-46ae-b364-ff1cb26dba44/d4b79ee2-b897-4f37-9e4b-6628645f4ac9.mp4/playlist.m3u8"
+    },
+    {
+      "mod": 74578,
+      "course": "SOC4190 - Blockchain Basics and Platforms",
+      "week": 13,
+      "title": "Scaling - Ethereum Beyond One Chain (Part 1)",
+      "duration": "51:31",
+      "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/12/04/fd3cfb6b-aabe-4ff2-b362-4a2a02ffea25/2babd50f-57b4-419d-8598-6d5d7b8ef4c0.mp4/playlist.m3u8"
+    },
+    {
+      "mod": 74683,
+      "course": "SOC4190 - Blockchain Basics and Platforms",
+      "week": 13,
+      "title": "Scaling - Ethereum Beyond One Chain (Part 2)",
+      "duration": "41:36",
+      "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/12/06/ba37cc8a-101b-42c3-9214-ec2b0f610ee9/cde2a880-b78c-438a-adaa-b4c772d2dc3e.mp4/playlist.m3u8"
     }
   ]
 }

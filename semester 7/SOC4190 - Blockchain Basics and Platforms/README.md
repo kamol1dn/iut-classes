@@ -11,6 +11,22 @@ Every week's VODs and slides are summarised in `lectures/`. The `.mp4` files are
 transcripts (`.txt`/`.srt`) and summaries (`.md`) are tracked. The course has **no progress-tracked
 activities**, so VOD windows don't affect attendance. The **weekly quiz** does.
 
+### Weeks 13–15: scaling · Quiz 3 (4%) · Homework 4 (5%) · Quiz 4 (3%)
+
+Lecture 16 on layer 2s: why one block can't hold the world, rollups (optimistic vs ZK), blobs, eight chains measured, bridges
+and the Ronin hack, smart accounts and EIP-7702. **Quiz 3** (week 13) is calculations on this deck. **[Homework 4](homework/hw4/README.md)**
+(week 14) bridges 0.001 test ETH to **OP Sepolia** and redeploys your Term Project I `Storage` there. **Quiz 4** (week 15) is "the last quiz".
+
+| Item | Length | Notes |
+|---|---|---|
+| [QUIZ] 3 Week 13 - 4% (quiz 74438) | 1 h, 1 attempt | 🆕 **Opened 12-04 10:00, closes Fri 12-11 23:59.** "New exercises and calculations", not slide look-ups. Answers: a dot for decimals, no commas or spaces (`1904.762`, `800000`). Quiz drill at the end of the [summary](lectures/summaries/week13%20-%20Scaling%20-%20Ethereum%20Beyond%20One%20Chain%20(slides).md) |
+| [SLIDE] Scaling: Ethereum Beyond One Chain (ubfile 74577) | 30 pp | 🆕 Lecture 16. **Downloadable**: [pdf](lectures/slides/week13%20-%20Scaling%20-%20Ethereum%20Beyond%20One%20Chain%20(slides).pdf) · [summary](lectures/summaries/week13%20-%20Scaling%20-%20Ethereum%20Beyond%20One%20Chain%20(slides).md). TPS arithmetic, trilemma, rollups, ZK proofs (the cave), blobs, eight chains' speed and fees, pricing a dApp on four chains, bridges, Ronin, the four "who is in charge" questions, Polygon, Lightning, smart accounts, EIP-7702, upgrades |
+| [VIDEO] Scaling (PART 1) (VOD 74578) | 51:31 | 🆕 Uploaded 12-04. Not transcribed yet |
+| [VIDEO] Scaling (PART 2) (VOD 74683) | 41:36 | 🆕 Uploaded 12-06. Not transcribed yet |
+| [HOMEWORK] Assignment 4 (assign 74440) | 5% | 🆕 Week-14 section, assigned 12-09, **due Wed 12-16 23:55**. Brief: [homework/hw4](homework/hw4/README.md). Needs **≥ 0.005 Sepolia ETH**. B.2 is handwritten |
+| [QUIZ] 4 Week 15 - 3% (quiz 74441) | 1 h, 1 attempt | 🆕 "Last quiz". **Opens Wed 12-16 10:00, closes Wed 12-23 23:59** |
+| Quiz 3 URL (url 74439) · Homework 4 URL (url 74864) | — | 🆕 *Course Summary* links to the two items above. The HW3 link, the team poll and the "Chat for Team Discussions" are gone from there |
+
 ### Week 12: dApps and DeFi · Term Project II (25%, replaces the final)
 
 **[Term Project II](homework/term-project-2/README.md)** (posted 11-29): a team picks one real problem at INHA or in
