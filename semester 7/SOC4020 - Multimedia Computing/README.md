@@ -50,6 +50,10 @@ first one arrived on eClass in week 5:
 
 > 📝 **[Assignment 1](homework/assignment1/)** (15 points) closed Sun 2026-10-25. Its [brief](homework/assignment1/README.md) stays for reference.
 >
+> 🆕 **[Assignment 2](homework/assignment2/)** (15 points, object detection: pneumonia from chest X-rays + ships in
+> satellite images) was posted in week 13 and **closed Mon 2026-12-07 23:55** (eClass shows 12-08 23:55). More than
+> 24 h late is not accepted. [Brief](homework/assignment2/README.md).
+>
 > 🆕 **[Quiz-1](https://eclass.inha.ac.kr/mod/assign/view.php?id=72971)** appeared on eClass (week-7 section) with an upload button, but no
 > instructions or due date. Possibly just a grade slot for the in-class quiz, so check with the professor.
 
@@ -81,6 +85,7 @@ for the diagrams.
 | 11 | L19 | 🆕 **Segmentation III + object detection**: **mean shift** explained, **spectral clustering** (similarity graph, L = D − S, eigenvectors → k-means), **skin-tone detection** in HSV, **contours** (`findContours`, perimeter, a ripe-tomato detector), **face detection** (sliding window, 19×19 features, ROC). Practice images: [faces.jpeg](resources/L19%20practice%20-%20faces.jpeg), [fuzzy.png](resources/L19%20practice%20-%20fuzzy.png), and L18's two. ⚠️ Slide 14's spectral demo fails (gamma=10 never splits the rings); slides 27–28 describe `findContours` as active contours; several code slides have bugs | [md](lectures/summaries/week11%20-%20Multimedia%20Computing%20L19%20(segmentation%203,%20object%20and%20face%20detection).md) | [pptx](lectures/slides/week11%20-%20Multimedia%20Computing%20L19%20(segmentation%203,%20object%20and%20face%20detection).pptx) |
 | 12 | L20 | 🆕 **Viola–Jones face detection**: Haar features, the **integral image** (worked grids), AdaBoost and the cascade; ROC / confusion-matrix evaluation; a recognition survey (HOG, parts, bag of words); OpenCV `detectMultiScale` in Python and C++; training your own cascade; ear exercise. Practice file: [haarcascade_frontalface_default.xml](resources/L20%20practice%20-%20haarcascade_frontalface_default.xml) (24×24 window). ⚠️ Slide 59's training commands don't run as typed and slides 57–59 teach `opencv_haartraining`, removed in OpenCV 3.0 (use `opencv_traincascade`); slide 51's C++ doesn't compile; slide 9 is not slide 8's output (it matches `minNeighbors=3`) | [md](lectures/summaries/week12%20-%20Multimedia%20Computing%20L20%20(face%20detection).md) | [pptx](lectures/slides/week12%20-%20Multimedia%20Computing%20L20%20(face%20detection).pptx) |
 | 12 | L21 | 🆕 **Feature matching**: template matching and its limits, **Harris corners** (eigenvalues of the second-moment matrix, invariance), blob scale selection with the σ²-normalised Laplacian, **SIFT** (DoG extrema, 36-bin orientation, 128-D descriptor, 0.8 ratio test), OpenCV SIFT code. Practice images: [player.jpg](resources/L21%20practice%20-%20player.jpg), [templ.jpg](resources/L21%20practice%20-%20templ.jpg), [som.jpg](resources/L21%20practice%20-%20som.jpg) (a banknote the deck never uses). ⚠️ The code reads `players.jpg`/`template.jpg` but the files are `player.jpg`/`templ.jpg`; slide 5's "brightest spot = best match" is wrong for the SQDIFF methods (minimum); the Harris R formula is never given; slides 63–66 show the removed OpenCV 2.x API (use `cv2.SIFT_create`) | [md](lectures/summaries/week12%20-%20Multimedia%20Computing%20L21%20(feature%20matching).md) | [pptx](lectures/slides/week12%20-%20Multimedia%20Computing%20L21%20(feature%20matching).pptx) |
+| 13 | L22 | 🆕 **ML and deep learning**: supervised / unsupervised / semi-supervised / reinforcement learning, the **perceptron**, ANN layers (counting weights and biases, `WᵀX + B`), activation functions, loss and cost, **backpropagation** and gradient descent, batch and epoch (ceil(1000/128) = 8), **CNN** convolution, padding, stride and max pooling worked by hand, AlexNet / VGG / GoogLeNet / ResNet, an OpenCV DNN face detector. ⚠️ Slide 80's padded output has three wrong cells; slide 45's `w34` should be `w33`; slide 7 calls a 0/1 output linear regression (it's logistic); slide 87's code doesn't run as shipped | [md](lectures/summaries/week13%20-%20Multimedia%20Computing%20L22%20(deep%20learning).md) | [pptx](lectures/slides/week13%20-%20Multimedia%20Computing%20L22%20(deep%20learning).pptx) *(16 MB)* |
 
 Plus [practice code L3.rar](resources/practice%20code%20L3.rar) — extract before use.
 Week 4 practice: [Lecture7.ipynb](resources/Lecture7.ipynb) (sRGB → XYZ),
@@ -119,7 +124,7 @@ formulas and algorithms you will be asked to reproduce.
 ```
 syllabus/    syllabus.md
 lectures/    slides/ = PPTX decks, prefixed by the week posted · summaries/ = .md notes
-homework/    assignments as they are set (assignment1/ = Assignment 1)
+homework/    assignments as they are set (assignment1/, assignment2/)
 resources/   practice code archives
 my-notes/    your own notes
 ```

@@ -33,6 +33,24 @@ build, simulate and F5 debugging switched to it. **Week 4 is GPIO, polling and
 interrupts**, which is ARM lesson 05: debouncing and EXTI, with notes on reaching
 those code paths under GDB (updated 10-02).
 
+## 📝 Final: study guide in the repo (found 12-11)
+
+[`projects2026_arm/exam_final/overview.md`](course-repo/projects2026_arm/exam_final/overview.md) (871 lines, also as
+[PDF](course-repo/projects2026_arm/exam_final/overview.pdf)).
+
+- **Same format as the midterm: 60 min, 33 multiple-choice questions** (A–D, 1 mark each, no penalty for a wrong
+  answer). Closed book, no calculator, no devices, blue or black non-erasable pen, **section number on every page**.
+- **Scope: lessons 12–18**, 4–5 questions each: 12 Game (128×64 arcade), 13 Drone attitude, 14 Drone missions,
+  15 Line follower, 16 Navigation, 17 Balancing (PID vs LQR), 18 Sumo competition.
+- The guide says it is **easier than the midterm**: say what happens, say why, pick the right rule, at most very
+  light arithmetic. No code, no register addresses, no measured numbers.
+- Ideas that recur in every lesson: software-in-the-loop, the sensor/actuator **contract**, no perfect sensor,
+  **complementary filter** `est = α(est + rate·dt) + (1 − α)·slow`, **cascade** loops, **PID** (P pushes, I removes
+  offset, D damps), **failsafes first**, determinism, physics limits, memory and time budgets.
+- Lesson-by-lesson notes, a formula and fact sheet, a glossary and practice problems with answers.
+
+The date isn't in the guide. Week 15 (12–18 Dec) per the syllabus; check Telegram for the day.
+
 ## 📝 Midterm (30%, week 8, 26–30 Oct)
 
 > *Closed book, no calculator. The only interrupt allowed is a nervous breakdown.*

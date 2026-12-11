@@ -131,6 +131,8 @@ for the diagrams.
 | 11 | 11.1 | **Deep learning (RNN)**: the vanilla RNN recurrence, five input/output patterns, exploding/vanishing gradients (powers of W_h), LSTM gates and cell state, GRU update/reset gates, Keras comparison. **Final** | [md](lectures/summaries/week11%20-%2011.1.%20Deep%20Learning%20(RNN).md) | [pdf](lectures/slides/week11%20-%2011.1.%20Deep%20Learning%20(RNN).pdf) |
 | 11 | 12 | **NLP intro**: rules vs statistical vs deep-learning NLP, the pipeline, 5 tokenization types, stop words, stemming vs lemmatization, one-hot, bag of words, **TF-IDF worked by hand**, Word2Vec King − Man + Woman, BERT contextual embeddings. **Final** | [md](lectures/summaries/week11%20-%2012.%20NLP%20Intro.md) | [pdf](lectures/slides/week11%20-%2012.%20NLP%20Intro.pdf) |
 | 12 | 12.2 | **Tokenization for LLMs**: why subwords, then byte-level BPE, WordPiece, Unigram LM and SentencePiece, each **worked by hand** on one 16-word text (merges, scores, Viterbi loss, pruning), comparison table, the p. 39 exercises solved. **Final** | [md](lectures/summaries/week12%20-%2012.2.%20Tokenization_LLMs.md) | [pdf](lectures/slides/week12%20-%2012.2.%20Tokenization_LLMs.pdf) |
+| 13 | 13 | 🆕 **Transformers and LLMs**: why attention beats RNN/CNN, `softmax(QKᵀ/√d_k)V` with Q/K/V shapes, **one attention row worked by hand**, multi-head, masking, encoder vs decoder vs encoder–decoder, scaling laws, BPE recap, sinusoidal positional encoding (values worked), Add & Norm, feed-forward. **Final** | [md](lectures/summaries/week13%20-%2013.%20Transformers.md) | [pdf](lectures/slides/week13%20-%2013.%20Transformers.pdf) |
+| 13 | 13.2 | 🆕 **Training GPT-2 from scratch**: BBC text → tiktoken BPE → sliding-window input/target pairs, the 124M config and tensor shapes, LayerNorm and GELU by hand, causal mask, **full parameter count (163,009,536, or 124,412,160 with tied weights)**, cross-entropy and perplexity, training loop, greedy generation, the p. 28 exercises sketched. **Final** | [md](lectures/summaries/week13%20-%2013.2.%20GPT2%20Training%20Lecture.md) | [pdf](lectures/slides/week13%20-%2013.2.%20GPT2%20Training%20Lecture.pdf) |
 
 > ⚠️ **6.1 slide 23 has two wrong distances** in the K-Means++ example: B→E is 98 (not 85) and C→E is 32
 > (not 25). The conclusion (C or D next) still holds.
@@ -142,6 +144,10 @@ for the diagrams.
 > corrected grid is in the [9.1 summary](lectures/summaries/week09%20-%209.1.%20Deep%20Learning%20(CNN).md).
 
 > ⚠️ **11.1 pages 12 and 45 write `tanh(W_h h_{t−1}, W_x x_t)`**: the two terms are **added** (plus a bias). Pages 33–42 are off by one in the exponent (50 cells → 2⁴⁹), and it is the **gradient** that explodes or vanishes, not h (tanh keeps it in −1…1). Full list in the [11.1 summary](lectures/summaries/week11%20-%2011.1.%20Deep%20Learning%20(RNN).md).
+
+> ⚠️ **13 page 6 scales by √D (the input width)**: the attention scale is **√d_k**. **13.2 page 23's "untrained" losses (10.17/10.13)
+> are after one update**: the untrained model gives about 10.99/10.98 (ln 50,257 ≈ 10.82). **13.2 page 20 shows −∞ next to post-softmax
+> weights**: after the softmax, masked cells are **0**.
 
 > ⚠️ **10.1 page 24's NMS rule is backwards**: discard the remaining boxes with **IoU ≥ 0.5** against the box
 > you kept, not IoU ≤ 0.5.
@@ -158,6 +164,9 @@ Notebooks:
 - [object_detection.ipynb](resources/object_detection.ipynb) (week 10, for 10.1): pretrained YOLOv8 on an image and a webcam, then fine-tuning on a fruit dataset. Needs `ultralytics`
 - [RNN.ipynb](resources/RNN.ipynb) (week 11, for 11.1): next humidity reading from the previous three; linear baseline, a NumPy RNN with hand-written backprop through time, then PyTorch `nn.RNN`. The LSTM cell is empty and `data_1.csv` is not shipped. Needs `torch`
 - [NLP codes/](resources/NLP%20codes/) (weeks 11–12, for 12 and 12.2): `Text_Preprocessing` (clean, tokenize, stop words, stem/lemmatize NLTK tweets; add `nltk.download("wordnet")` or the lemmatizer cell fails), `Sentiment_Analysis_of_Tweets` (one-hot 0.997 vs bag of words 0.75 vs TF-IDF 0.76 vs GloVe 0.91; the 99% most likely comes from the `:)`/`:(` emoticons giving away the label; GloVe is an ~800 MB `wget`), `Tokenization_Hands_On` (for 12.2: all four tokenizers from scratch on the slides' text, printing every iteration; needs Jupyter, `pandas`, `regex`; `tokenizers`/`sentencepiece` optional). Need `nltk scikit-learn`
+- 🆕 [attention_mechanisms.ipynb](resources/attention_mechanisms.ipynb) (week 13, for 13): self-attention step by step, then trainable Q/K/V, then the causal mask. No saved outputs. Needs `torch`
+- 🆕 [transformers.ipynb](resources/transformers.ipynb) (week 13, for 13): a one-layer encoder classifying BBC news topics (0.854, beaten by bag of words at 0.97). NLTK data is never downloaded, cell 47 is broken, and `df_file.csv` isn't shipped. Needs `torch nltk scikit-learn seaborn`
+- 🆕 [training_gpt2.ipynb](resources/training_gpt2.ipynb) (week 13, for 13.2): GPT-2 124M trained on the same BBC text; the saved run was stopped by hand at step 75. `df_file.csv` isn't shipped. Needs `torch tiktoken`
 - [SVM.ipynb](resources/SVM.ipynb), [kernel_svm_from_scratch.ipynb](resources/kernel_svm_from_scratch.ipynb) (week 5, for 4.2)
 - [titanic_data_preparation.ipynb](resources/titanic_data_preparation.ipynb) (week 5, for 5.2)
 - [linear_regression.ipynb](resources/linear_regression.ipynb) (week 2)

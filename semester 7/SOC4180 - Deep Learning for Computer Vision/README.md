@@ -49,6 +49,22 @@ or check Telegram before assuming they're ungraded.
 
 ---
 
+## 📝 Final: study guide in the repo (found 12-11)
+
+[`course-repo/weeks/exam_final/overview.md`](course-repo/weeks/exam_final/overview.md) (543 lines, also as
+[PDF](course-repo/weeks/exam_final/overview.pdf)).
+
+- **Scope: weeks 7–11**, everything after the midterm: 7 the MDP (value iteration), 7b Q-learning and SARSA,
+  8 policy gradient, 9 PPO and testing in new worlds (domain randomisation), 10 MPPI planning and copying an expert,
+  11 camera + words + checking your own work.
+- **Format: "to be announced"** in the guide. The midterm was 33 MCQ in 60 min, no calculator.
+- Each week has a big idea, key formulas with every symbol explained, numbers from the G1 robot (rough size only,
+  no decimals) and common mistakes. It ends with a formula sheet, a glossary and practice questions with answers.
+- Four questions that classify any method: what it learns (values or policy), model-based or model-free, on- or
+  off-policy, table or function.
+
+Date not published yet: week 15 (12–18 Dec) per the syllabus. Team project presentations are in the final-exam slot too.
+
 ## 📝 Midterm (30%, week 8, 26–30 Oct): study guide posted 10-19
 
 > *ctrl = 0 is a command. So is "please let me pass".*
