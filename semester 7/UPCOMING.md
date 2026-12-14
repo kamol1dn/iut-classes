@@ -6,6 +6,24 @@ are in [timetable.md](timetable.md).
 
 ---
 
+## 📝 Final exams (week 15)
+
+Times from the exam timetable shared in the class group on 12-11. Rooms weren't out yet. **Check eClass / AA
+for the room and confirm the time.**
+
+| When | Course | Format and scope | Prep |
+|---|---|---|---|
+| **Tue 12-15 14:00–15:00** | Embedded Software | 33 MCQ, 60 min, closed book. Lessons **12–18** (game, drone attitude, drone missions, line follower, navigation, balancing PID vs LQR, sumo), 4–5 questions each. Ideas, not register bits | [Professor's study guide](SOC3050%20-%20Embedded%20Software%20and%20Design/course-repo/projects2026_arm/exam_final/overview.md) · [cram sheet](SOC3050%20-%20Embedded%20Software%20and%20Design/my-notes/final-prep/) · deck `embedded-final` |
+| **Tue 12-15 17:00–18:00** | Multimedia Computing | **MCQ 20 marks + open-ended 80 marks, every question has sub-questions.** Board on 12-09 (a "Friday 9 am" was also written there, so double-check the day): L14 PAL vs SECAM (vs NTSC) · L15 modelling, rendering, vector vs raster, alpha compositing · L16 interpolation (bilinear, bicubic), scale, rotation, translation · L17 point, line, edge detection, background subtraction · L18 thresholding (binary, adaptive), hierarchical/agglomerative clustering, dendrogram · L19 spectral, mean shift, k-means, contours, detection vs recognition · L20 Haar features, integral image, accuracy from TP/FP/FN/TN · L21 basic SIFT · L22–24 limits of template matching, softmax, CNNs | [Worked problems](SOC4020%20-%20Multimedia%20Computing/my-notes/final-prep/) · deck `multimedia-final` |
+| **Wed 12-16 15:30–16:30** | Artificial Intelligence | Format not announced (midterm: MCQ + open questions + hand calculations; some formulas withheld). Lectures **7.1–13.2**: DNN/backprop, CNN, lightweight CNN, object detection, RNN/LSTM/GRU, NLP + TF-IDF, LLM tokenization, Transformers, GPT-2. **He checks your handwritten notes before the exam** | [Formula sheet, hand calcs, open questions](SOC4040%20-%20Artificial%20Intelligence/my-notes/final-prep/) · deck `ai-final` |
+| **Fri 12-18 13:00–14:00** | Deep Learning for CV | Format "to be announced" (midterm: 33 MCQ). Weeks **7–11**: MDP, Q-learning/SARSA, policy gradient, PPO, MPPI + imitation, camera + words. Team-project talks are in the final-exam slot too | [Professor's study guide](SOC4180%20-%20Deep%20Learning%20for%20Computer%20Vision/course-repo/weeks/exam_final/overview.md) · [cram sheet](SOC4180%20-%20Deep%20Learning%20for%20Computer%20Vision/my-notes/final-prep/) · deck `dl-final` |
+| Week 16 | Blockchain | No final: Term Project II instead (below) | |
+| none | Distinguished Lecture | No final exam | |
+
+Flashcards: same app as the midterms, [iut-midterm-flashcards.vercel.app](https://iut-midterm-flashcards.vercel.app)
+(progress saves in your browser), or `python quiz.py --deck <name>` from
+[dlcv-midterm-quiz](https://github.com/kamol1dn/dlcv-midterm-quiz).
+
 ## 🔴 Closing soon
 
 | Deadline | Course | Item |

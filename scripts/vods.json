@@ -1,6 +1,6 @@
 {
   "_comment": "eClass VOD manifest. The stream URLs are extracted from /mod/vod/viewer.php?id=<mod> (which needs a logged-in session); the vod.inha.ac.kr:8443 HLS endpoints themselves are unauthenticated, so downloading needs no credentials. Ask Claude to 'refresh the VOD manifest' when new lectures appear.",
-  "_extracted": "2026-12-11",
+  "_extracted": "2026-12-14",
   "vods": [
     {
       "mod": 70109,
@@ -321,6 +321,22 @@
       "title": "Scaling - Ethereum Beyond One Chain (Part 2)",
       "duration": "41:36",
       "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/12/06/ba37cc8a-101b-42c3-9214-ec2b0f610ee9/cde2a880-b78c-438a-adaa-b4c772d2dc3e.mp4/playlist.m3u8"
+    },
+    {
+      "mod": 75034,
+      "course": "SOC4190 - Blockchain Basics and Platforms",
+      "week": 14,
+      "title": "Platforms and Applications: Who Else Uses a Blockchain? (Part 1)",
+      "duration": "1:02:46",
+      "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/12/13/c959c186-6e31-4d8a-b255-96d186b968f4/28d12463-5fa7-48bd-aeff-e75adce416d6.mp4/playlist.m3u8"
+    },
+    {
+      "mod": 75035,
+      "course": "SOC4190 - Blockchain Basics and Platforms",
+      "week": 14,
+      "title": "Platforms and Applications: Who Else Uses a Blockchain? (Part 2)",
+      "duration": "42:56",
+      "url": "https://vod.inha.ac.kr:8443/streams/_definst_/mp4:9295c924-a739-4e6c-8db6-ba83fd365eaf/2026/12/13/7f843baa-3718-4cc3-88a1-251794c40483/447bb5b8-ba99-437b-b542-ce3638c47a79.mp4/playlist.m3u8"
     }
   ]
 }
