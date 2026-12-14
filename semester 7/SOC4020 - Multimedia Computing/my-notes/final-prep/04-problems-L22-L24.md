@@ -487,6 +487,61 @@ estimate on unseen data (L22 S55, 75–76). The deck's MNIST and CIFAR code pass
 
 ---
 
+## Problem 9 ★: Adaptive pooling (8 pts)
+
+*Added 12-14: a second student's copy of the final-exam topic list puts **"Adaptive Pooling"** at the top of
+L22–24.* L24 S40: with adaptive pooling **you choose the output size**, and the window size and stride are
+worked out from the input size.
+
+(a) Define adaptive pooling. How does it differ from ordinary max/average pooling, and why is it useful?
+(3 pts)
+
+(b) A 4 × 4 map goes through adaptive average pooling with output 2 × 2. What window and stride does that
+come to? Is the result any different from ordinary 2 × 2, stride-2 average pooling? (2 pts)
+
+(c) Apply adaptive **max** and adaptive **average** pooling with output **2 × 2** to this **5 × 5** map.
+Use the PyTorch rule: output cell *i* pools input rows (and columns) from `floor(i·N/M)` up to but not
+including `ceil((i+1)·N/M)`, with N = 5 and M = 2. (3 pts)
+
+```
+1 3 2 9 4
+7 4 1 5 6
+8 5 2 3 0
+4 2 1 4 7
+6 1 3 2 5
+```
+
+<details><summary>Solution</summary>
+
+**(a)** In ordinary pooling you fix the **window and stride** (e.g. 2 × 2, stride 2) and the output size
+follows from the input: `(N − k)/s + 1`. In adaptive pooling you fix the **output size** (e.g. 2 × 2, or
+1 × 1) and the layer chooses the windows to fit whatever input it gets. Use: images of different sizes
+can feed the same fully connected layer, because the pooled map is always the same size. Global average
+pooling is the special case "adaptive average pooling with output 1 × 1". In PyTorch it's
+`nn.AdaptiveAvgPool2d((2, 2))` or `nn.AdaptiveMaxPool2d(...)`.
+
+**(b)** N = 4, M = 2: windows are rows/columns `[0, 2)` and `[2, 4)`, so a **2 × 2 window with stride 2**.
+That is exactly ordinary 2 × 2, stride-2 average pooling, so the result is the same. Adaptive pooling only
+looks different when N isn't a multiple of M.
+
+**(c)** N = 5, M = 2: cell 0 covers indices `floor(0) = 0` to `ceil(2.5) = 3`, i.e. **0–2**. Cell 1 covers
+`floor(2.5) = 2` to `ceil(5) = 5`, i.e. **2–4**. So the windows are **3 × 3 and they overlap** on row and
+column 2.
+
+| Cell | Window (rows × cols) | Values | Max | Sum | Average |
+|---|---|---|---|---|---|
+| (0,0) | 0–2 × 0–2 | 1 3 2 / 7 4 1 / 8 5 2 | **8** | 33 | 33/9 = **3.667** |
+| (0,1) | 0–2 × 2–4 | 2 9 4 / 1 5 6 / 2 3 0 | **9** | 32 | 32/9 = **3.556** |
+| (1,0) | 2–4 × 0–2 | 8 5 2 / 4 2 1 / 6 1 3 | **8** | 32 | 32/9 = **3.556** |
+| (1,1) | 2–4 × 2–4 | 2 3 0 / 1 4 7 / 3 2 5 | **7** | 27 | 27/9 = **3.000** |
+
+Adaptive max → `[[8, 9], [8, 7]]`. Adaptive average → `[[3.667, 3.556], [3.556, 3.000]]`. *(Checked by
+script.)* The 8 at (2, 0) shows up twice because it sits in the overlap. If the exam uses a simpler rule,
+e.g. "window = ceil(N/M) = 3, stride = floor(N/M) = 2", you get the same windows here: 0–2 and 2–4.
+</details>
+
+---
+
 ## Which of these are most likely 10-pointers
 
 1. **Softmax of 3 logits** (+ cross-entropy, + "adding a constant changes nothing"): Problem 2.
